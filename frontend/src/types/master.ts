@@ -9,6 +9,29 @@ import { DashboardRecommendationReport } from './dashboard';
 import { DecisionReport } from './decision';
 import { DatasetQualityReport, DataPreparationReport } from './quality';
 
+export interface ConfirmOption {
+  value: string;
+  label: string;
+  score: number | null;
+}
+
+/** A short question about something PowerPilot is unsure of ("Is `Amt` revenue or cost?"). */
+export interface ConfirmQuestion {
+  kind: 'column' | 'domain';
+  column: string | null;
+  prompt: string;
+  /** What PowerPilot will use if nobody answers. */
+  current: string;
+  examples: string[];
+  options: ConfirmOption[];
+}
+
+/** A person's answers, as sent to POST /datasets/:id/confirm. */
+export interface ConfirmAnswers {
+  column_overrides: Record<string, string>;
+  domain_override?: string;
+}
+
 export interface MasterIntelligenceResult {
   dataset_profile: DatasetProfile;
   detected_entities: DetectedEntity[];
@@ -21,4 +44,8 @@ export interface MasterIntelligenceResult {
   kpi_report?: KPIReport;
   dashboard_report?: DashboardRecommendationReport;
   decision_report?: DecisionReport;
+  /** What PowerPilot is unsure about, most consequential first; empty when it is sure. */
+  confirmation_questions?: ConfirmQuestion[];
+  /** How many things were unsure in all (more than are asked when the list is capped). */
+  ambiguous_total?: number;
 }

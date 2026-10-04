@@ -25,6 +25,7 @@ from typing import Optional
 
 import pandas as pd
 
+from app.intelligence.overrides import OverrideError, validate_overrides
 from app.common.logger import get_logger
 from app.core.config import Settings, get_settings
 from app.datasets.cache import ResultCache
@@ -300,7 +301,36 @@ class DatasetService:
             dataset_name=record.filename,
             powerbi_table=record.powerbi_table,
             verify_on=record.verify_on,
+            column_overrides=record.column_overrides,
+            domain_override=record.domain_override,
         )
+
+    def confirm(
+        self,
+        dataset_id: str,
+        column_overrides: Optional[dict[str, str]] = None,
+        domain_override: Optional[str] = None,
+    ) -> DatasetAnalysis:
+        """Apply a person's answers about what columns (and the dataset) are, and re-run the analysis with them.
+
+        Answers are merged into any given earlier (a new answer for the same column replaces the old one), stored in the
+        registry so they survive a restart, and the cached analysis is dropped so nothing computed without them is served.
+        """
+        analysis = self.get_analysis(dataset_id)
+        names = [c.name for c in analysis.result.dataset_profile.columns]
+        try:
+            columns, domain = validate_overrides(names, column_overrides, domain_override)
+        except OverrideError as exc:
+            raise InvalidDatasetError(str(exc)) from exc
+        if not columns and domain is None:
+            raise InvalidDatasetError("Nothing to confirm: give column_overrides or domain_override.")
+
+        record = analysis.record
+        merged_columns = {**record.column_overrides, **columns}
+        merged_domain = domain if domain is not None else record.domain_override
+        self._store.set_overrides(dataset_id, merged_columns, merged_domain)
+        self._cache.invalidate(dataset_id)
+        return self.get_analysis(dataset_id)
 
     def get_source_dataframe(self, dataset_id: str) -> pd.DataFrame:
         """The original uploaded data, exactly as submitted, before any cleaning."""

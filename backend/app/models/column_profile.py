@@ -31,3 +31,7 @@ class ColumnProfile:
     sample_values: list[Any] = field(default_factory=list)
     confidence: float = 0.0
     metadata: dict[str, Any] = field(default_factory=dict)
+    # The two best readings of this column, [{type, confidence}], and whether PowerPilot is unsure between them.
+    candidates: list[dict[str, Any]] = field(default_factory=list)
+    ambiguous: bool = False
+    confirmed: bool = False  # a person said what this column is

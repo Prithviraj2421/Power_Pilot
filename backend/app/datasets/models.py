@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from dataclasses import dataclass
 from typing import Any, Optional
 
@@ -41,6 +42,16 @@ class DatasetRecord:
     powerbi_table: Optional[str] = None
     # Which frame KPIs are verified against: the cleaned one (uploads) or the data as read (live).
     verify_on: str = "cleaned"
+    # JSON {"columns": {name: type}, "domain": str|None}: what a person confirmed about the data
+    overrides_json: Optional[str] = None
+
+    @property
+    def column_overrides(self) -> dict[str, str]:
+        return dict(json.loads(self.overrides_json).get("columns") or {}) if self.overrides_json else {}
+
+    @property
+    def domain_override(self) -> Optional[str]:
+        return json.loads(self.overrides_json).get("domain") if self.overrides_json else None
 
     @property
     def is_live_model(self) -> bool:
@@ -101,6 +112,8 @@ class DatasetRecord:
             "source_file_format": self.source_file_format,
             "source_sheet": self.source_sheet,
             "powerbi_table": self.powerbi_table,
+            "confirmed_columns": self.column_overrides,
+            "confirmed_domain": self.domain_override,
             "source_format": self.source_format,
             "read_with_defaults": self.read_with_defaults,
         }

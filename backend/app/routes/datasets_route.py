@@ -7,7 +7,10 @@ pipeline.
 
 from __future__ import annotations
 
+from typing import Optional
+
 from fastapi import APIRouter, Depends, File, Query, UploadFile
+from pydantic import BaseModel, ConfigDict, Field
 
 from app.common.logger import get_logger
 from app.datasets.service import DatasetService, get_dataset_service
@@ -90,6 +93,37 @@ def get_dataset_result(
     what lets a client restore a workspace after a refresh without re-uploading.
     """
     analysis = service.get_analysis(dataset_id)
+    return {
+        "status": "success",
+        "dataset": analysis.record.to_dict(),
+        "result": analysis.result,
+    }
+
+
+class ConfirmRequest(BaseModel):
+    """Answers to what PowerPilot asked: what some columns are, and/or what kind of data this is."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    column_overrides: dict[str, str] = Field(default_factory=dict, max_length=500, description="{column: semantic type}")
+    domain_override: Optional[str] = Field(None, description="retail | finance | hr | healthcare | marketing | logistics | unknown")
+
+
+@router.post("/{dataset_id}/confirm")
+def confirm_dataset(
+    dataset_id: str,
+    request: ConfirmRequest,
+    service: DatasetService = Depends(get_dataset_service),
+):
+    """Tell PowerPilot what it was unsure about. The analysis is re-run from entity detection with your answers.
+
+    Answers are remembered with the dataset (merged with earlier ones) and the cached analysis is invalidated.
+    """
+    analysis = service.confirm(dataset_id, request.column_overrides, request.domain_override)
+    logger.info(
+        f"Confirmed {len(request.column_overrides)} column(s)"
+        f"{' and the domain' if request.domain_override else ''} for dataset {dataset_id}"
+    )
     return {
         "status": "success",
         "dataset": analysis.record.to_dict(),

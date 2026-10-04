@@ -101,6 +101,14 @@ class Settings(BaseSettings):
     pbi_watch_interval_seconds: float = Field(5.0, gt=0)
     pbi_watch_failures: int = Field(3, ge=1)
 
+    # --- Asking instead of guessing ------------------------------------------------
+    # A column or dataset is "ambiguous" when its best reading scores below the threshold, or the runner-up is within the
+    # margin. Readings below the floor are not plausible enough to be worth a question. Only a handful of questions are shown.
+    ambiguity_threshold: float = Field(0.6, gt=0, le=1)
+    ambiguity_margin: float = Field(0.15, ge=0, lt=1)
+    ambiguity_floor: float = Field(0.25, ge=0, lt=1)
+    max_confirmation_questions: int = Field(5, ge=1, le=20)
+
     # --- Statistical honesty of insights ----------------------------------------
     # Every correlation pair and trend tested is pooled and corrected for multiple testing (Benjamini-Hochberg).
     # A finding becomes an insight only if it survives at this false discovery rate AND |r| (or |tau|) reaches the floor.

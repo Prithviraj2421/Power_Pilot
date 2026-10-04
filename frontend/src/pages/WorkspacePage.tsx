@@ -20,6 +20,7 @@ import { CopilotView } from '../features/copilot/components/CopilotView';
 import { QualityStudioView } from '../features/quality/components/QualityStudioView';
 import { ExportCenterView } from '../features/export/components/ExportCenterView';
 import { ReverseStudioView } from '../features/reverse/components/ReverseStudioView';
+import { ConfirmGate } from '../features/confirm/components/ConfirmGate';
 
 export const WorkspacePage: React.FC = () => {
   const navigate = useNavigate();
@@ -104,6 +105,7 @@ export const WorkspacePage: React.FC = () => {
 
   return (
     <PageContainer>
+      <ConfirmGate>
       <PageHeader
         title={`${dataset_profile.detected_domain.toUpperCase()} Workspace`}
         description={
@@ -167,6 +169,7 @@ export const WorkspacePage: React.FC = () => {
           {activeTab === 'export' && <ExportCenterView />}
         </div>
       </WorkspaceLayout>
+      </ConfirmGate>
     </PageContainer>
   );
 };

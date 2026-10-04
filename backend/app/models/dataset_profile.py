@@ -26,3 +26,5 @@ class DatasetProfile:
     detected_domain: DatasetDomain = DatasetDomain.UNKNOWN
     domain_confidence: float = 0.0
     candidate_domains: list[Any] = field(default_factory=list)
+    domain_ambiguous: bool = False
+    domain_confirmed: bool = False

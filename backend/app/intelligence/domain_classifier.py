@@ -9,6 +9,7 @@ and enriches the DatasetProfile.
 from app.common.enums import DatasetDomain
 from app.common.logger import get_logger
 from app.core.config import get_settings
+from app.intelligence.ambiguity import Candidate, is_ambiguous
 from app.intelligence.domain.base_domain_classifier import BaseDomainClassifier
 from app.intelligence.domain.classifiers import DOMAIN_CLASSIFIER_REGISTRY
 from app.models.dataset_profile import DatasetProfile
@@ -96,5 +97,10 @@ class DomainClassifier:
         # inspectable rather than silently discarded.
 
         profile.candidate_domains = ranked_candidates
+        settings = get_settings()
+        profile.domain_ambiguous = is_ambiguous(
+            [Candidate(r.domain.value, r.confidence) for r in ranked_candidates[:2]],
+            threshold=settings.ambiguity_threshold, margin=settings.ambiguity_margin, floor=settings.ambiguity_floor,
+        )
 
         return ranked_candidates

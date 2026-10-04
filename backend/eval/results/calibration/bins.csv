@@ -1,0 +1,13 @@
+what,low,high,count,confidence,accuracy
+Column semantic types,0.4,0.5,1,0.4,0.0
+Column semantic types,0.5,0.6,330,0.5,0.024242424242424242
+Column semantic types,0.6,0.7,2,0.6,1.0
+Column semantic types,0.7,0.8,16,0.7,0.9375
+Column semantic types,0.8,0.9,10,0.8,0.7
+Column semantic types,0.9,1.0,137,0.978550320623167,0.948905109489051
+Dataset domain,0.0,0.1,19,0.0,0.05263157894736842
+Dataset domain,0.5,0.6,1,0.55,1.0
+Dataset domain,0.6,0.7,1,0.6333,1.0
+Dataset domain,0.7,0.8,1,0.7667,1.0
+Dataset domain,0.8,0.9,2,0.8,1.0
+Dataset domain,0.9,1.0,1,0.95,1.0

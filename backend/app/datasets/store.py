@@ -13,6 +13,7 @@ runs in WAL mode so readers never block on a writer.
 from __future__ import annotations
 
 import hashlib
+import json
 import sqlite3
 import uuid
 from contextlib import contextmanager
@@ -47,7 +48,8 @@ CREATE TABLE IF NOT EXISTS datasets (
     source_file_format   TEXT    NOT NULL DEFAULT 'csv',
     source_sheet         TEXT,
     powerbi_table        TEXT,
-    verify_on            TEXT    NOT NULL DEFAULT 'cleaned'
+    verify_on            TEXT    NOT NULL DEFAULT 'cleaned',
+    overrides_json       TEXT
 );
 CREATE INDEX IF NOT EXISTS idx_datasets_sha      ON datasets (content_sha256);
 CREATE INDEX IF NOT EXISTS idx_datasets_accessed ON datasets (last_accessed_at DESC);
@@ -59,7 +61,7 @@ _COLUMNS = (
     "original_rows, total_rows, total_columns, detected_domain, domain_confidence, "
     "quality_grade, quality_score, quality_issues_count, created_at, last_accessed_at, "
     "source_encoding, source_delimiter, source_file_format, source_sheet, "
-    "powerbi_table, verify_on"
+    "powerbi_table, verify_on, overrides_json"
 )
 
 # Columns added after the first release. CREATE TABLE IF NOT EXISTS does not alter
@@ -71,6 +73,7 @@ _ADDED_COLUMNS: tuple[tuple[str, str], ...] = (
     ("source_sheet", "TEXT"),
     ("powerbi_table", "TEXT"),
     ("verify_on", "TEXT NOT NULL DEFAULT 'cleaned'"),
+    ("overrides_json", "TEXT"),
 )
 
 
@@ -212,7 +215,7 @@ class DatasetStore:
             verify_on=verify_on,
         )
 
-        placeholders = ", ".join(["?"] * 21)
+        placeholders = ", ".join(["?"] * 22)
         with self._connect() as connection:
             connection.execute(
                 f"INSERT INTO datasets ({_COLUMNS}) VALUES ({placeholders})",
@@ -238,6 +241,7 @@ class DatasetStore:
                     record.source_sheet,
                     record.powerbi_table,
                     record.verify_on,
+                    record.overrides_json,
                 ),
             )
 
@@ -246,6 +250,12 @@ class DatasetStore:
             f"{record.size_bytes} bytes, domain={detected_domain})"
         )
         return record
+
+    def set_overrides(self, dataset_id: str, column_overrides: dict, domain_override: Optional[str]) -> None:
+        """Remember a person's answers about what the columns and the dataset are."""
+        payload = json.dumps({"columns": column_overrides, "domain": domain_override}, sort_keys=True)
+        with self._connect() as connection:
+            connection.execute("UPDATE datasets SET overrides_json = ? WHERE dataset_id = ?", (payload, dataset_id))
 
     def touch(self, dataset_id: str) -> None:
         """Record an access so least-recently-used pruning stays meaningful."""

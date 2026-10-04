@@ -43,6 +43,10 @@ assembles the result (the docstring says "12 stages"; the 12th is the assembly).
   legacy xlsx/csv/pdf report into proven formulas (see `docs/prove-it-migration.md`). The search only *proposes*; `verify()` proves.
   Hints (`diagnostics.py`) never become matches. Proven cells become measures via `migration.py`, written by the same engine-checked
   `LiveModelService` writer as KPIs. The IR has date-part filters (`DatePart`) and `Measure.filters` (a tuple).
+- `intelligence/ambiguity.py` + `overrides.py`: entity detection keeps the top-2 readings per column and flags the unsure ones (best < 0.6 or runner-up
+  within 0.15, floor 0.25); the domain classifier does the same. The pipeline emits at most 5 `confirmation_questions`;
+  `POST /api/v1/datasets/{id}/confirm` stores answers in the registry (`overrides_json`), invalidates the cache and re-runs from Stage 3.
+  `python -m scripts.calibration` reports accuracy/ECE and writes a reliability diagram (`eval/results/calibration/`).
 - `export_center/` (xlsx/pdf/docx/html), `services/powerbi_export_service.py` with `common/powerbi_names.py`
   (one table-name and DAX-escaping rule for measures, model and M script), `intelligence/llm/` (fact sheet with a
   stable id and meaning per number + citation verifier: every number the model writes must carry its fact id and match that fact's

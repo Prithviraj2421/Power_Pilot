@@ -22,6 +22,10 @@ export interface ColumnProfile {
   semantic_type?: string;
   sample_values: (string | number | boolean)[];
   confidence: number;
+  /** The two best readings of this column, and whether PowerPilot is unsure between them. */
+  candidates?: { type: string; confidence: number }[];
+  ambiguous?: boolean;
+  confirmed?: boolean;
   metadata?: Record<string, any>;
   statistics?: ColumnStatistics;
 }

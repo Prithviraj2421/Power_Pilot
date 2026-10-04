@@ -4,6 +4,9 @@ from typing import Literal, Optional
 import pandas as pd
 
 from app.common.logger import get_logger, log_execution_time
+from app.core.config import get_settings
+from app.intelligence.ambiguity import build_questions
+from app.intelligence.overrides import apply_column_overrides, apply_domain_override
 from app.data_quality.dqpe_facade import DataQualityPreparationEngine
 from app.intelligence.business_profiler import BusinessProfiler
 from app.intelligence.dashboard_engine import DashboardEngine
@@ -62,13 +65,21 @@ class PowerPilotIntelligencePipeline:
         *,
         powerbi_table: Optional[str] = None,
         verify_on: Literal["cleaned", "source"] = "cleaned",
+        column_overrides: Optional[dict[str, str]] = None,
+        domain_override: Optional[str] = None,
     ) -> MasterIntelligenceResult:
         """Run all 12 stages and return the analysis.
 
         Use :meth:`execute` instead when you also need the cleaned DataFrame.
         """
         return self.execute(
-            df, dataset_name=dataset_name, prep_config=prep_config, powerbi_table=powerbi_table, verify_on=verify_on
+            df,
+            dataset_name=dataset_name,
+            prep_config=prep_config,
+            powerbi_table=powerbi_table,
+            verify_on=verify_on,
+            column_overrides=column_overrides,
+            domain_override=domain_override,
         ).result
 
     @log_execution_time(logger, "Master Intelligence Pipeline Run")
@@ -80,6 +91,8 @@ class PowerPilotIntelligencePipeline:
         *,
         powerbi_table: Optional[str] = None,
         verify_on: Literal["cleaned", "source"] = "cleaned",
+        column_overrides: Optional[dict[str, str]] = None,
+        domain_override: Optional[str] = None,
     ) -> PipelineExecution:
         """Run all 12 stages, returning the analysis and the cleaned DataFrame.
 
@@ -87,6 +100,9 @@ class PowerPilotIntelligencePipeline:
         formulas address it by its real name. ``verify_on`` picks the data KPIs are verified against:
         the cleaned frame (an upload, from which the exported model is built) or the frame as given
         (a live model, which holds the raw data and must be compared with itself).
+
+        ``column_overrides`` ({column: semantic type}) and ``domain_override`` are a person's answers to what
+        PowerPilot was unsure about; they replace the detected values from Stage 3 on.
         """
         logger.info(f"Starting pipeline execution for dataset '{dataset_name}' ({len(df)} rows)")
 
@@ -101,9 +117,12 @@ class PowerPilotIntelligencePipeline:
 
         # Stage 3: Entity Detector
         detected_entities = self.entity_detector.detect(dataset_profile, cleaned_df)
+        apply_column_overrides(dataset_profile, detected_entities, column_overrides)
 
         # Stage 4: Domain Classifier
         self.domain_classifier.classify(dataset_profile)
+        apply_domain_override(dataset_profile, domain_override)
+        confirmation = build_questions(dataset_profile, max_questions=get_settings().max_confirmation_questions)
 
         # Stage 5: KPI Engine. It runs before the Business Profiler so that every KPI shown
         # anywhere (insights, executive summary, dashboard cards, exports) is one that was
@@ -166,6 +185,8 @@ class PowerPilotIntelligencePipeline:
             kpi_report=kpi_report,
             dashboard_report=dashboard_report,
             decision_report=decision_report,
+            confirmation_questions=[q.to_dict() for q in confirmation.questions],
+            ambiguous_total=confirmation.ambiguous_total,
         )
 
         return PipelineExecution(result=result, cleaned_dataframe=cleaned_df)

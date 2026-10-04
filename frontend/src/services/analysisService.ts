@@ -5,6 +5,7 @@ import {
   DatasetListApiResponse,
   DatasetRecord,
   DatasetResultApiResponse,
+  ConfirmAnswers,
 } from '../types';
 
 export class AnalysisService {
@@ -36,6 +37,15 @@ export class AnalysisService {
     const response = await apiClient.get<DatasetResultApiResponse>(
       API_ENDPOINTS.DATASETS.RESULT(datasetId)
     );
+    return response.data;
+  }
+
+  /**
+   * Tell PowerPilot what it was unsure about. The server re-runs the analysis from entity detection with the answers,
+   * remembers them with the dataset, and returns the new analysis.
+   */
+  public static async confirm(datasetId: string, answers: ConfirmAnswers): Promise<DatasetResultApiResponse> {
+    const response = await apiClient.post<DatasetResultApiResponse>(API_ENDPOINTS.DATASETS.CONFIRM(datasetId), answers);
     return response.data;
   }
 

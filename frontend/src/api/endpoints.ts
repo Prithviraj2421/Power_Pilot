@@ -18,6 +18,7 @@ export const API_ENDPOINTS = {
     CACHE_STATS: '/api/v1/datasets/stats/cache',
     DETAIL: (datasetId: string) => `/api/v1/datasets/${datasetId}`,
     RESULT: (datasetId: string) => `/api/v1/datasets/${datasetId}/result`,
+    CONFIRM: (datasetId: string) => `/api/v1/datasets/${datasetId}/confirm`,
     DELETE: (datasetId: string) => `/api/v1/datasets/${datasetId}`,
   },
 

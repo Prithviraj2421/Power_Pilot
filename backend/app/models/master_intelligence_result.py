@@ -30,3 +30,6 @@ class MasterIntelligenceResult:
     kpi_report: Optional[KPIReport] = None
     dashboard_report: Optional[DashboardRecommendationReport] = None
     decision_report: Optional[DecisionReport] = None
+    # What PowerPilot is unsure about, as short questions (at most a handful), and how many things were ambiguous in all.
+    confirmation_questions: list = field(default_factory=list)
+    ambiguous_total: int = 0
