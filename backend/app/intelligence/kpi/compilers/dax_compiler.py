@@ -66,6 +66,11 @@ class DaxCompiler:
             body = f"COUNTROWS({dax_table(self.table)})"
         else:
             body = f"{_FUNCTIONS[measure.op]}({self.ref(measure.column)})"
+        if measure.last_by:
+            # The latest date that has a value, judged inside whatever the filters leave: a filter argument of one
+            # CALCULATE cannot see its siblings, so the filters wrap this CALCULATE instead of sitting beside it.
+            date = self.ref(measure.last_by)
+            body = f"CALCULATE({body}, LASTNONBLANK({date}, CALCULATE({body})))"
         if not measure.filters:
             return body
         return f"CALCULATE({body}, {', '.join(self._filter(f) for f in measure.filters)})"

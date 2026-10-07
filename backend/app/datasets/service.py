@@ -303,6 +303,7 @@ class DatasetService:
             verify_on=record.verify_on,
             column_overrides=record.column_overrides,
             domain_override=record.domain_override,
+            kpi_fixes=record.kpi_fixes,
         )
 
     def confirm(
@@ -331,6 +332,26 @@ class DatasetService:
         self._store.set_overrides(dataset_id, merged_columns, merged_domain)
         self._cache.invalidate(dataset_id)
         return self.get_analysis(dataset_id)
+
+    def set_feedback(self, dataset_id: str, feedback: dict) -> DatasetAnalysis:
+        """Store what a person said about KPIs and re-run the analysis with it (the cached one is dropped)."""
+        self.get_record(dataset_id)
+        self._store.set_feedback(dataset_id, feedback)
+        self._cache.invalidate(dataset_id)
+        return self.get_analysis(dataset_id)
+
+    def record_spot_check(self, dataset_id: str, kpi_key: str, entry: dict) -> None:
+        """Remember an answer to a spot-check. It changes no number, so the cached analysis stays."""
+        record = self.get_record(dataset_id)
+        feedback = record.feedback
+        feedback["spot_checks"][kpi_key] = entry
+        self._store.set_feedback(dataset_id, feedback)
+
+    def kpi_frame(self, analysis: DatasetAnalysis) -> pd.DataFrame:
+        """The frame the analysis verified its KPIs against: the data as read for a live model, else the cleaned data."""
+        if analysis.record.verify_on == "source":
+            return self.get_source_dataframe(analysis.dataset_id)
+        return analysis.cleaned_dataframe
 
     def get_source_dataframe(self, dataset_id: str) -> pd.DataFrame:
         """The original uploaded data, exactly as submitted, before any cleaning."""

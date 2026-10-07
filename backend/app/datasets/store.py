@@ -49,7 +49,8 @@ CREATE TABLE IF NOT EXISTS datasets (
     source_sheet         TEXT,
     powerbi_table        TEXT,
     verify_on            TEXT    NOT NULL DEFAULT 'cleaned',
-    overrides_json       TEXT
+    overrides_json       TEXT,
+    feedback_json        TEXT
 );
 CREATE INDEX IF NOT EXISTS idx_datasets_sha      ON datasets (content_sha256);
 CREATE INDEX IF NOT EXISTS idx_datasets_accessed ON datasets (last_accessed_at DESC);
@@ -61,7 +62,7 @@ _COLUMNS = (
     "original_rows, total_rows, total_columns, detected_domain, domain_confidence, "
     "quality_grade, quality_score, quality_issues_count, created_at, last_accessed_at, "
     "source_encoding, source_delimiter, source_file_format, source_sheet, "
-    "powerbi_table, verify_on, overrides_json"
+    "powerbi_table, verify_on, overrides_json, feedback_json"
 )
 
 # Columns added after the first release. CREATE TABLE IF NOT EXISTS does not alter
@@ -74,6 +75,7 @@ _ADDED_COLUMNS: tuple[tuple[str, str], ...] = (
     ("powerbi_table", "TEXT"),
     ("verify_on", "TEXT NOT NULL DEFAULT 'cleaned'"),
     ("overrides_json", "TEXT"),
+    ("feedback_json", "TEXT"),
 )
 
 
@@ -215,7 +217,7 @@ class DatasetStore:
             verify_on=verify_on,
         )
 
-        placeholders = ", ".join(["?"] * 22)
+        placeholders = ", ".join(["?"] * 23)
         with self._connect() as connection:
             connection.execute(
                 f"INSERT INTO datasets ({_COLUMNS}) VALUES ({placeholders})",
@@ -242,6 +244,7 @@ class DatasetStore:
                     record.powerbi_table,
                     record.verify_on,
                     record.overrides_json,
+                    record.feedback_json,
                 ),
             )
 
@@ -256,6 +259,12 @@ class DatasetStore:
         payload = json.dumps({"columns": column_overrides, "domain": domain_override}, sort_keys=True)
         with self._connect() as connection:
             connection.execute("UPDATE datasets SET overrides_json = ? WHERE dataset_id = ?", (payload, dataset_id))
+
+    def set_feedback(self, dataset_id: str, feedback: dict) -> None:
+        """Remember what a person said about the KPIs: spot-check answers and the columns they chose."""
+        payload = json.dumps(feedback, sort_keys=True)
+        with self._connect() as connection:
+            connection.execute("UPDATE datasets SET feedback_json = ? WHERE dataset_id = ?", (payload, dataset_id))
 
     def touch(self, dataset_id: str) -> None:
         """Record an access so least-recently-used pruning stays meaningful."""

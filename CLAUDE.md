@@ -47,6 +47,13 @@ assembles the result (the docstring says "12 stages"; the 12th is the assembly).
   within 0.15, floor 0.25); the domain classifier does the same. The pipeline emits at most 5 `confirmation_questions`;
   `POST /api/v1/datasets/{id}/confirm` stores answers in the registry (`overrides_json`), invalidates the cache and re-runs from Stage 3.
   `python -m scripts.calibration` reports accuracy/ECE and writes a reliability diagram (`eval/results/calibration/`).
+- `intelligence/kpi/{additivity,sensibility,usefulness,trace,reasons}.py` + `intelligence/explain/` + `routes/kpi_explain_route.py`: is it the RIGHT thing to
+  calculate, and can a shopkeeper check it? Every numeric column is classified once (additive / non-additive / semi-additive / identifier, with evidence,
+  stamped on `ColumnProfile.additivity`). `verify(..., additivity=)` runs a second gate after correctness (SUM of a price or id refused with the average
+  proposed; a stock over time rewritten to `Measure.last_by` = LASTNONBLANK); `KPIEngine` scores usefulness and ranks by it. Each KPI carries a `KPITrace`
+  recorded while the engine works (resolver decisions, gates, rows used/skipped); `explain/card.py` renders the card from it only, in en/hi/mr via
+  structured reasons (`reasons.py`). `GET|POST /datasets/{id}/kpis/{kpi_id}/explain|rows|spot-check|fix`; fixes and answers live in the registry
+  (`feedback_json`) and are re-applied on re-analysis, so the Power BI apply flow picks a fixed KPI up by id unchanged.
 - `export_center/` (xlsx/pdf/docx/html), `services/powerbi_export_service.py` with `common/powerbi_names.py`
   (one table-name and DAX-escaping rule for measures, model and M script), `intelligence/llm/` (fact sheet with a
   stable id and meaning per number + citation verifier: every number the model writes must carry its fact id and match that fact's
@@ -78,3 +85,7 @@ CI (`.github/workflows/ci.yml`): backend on Python 3.12 and 3.13, frontend, and 
 11. A formula is only ever believed after `verify()` recomputes it; models and heuristics propose, hints explain, neither decides.
 12. A correlation or trend is only an insight if it survives Benjamini-Hochberg across ALL tests run for the dataset (`intelligence/stats/significance.py`)
     and clears the effect-size floor (`insight_fdr_q`, `insight_min_effect_size` in config). Plugins return every test via `test_all`; the engine corrects once.
+13. A KPI is shown or exported only if it is verified (calculated correctly) AND sensible: never SUM a per-item value (price, rate, score) or an identifier,
+    and a level over time (stock, balance) takes its last value. A refusal needs a firm class (`additivity_min_confidence`); a shaky one only warns.
+14. Explanations come from the recorded `KPITrace`, never from text written afterwards. A model may only rephrase a card, and every number it writes is
+    re-checked against the card's facts (`explain/rephrase.py`); otherwise the plain card is returned.

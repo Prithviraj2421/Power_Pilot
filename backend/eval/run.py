@@ -27,13 +27,16 @@ from eval.common import RESULTS, Dataset, dataset_ids, load, mean
 from eval.llm import CacheMiss, CachedLLM, ModelUnavailable
 from eval.metrics import copilot as copilot_metric
 from eval.metrics import insights as insight_metric
+from eval import aggregation
+from eval.metrics import faithfulness as faithfulness_metric
 from eval.metrics import kpi as kpi_metric
+from eval.metrics import sensibility as sensibility_metric
 from eval.metrics import reverse as reverse_metric
 from eval.metrics import semantic as semantic_metric
 from eval.reports.generate import reports_for
 from eval.systems import VARIANTS, ablation, run_pipeline
 
-PIPELINE_VARIANTS = ("full", "no_kpi_verifier")
+PIPELINE_VARIANTS = ("full", "no_kpi_verifier", "no_sensibility_gate")
 REVERSE_VARIANTS = ("full", "no_reverse_consistency", "no_reverse_gate")
 COPILOT_SYSTEMS = ("powerpilot_rules", "powerpilot_llm", "powerpilot_llm_no_verifier", "raw_llm")
 NOT_RUN = "not_run"
@@ -96,6 +99,23 @@ def run_dataset(ds: Dataset, variants: set[str], llm: CachedLLM, tables: Tables)
             tables.add("kpi_truth", system=variant, **row)
         tables.add("kpi", system=variant, dataset=ds.id, **scores)
 
+    # nonsense measures (SUM over a price, a rate, a score or an id), judged from the DAX text and the hand labels
+    labels = aggregation.load().get(ds.id, {})
+    for variant, run in runs.items():
+        if run.error:
+            continue
+        rows = sensibility_metric.nonsense_rows(ds.id, labels, run, variant)
+        for row in rows:
+            tables.add("nonsense_items", **row)
+        tables.add("nonsense", system=variant, dataset=ds.id, **sensibility_metric.score(rows))
+
+    for row in sensibility_metric.classifier_rows(ds.id, labels, full.result):
+        tables.add("classifier", system="full", **row)
+
+    # every number on every explanation card must trace to the decision trace or the computed values
+    for row in faithfulness_metric.card_rows(ds.id, full.result, full.cleaned):
+        tables.add("faithfulness", system="full", **row)
+
     # insights on the data and on a column-shuffled copy
     real = insight_metric.claim_count(full.result)
     null_run = run_pipeline(insight_metric.shuffle_columns(ds.frame, 20240601), f"null_{ds.name}")
@@ -126,6 +146,31 @@ def run_dataset(ds: Dataset, variants: set[str], llm: CachedLLM, tables: Tables)
             tables.add("reverse", system=variant, **summary)
             tables.add("timing", dataset=ds.id, system=f"reverse:{variant}", rows=len(ds.frame), columns=len(ds.frame.columns),
                        seconds=round(summary["seconds"], 3), error="")
+
+
+def run_adversarial(variants: set[str], tables: Tables) -> None:
+    """The shop table of prices, rates, ratings, a stock, phone numbers and invoice numbers next to amount and qty."""
+    from tests.kpi.nonsense_data import TRUTH, nonsense_frame
+
+    frame = nonsense_frame()
+    labels = dict(TRUTH)
+    for name, options in (("adversarial_shop", {}), ("adversarial_shop_unknown_domain", {"domain_override": "unknown"})):
+        for variant in PIPELINE_VARIANTS:
+            if variant != "full" and variant not in variants:
+                continue
+            run = run_pipeline(frame, f"{name}.csv", variant, **options)
+            if run.error:
+                log(f"  adversarial run failed ({variant}): {run.error}")
+                continue
+            rows = sensibility_metric.nonsense_rows(name, labels, run, variant)
+            for row in rows:
+                tables.add("nonsense_items", **row)
+            tables.add("nonsense", system=variant, dataset=name, **sensibility_metric.score(rows))
+            if variant == "full":
+                for row in sensibility_metric.classifier_rows(name, labels, run.result):
+                    tables.add("classifier", system="full", **row)
+                for row in faithfulness_metric.card_rows(name, run.result, run.cleaned):
+                    tables.add("faithfulness", system="full", **row)
 
 
 def run_copilot(ds: Dataset, full: Any, llm: CachedLLM, tables: Tables, variants: set[str]) -> None:
@@ -251,11 +296,46 @@ def summary_markdown(t: Tables, datasets: list[str], variants: set[str]) -> str:
 
     kpi = t.frame("kpi")
     rows = []
-    for system in ["full", "no_kpi_verifier", "raw_llm"]:
+    for system in ["full", "no_kpi_verifier", "no_sensibility_gate", "raw_llm"]:
         k = kpi[(kpi["system"] == system) & (kpi.get("status") != NOT_RUN)] if not kpi.empty else kpi
         rows.append([system, str(len(k)), fmt(macro(k, "validity_rate")), fmt(macro(k, "value_accuracy")), fmt(macro(k, "truth_coverage"))] if not k.empty else [system, "not run", "", "", ""])
     section("KPIs", ["system", "datasets", "validity (refs exist and executes)", "value accuracy", "hand-computed KPIs recovered"], rows,
             "Validity and value accuracy are checked by an independent DAX evaluator. Recovery compares against hand-written pandas on the raw file.")
+
+    non = t.frame("nonsense")
+    if not non.empty:
+        rows = []
+        for system in ["full", "no_sensibility_gate"]:
+            for label, part in (("25 datasets", non[(non["system"] == system) & ~non["dataset"].str.startswith("adversarial")]),
+                                ("adversarial shop table", non[(non["system"] == system) & non["dataset"].str.startswith("adversarial")])):
+                if part.empty:
+                    continue
+                emitted, bad = int(part["emitted"].sum()), int(part["nonsense"].sum())
+                rows.append([system, label, str(emitted), str(bad), fmt(bad / emitted if emitted else None), fmt(macro(part, "nonsense_rate"))])
+        section("Nonsense measures", ["system", "data", "KPIs emitted", "nonsense measures", "rate (pooled)", "rate (mean of datasets)"], rows,
+                "A nonsense measure is a KPI whose DAX is SUM over a column the hand labels (eval/aggregation.py, single annotator) call non-additive or an "
+                "identifier, or over a level over time without its last value. `no_sensibility_gate` is the previous behaviour.")
+
+    cls = t.frame("classifier")
+    if not cls.empty:
+        rows = []
+        for label, part in (("25 datasets", cls[~cls["dataset"].str.startswith("adversarial")]), ("adversarial shop table", cls[cls["dataset"].str.startswith("adversarial")])):
+            if part.empty:
+                continue
+            s = sensibility_metric.classifier_score(part.to_dict("records"))
+            rows.append([label, str(s["unsafe_columns"]), str(s["refused"]), fmt(s["recall"]), str(s["additive_columns"]), str(s["wrongly_refused"]), fmt(s["false_refusal_rate"])])
+        section("Additivity classifier (both sides)", ["data", "columns that must not be summed", "refused", "recall", "columns that may be summed", "refused wrongly", "false-refusal rate"], rows,
+                "A column is refused when the classifier is firm it must not be added up. Pooled over hand-labelled numeric columns (ambiguous ones excluded). "
+                "The word lists and the few-codes rule were extended after a first run showed which columns slipped through (that run: 97 of 329 emitted KPIs were "
+                "nonsense measures, 29.5%), so the rates here are tuned on this labelled set and are optimistic for other data.")
+
+    faith = t.frame("faithfulness")
+    if not faith.empty:
+        cards, bad = len(faith), int((~faith["faithful"].astype(bool)).sum())
+        rows = [["full", str(cards), str(int(faith["numbers_checked"].sum())), str(int(faith["unexplained"].sum())), fmt((cards - bad) / cards)]]
+        section("Explanation faithfulness", ["system", "cards (KPI x language)", "numbers checked", "numbers nothing accounts for", "cards with every number accounted for"], rows,
+                "Every number in every sentence of every card (English, Hindi, Marathi; KPIs shown and rejected) must be a recorded fact, a parameter of a recorded "
+                "reason, a literal of the formula, or a value from the owner's own rows.")
 
     ins = t.frame("insights")
     if not ins.empty:
@@ -321,6 +401,8 @@ def main(argv: Optional[list[str]] = None) -> int:
         ds = load(ident)
         run_dataset(ds, variants, llm, tables)
         log(f"{ident:28} {time.perf_counter() - t0:6.1f}s")
+    if args.datasets == ["all"]:
+        run_adversarial(variants, tables)
     from pathlib import Path
 
     out = Path(args.out)

@@ -35,7 +35,7 @@ class LogisticsKPIPlugin(BaseKPIPlugin):
     ) -> tuple[KPICandidate, ...]:
         r = ColumnResolver(dataset_profile, entities)
         freight = r.measure(SemanticType.COST, ("freight", "shipping_cost", "shipping", "cost"))
-        delay = r.measure(None, ("delay", "late"))
+        delay = r.measure(None, ("delay", "late"), summable=False)
         units = r.measure(SemanticType.QUANTITY, ("quantity", "qty", "units", "weight"))
 
         kpis: list[KPICandidate] = []
@@ -43,6 +43,8 @@ class LogisticsKPIPlugin(BaseKPIPlugin):
             kpis.append(
                 KPICandidate(
                     name='Total Freight Expenditure',
+                    question="How much did shipping cost in total?",
+                    roles=r.roles_for(freight),
                     priority=Priority.CRITICAL,
                     confidence=0.94,
                     reason=f"Sum of '{freight}'.",
@@ -55,6 +57,8 @@ class LogisticsKPIPlugin(BaseKPIPlugin):
             kpis.append(
                 KPICandidate(
                     name='Average Shipping Delay Days',
+                    question="On average, how many days late are the deliveries?",
+                    roles=r.roles_for(delay),
                     priority=Priority.HIGH,
                     confidence=0.9,
                     reason=f"Average of '{delay}'.",
@@ -67,6 +71,8 @@ class LogisticsKPIPlugin(BaseKPIPlugin):
             kpis.append(
                 KPICandidate(
                     name='Cost Per Shipped Unit',
+                    question="What does it cost to ship one unit?",
+                    roles=r.roles_for(freight, units),
                     priority=Priority.HIGH,
                     confidence=0.88,
                     reason=f"'{freight}' per unit of '{units}'.",

@@ -19,6 +19,9 @@ export const API_ENDPOINTS = {
     DETAIL: (datasetId: string) => `/api/v1/datasets/${datasetId}`,
     RESULT: (datasetId: string) => `/api/v1/datasets/${datasetId}/result`,
     CONFIRM: (datasetId: string) => `/api/v1/datasets/${datasetId}/confirm`,
+    KPI_EXPLAIN: (datasetId: string, kpiKey: string) => `/api/v1/datasets/${datasetId}/kpis/${kpiKey}/explain`,
+    KPI_SPOT_CHECK: (datasetId: string, kpiKey: string) => `/api/v1/datasets/${datasetId}/kpis/${kpiKey}/spot-check`,
+    KPI_FIX: (datasetId: string, kpiKey: string) => `/api/v1/datasets/${datasetId}/kpis/${kpiKey}/fix`,
     DELETE: (datasetId: string) => `/api/v1/datasets/${datasetId}`,
   },
 

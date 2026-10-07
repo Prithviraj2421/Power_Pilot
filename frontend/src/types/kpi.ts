@@ -15,6 +15,15 @@ export interface KPIRecommendation {
   /** True when the KPI's columns exist, the DAX matches them, and the computed value is finite. */
   verified?: boolean;
   verification_note?: string;
+  /** The question this KPI answers, in plain words. */
+  question?: string;
+  /** Calculated correctly (`verified`) AND worth calculating this way (never a sum of a price or an id). */
+  sensible?: boolean;
+  warnings?: string[];
+  /** 0-1: does it vary, cover most rows and add something the other KPIs do not. */
+  usefulness_score?: number | null;
+  useful?: boolean;
+  usefulness_reasons?: string[];
 }
 
 export interface KPIReport {

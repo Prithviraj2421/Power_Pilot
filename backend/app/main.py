@@ -20,6 +20,7 @@ from app.routes.data_quality_route import router as data_quality_router
 from app.routes.datasets_route import router as datasets_router
 from app.routes.export_center_route import router as export_center_router
 from app.routes.intelligence_route import router as intelligence_router
+from app.routes.kpi_explain_route import router as kpi_explain_router
 from app.powerbi_live.connector import ModelConnectionError
 from app.powerbi_live.launch_support import shutdown_gracefully, start_model_watchdog
 from app.routes.powerbi_live_route import router as powerbi_live_router
@@ -94,6 +95,7 @@ def handle_invalid_dataset(request: Request, exc: InvalidDatasetError) -> JSONRe
 
 
 app.include_router(datasets_router)
+app.include_router(kpi_explain_router)
 app.include_router(data_quality_router)
 app.include_router(intelligence_router)
 app.include_router(powerbi_router)

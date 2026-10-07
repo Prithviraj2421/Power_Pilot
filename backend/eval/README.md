@@ -21,12 +21,24 @@ python -m eval.run --llm-mode record # also call the model (ANTHROPIC_API_KEY) a
 | false-insight rate | `insights.csv` | each column shuffled independently (fixed seed); any CORRELATION or TREND insight on the copy is false by construction |
 | copilot grounding | `copilot.csv` | fixed generic question set; an answer's numbers are checked against every fact true of the dataset (plus, for pipeline systems, the numbers in its own fact sheet) |
 | reverse-engineering | `reverse.csv`, `reverse_cells.csv` | % of correct cells reproduced with the right formula; planted-mistake precision/recall; hint accuracy |
+| nonsense-measure rate | `nonsense.csv`, `nonsense_items.csv` | share of emitted KPIs whose DAX text is SUM over a column the hand labels (`aggregation_labels.json`) call non-additive or an identifier, or over a level over time without its last value. Judged from the DAX string and the labels; no code is shared with the classifier or gate under test. Run on the 25 datasets and on an adversarial shop table (`tests/kpi/nonsense_data.py`) |
+| explanation faithfulness | `faithfulness.csv` | every number in every sentence of every KPI's explanation card (shown and rejected KPIs, English/Hindi/Marathi) must be a recorded fact, a parameter of a recorded reason, a literal of the formula, or a value from the owner's own rows (`metrics/faithfulness.py`) |
 | wall-clock | `timing.csv` | per dataset, per system |
 
 Systems (`eval/systems.py`): `full`; `no_kpi_verifier` (the verify gate replaced by one that approves everything);
+`no_sensibility_gate` (every numeric column counts as additive, i.e. the behaviour before the sensibility gate and the additivity-aware resolver: prices, rates and ids get summed);
 `no_copilot_verifier` (the numeric-claim verifier approves everything); `no_reverse_consistency`; `no_reverse_gate`;
 and the baseline `raw_llm` (the model sees the CSV head and the question only). Ablations patch the single checking function
 inside a context manager; the product code is untouched.
+
+## Aggregation labels (nonsense-measure rate)
+
+`aggregation_labels.json` gives every numeric column of the 25 datasets one of `additive`, `non_additive`, `semi_additive`, `identifier` or `ambiguous`
+(`python -m eval.aggregation` checks that every numeric column is labelled and rewrites the file). They are one person's judgement, written independently of
+the classifier and before looking at what it said; generated column families (W0..W51, X1..X23) are labelled by pattern; 0/1 columns and columns where
+both readings are defensible (a length of stay, whose sum is patient-days) are `ambiguous` and never scored. Only one column in the 25 datasets is
+semi-additive, so the last-value rewrite is exercised by the adversarial table, not by the public data. Treat the rates as indicative, not as
+independent ground truth.
 
 ## Datasets (25)
 
@@ -48,6 +60,8 @@ they are in-distribution; read their results separately.
 
 ## Known limits of this run
 
+* The nonsense-measure ablation shows its effect only where a plugin has no name to go on: the domain plugins pick `amount`/`qty` by name before the
+  detected type is consulted, so on a retail-shaped table the gate is a safety net rather than the thing doing the work (see `summary.md`).
 * **No model-backed result exists yet.** There was no API key when this was built and `eval/cache/llm.jsonl` is empty, so
   `raw_llm`, `powerpilot_llm` and `powerpilot_llm_no_verifier` are reported **not run**, never estimated. `--llm-mode record`
   fills the cache once; reruns are then free.

@@ -3,14 +3,17 @@ from __future__ import annotations
 import math
 import re
 from dataclasses import dataclass
-from typing import Optional
+from typing import Mapping, Optional
 
 import pandas as pd
 
 from app.common.powerbi_names import dax_references
 from app.intelligence.kpi.compilers import DaxCompiler, PandasCompiler
 from app.intelligence.kpi.compilers.pandas_compiler import as_dates
+from app.intelligence.kpi.additivity import AdditivityInfo
 from app.intelligence.kpi.ir import Compare, Difference, Expr, Measure, Op, Ratio, columns_of
+from app.intelligence.kpi.reasons import Reason
+from app.intelligence.kpi.sensibility import check as check_sensible
 
 _NUMERIC_OPS = {Op.SUM, Op.AVERAGE, Op.MIN, Op.MAX}
 _ORDERED = {Compare.GT, Compare.GE, Compare.LT, Compare.LE}
@@ -26,6 +29,13 @@ class Verification:
     note: str
     value: Optional[float] = None
     dax: Optional[str] = None
+    # The second gate, only run when the caller passes ``additivity`` (the KPI engine does; the reverse engine does not).
+    # ``verified`` still means "calculated correctly"; ``sensible`` means "worth calculating this way".
+    sensible: bool = True
+    problems: tuple[Reason, ...] = ()
+    warnings: tuple[Reason, ...] = ()
+    proposal: Optional[Expr] = None
+    proposal_why: Optional[Reason] = None
 
 
 def _measures(expr: Expr) -> list[Measure]:
@@ -71,6 +81,10 @@ def _first_dtype_problem(expr: Expr, df: pd.DataFrame) -> Optional[str]:
             problem = _numeric_problem(df, measure.column, "aggregated numerically")
             if problem:
                 return problem
+        if measure.last_by:
+            problem = _date_problem(df, measure.last_by)
+            if problem:
+                return problem
         for flt in measure.filters:
             if flt.part is not None:
                 problem = _date_problem(df, flt.column)
@@ -90,10 +104,10 @@ def _blank_cells(expr: Expr, df: pd.DataFrame) -> list[str]:
     notes = []
     text_dates = sorted(
         {
-            f.column
+            column
             for m in _measures(expr)
-            for f in m.filters
-            if f.part is not None and not pd.api.types.is_datetime64_any_dtype(df[f.column])
+            for column in (*(f.column for f in m.filters if f.part is not None), *([m.last_by] if m.last_by else []))
+            if not pd.api.types.is_datetime64_any_dtype(df[column])
         }
     )
     for column in text_dates:
@@ -107,7 +121,14 @@ def _blank_cells(expr: Expr, df: pd.DataFrame) -> list[str]:
     return notes
 
 
-def verify(expr: Expr, df: pd.DataFrame, table: str, basis: str = "cleaned dataset") -> Verification:
+def verify(
+    expr: Expr,
+    df: pd.DataFrame,
+    table: str,
+    basis: str = "cleaned dataset",
+    additivity: Optional[Mapping[str, AdditivityInfo]] = None,
+    date_column: Optional[str] = None,
+) -> Verification:
     """
     The gate every KPI passes before it can be exported or shown.
 
@@ -115,6 +136,10 @@ def verify(expr: Expr, df: pd.DataFrame, table: str, basis: str = "cleaned datas
     accepts, (b) the DAX and the expression refer to exactly the same table and columns,
     and (c) computing it on the dataset yields a finite number. ``basis`` only words the note
     ("the cleaned dataset", "the raw table").
+
+    With ``additivity`` (each numeric column's class) a second gate runs after correctness: ``Verification.sensible``
+    is False when the calculation makes no sense (SUM of a price, of an id, a share above 100%), with the reasons and,
+    where there is one, the sensible alternative in ``proposal``. Without it the gate is skipped.
     """
     missing = [c for c in columns_of(expr) if c not in df.columns]
     if missing:
@@ -148,4 +173,11 @@ def verify(expr: Expr, df: pd.DataFrame, table: str, basis: str = "cleaned datas
         return Verification(False, f"result is not a finite number ({value})", dax=dax)
 
     note = "; ".join([f"computed on {len(df):,} rows of the {basis}", *_blank_cells(expr, df)])
-    return Verification(True, note, value=value, dax=dax)
+    if additivity is None:
+        return Verification(True, note, value=value, dax=dax)
+    verdict = check_sensible(expr, df, additivity, date_column=date_column, value=value)
+    return Verification(
+        True, note, value=value, dax=dax,
+        sensible=verdict.sensible, problems=verdict.problems, warnings=verdict.warnings,
+        proposal=verdict.proposal, proposal_why=verdict.proposal_why,
+    )

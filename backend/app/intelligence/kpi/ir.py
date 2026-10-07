@@ -45,6 +45,7 @@ class DatePart(StrEnum):
 
 
 _NEEDS_COLUMN = {Op.SUM, Op.DISTINCT_COUNT, Op.AVERAGE, Op.MIN, Op.MAX}
+_LAST_VALUE_OPS = {Op.SUM, Op.AVERAGE, Op.MIN, Op.MAX}
 
 
 @dataclass(frozen=True)
@@ -75,6 +76,10 @@ class Measure:
     """
     One aggregation of one column, optionally filtered and/or grouped.
 
+    ``last_by`` (a date column) makes it a *last value over time*: after the filters, only the rows on the latest
+    date that has a value for ``column`` are aggregated. That is how a stock or a balance is totalled: across items,
+    but never across time. Only numeric aggregates take it.
+
     ``filters`` are ANDed. For convenience a single ``Filter`` (or ``None``) is accepted and
     normalised to a tuple, so ``Measure(Op.SUM, "amount", Filter(...))`` still reads naturally.
     """
@@ -83,6 +88,7 @@ class Measure:
     column: Optional[str] = None
     filters: tuple[Filter, ...] = ()
     group: Optional[str] = None
+    last_by: Optional[str] = None
 
     def __post_init__(self) -> None:
         if self.filters is None:
@@ -97,6 +103,8 @@ class Measure:
             raise ValueError("a Measure aggregates a column; use Ratio to divide two expressions")
         if self.op in _NEEDS_COLUMN and not self.column:
             raise ValueError(f"{self.op.value} needs a column")
+        if self.last_by is not None and self.op not in _LAST_VALUE_OPS:
+            raise ValueError("a last value over time needs sum, average, min or max")
 
 
 @dataclass(frozen=True)
@@ -129,7 +137,7 @@ def columns_of(expr: Expr) -> tuple[str, ...]:
 
     def walk(node: Expr) -> None:
         if isinstance(node, Measure):
-            for name in (node.column, *(f.column for f in node.filters), node.group):
+            for name in (node.column, *(f.column for f in node.filters), node.group, node.last_by):
                 if name and name not in found:
                     found.append(name)
         elif isinstance(node, Ratio):
@@ -153,3 +161,8 @@ def average(column: str) -> Measure:
 
 def distinct(column: str) -> Measure:
     return Measure(Op.DISTINCT_COUNT, column)
+
+
+def latest_total(column: str, date_column: str) -> Measure:
+    """Sum across items on the latest date that has a value (a stock, a balance, a headcount)."""
+    return Measure(Op.SUM, column, last_by=date_column)

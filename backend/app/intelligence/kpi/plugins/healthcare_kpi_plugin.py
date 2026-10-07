@@ -35,7 +35,7 @@ class HealthcareKPIPlugin(BaseKPIPlugin):
     ) -> tuple[KPICandidate, ...]:
         r = ColumnResolver(dataset_profile, entities)
         patient = r.identifier(None, ("patient", "admission", "encounter"))
-        stay = r.measure(None, ("length_of_stay", "stay", "los"))
+        stay = r.measure(None, ("length_of_stay", "stay", "los"), summable=False)
         treatment_cost = r.measure(SemanticType.COST, ("treatment", "charge", "bill", "cost"))
 
         kpis: list[KPICandidate] = []
@@ -43,6 +43,8 @@ class HealthcareKPIPlugin(BaseKPIPlugin):
             kpis.append(
                 KPICandidate(
                     name='Total Patient Admissions',
+                    question="How many different patients were admitted?",
+                    roles=r.roles_for(patient),
                     priority=Priority.CRITICAL,
                     confidence=0.94,
                     reason=f"Distinct count of '{patient}'.",
@@ -55,6 +57,8 @@ class HealthcareKPIPlugin(BaseKPIPlugin):
             kpis.append(
                 KPICandidate(
                     name='Average Length of Stay (ALOS)',
+                    question="On average, how many days does a patient stay?",
+                    roles=r.roles_for(stay),
                     priority=Priority.HIGH,
                     confidence=0.9,
                     reason=f"Average of '{stay}'.",
@@ -67,6 +71,8 @@ class HealthcareKPIPlugin(BaseKPIPlugin):
             kpis.append(
                 KPICandidate(
                     name='Total Treatment Expenditure',
+                    question="How much was spent on treatment?",
+                    roles=r.roles_for(treatment_cost),
                     priority=Priority.HIGH,
                     confidence=0.88,
                     reason=f"Sum of '{treatment_cost}'.",

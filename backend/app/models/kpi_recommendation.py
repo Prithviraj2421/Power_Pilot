@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+from typing import Any
 
 from app.common.enums import Priority
 
@@ -23,3 +24,16 @@ class KPIRecommendation:
     computed_value: float | None = None
     verified: bool = False
     verification_note: str = ""
+
+    # What the KPI is, so it can be explained, restricted to one month or rebuilt with another column. ``expression`` is the IR.
+    expression: Any = None
+    question: str = ""
+    # Second gate: does it make sense to calculate it this way (never SUM a price)? ``warnings`` are flags that did not reject it.
+    sensible: bool = True
+    warnings: tuple[str, ...] = ()
+    # Third: is it worth showing? 0-1 and why; ``useful`` is False for a constant or a near-duplicate of a simpler KPI.
+    usefulness_score: float | None = None
+    useful: bool = True
+    usefulness_reasons: tuple[str, ...] = ()
+    # What the engine actually did while building it (a ``KPITrace``), recorded, never written afterwards.
+    trace: Any = None

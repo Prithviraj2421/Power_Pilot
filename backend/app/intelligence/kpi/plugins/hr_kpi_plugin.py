@@ -36,13 +36,15 @@ class HRKPIPlugin(BaseKPIPlugin):
         r = ColumnResolver(dataset_profile, entities)
         employee = r.identifier(SemanticType.EMPLOYEE, ("employee", "emp", "staff"))
         salary = r.measure(None, ("salary", "wage", "compensation", "pay"))
-        tenure = r.measure(None, ("tenure", "service", "experience", "years"))
+        tenure = r.measure(None, ("tenure", "service", "experience", "years"), summable=False)
 
         kpis: list[KPICandidate] = []
         if employee:
             kpis.append(
                 KPICandidate(
                     name='Total Active Headcount',
+                    question="How many different people work here?",
+                    roles=r.roles_for(employee),
                     priority=Priority.CRITICAL,
                     confidence=0.95,
                     reason=f"Distinct count of '{employee}'.",
@@ -55,6 +57,8 @@ class HRKPIPlugin(BaseKPIPlugin):
             kpis.append(
                 KPICandidate(
                     name='Total Payroll Expenditure',
+                    question="How much do we pay out in salaries?",
+                    roles=r.roles_for(salary),
                     priority=Priority.HIGH,
                     confidence=0.92,
                     reason=f"Sum of '{salary}'.",
@@ -67,6 +71,8 @@ class HRKPIPlugin(BaseKPIPlugin):
             kpis.append(
                 KPICandidate(
                     name='Average Employee Tenure (Years)',
+                    question="On average, how long have people worked here?",
+                    roles=r.roles_for(tenure),
                     priority=Priority.MEDIUM,
                     confidence=0.86,
                     reason=f"Average of '{tenure}'.",

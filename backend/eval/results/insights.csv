@@ -16,7 +16,7 @@ full,uci_hcv,1,0,0,0,26,False
 full,uci_heart_disease,4,0,0,0,10,False
 full,uci_heart_failure,1,0,0,0,8,False
 full,uci_metro_traffic,0,0,0,0,19,False
-full,uci_online_retail,0,0,0,0,10,False
+full,uci_online_retail,0,0,0,0,9,False
 full,uci_online_shoppers,4,0,0,0,31,False
 full,uci_power_tetouan,5,0,0,0,9,False
 full,uci_predictive_maintenance,5,0,0,0,11,False

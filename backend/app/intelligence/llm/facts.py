@@ -23,9 +23,9 @@ TAG = re.compile(r"\[(F\d+(?:\s*,\s*F\d+)*)\]")
 _NUMBER = re.compile(
     r"""
     (?<![\w.])(?<!\d-)(?<!\d/)
-    [-+]?[$£€]?
-    (?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?
-    (?:\s?(?:%|[KMB](?![A-Za-z])|(?:million|billion|thousand)\b))?
+    [-+]?[$£€₹]?
+    (?:\d{1,3}(?:,\d{3})+|\d{1,2}(?:,\d{2})+,\d{3}|\d+)(?:\.\d+)?
+    (?:\s?(?:%|[KMB](?![A-Za-z])|(?:million|billion|thousand|lakhs?|crores?)\b))?
     (?![\w])(?!-\d)(?!/\d)
     """,
     re.VERBOSE,

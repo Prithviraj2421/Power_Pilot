@@ -51,6 +51,8 @@ def _measure_words(measure: Measure) -> str:
         text = _OP_WORDS[measure.op].format(c=measure.column)
     if measure.filters:
         text += " where " + " and ".join(describe_filter(f) for f in measure.filters)
+    if measure.last_by:
+        text += f", on the latest {measure.last_by} that has a value (not added up over time)"
     return text
 
 
@@ -92,6 +94,8 @@ def shape_of(expr: Expr) -> str:
     """The formula with every filter value replaced by ``*``; equal for cells following one rule."""
     if isinstance(expr, Measure):
         body = f"{expr.op.value}({expr.column or ''})"
+        if expr.last_by:
+            body += f"@last({expr.last_by})"
         if expr.filters:
             body += "[" + ",".join(sorted(_filter_shape(f) for f in expr.filters)) + "]"
         return body

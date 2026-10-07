@@ -81,11 +81,13 @@ class PandasCompiler:
         if not measure.group:
             raise ValueError("evaluate_grouped needs a grouped measure")
         scoped = self._scope(df, measure.filters)
-        plain = Measure(measure.op, measure.column)
+        plain = Measure(measure.op, measure.column, last_by=measure.last_by)
         return {key: self._measure(plain, part) for key, part in scoped.groupby(measure.group, dropna=False)}
 
     def _measure(self, measure: Measure, df: pd.DataFrame) -> Optional[float]:
         scoped = self._scope(df, measure.filters)
+        if measure.last_by:
+            scoped = self._latest(scoped, measure.column, measure.last_by)
         if len(scoped) == 0:
             return None
         if measure.op is Op.COUNT and measure.column is None:
@@ -100,6 +102,15 @@ class PandasCompiler:
             return None
         aggregate = {Op.SUM: numbers.sum, Op.AVERAGE: numbers.mean, Op.MIN: numbers.min, Op.MAX: numbers.max}
         return _blank_if_nan(aggregate[measure.op]())
+
+    @staticmethod
+    def _latest(df: pd.DataFrame, column: str, date_column: str) -> pd.DataFrame:
+        """The rows on the latest date that has a number in ``column`` (what LASTNONBLANK keeps)."""
+        dates = as_dates(df[date_column])
+        has_value = pd.to_numeric(df[column], errors="coerce").notna() & dates.notna()
+        if not has_value.any():
+            return df.iloc[0:0]
+        return df[dates == dates[has_value].max()]
 
     @staticmethod
     def _scope(df: pd.DataFrame, filters: tuple[Filter, ...]) -> pd.DataFrame:

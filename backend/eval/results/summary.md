@@ -17,9 +17,38 @@ Validity and value accuracy are checked by an independent DAX evaluator. Recover
 
 | system | datasets | validity (refs exist and executes) | value accuracy | hand-computed KPIs recovered |
 |---|---|---|---|---|
-| full | 25 | 99.0% | 99.0% | 22.3% |
-| no_kpi_verifier | 25 | 99.0% | 99.0% | 22.3% |
+| full | 25 | 98.9% | 98.9% | 31.5% |
+| no_kpi_verifier | 25 | 98.9% | 98.9% | 31.5% |
+| no_sensibility_gate | 25 | 99.0% | 99.0% | 22.3% |
 | raw_llm | not run |  |  |  |
+
+## Nonsense measures
+
+A nonsense measure is a KPI whose DAX is SUM over a column the hand labels (eval/aggregation.py, single annotator) call non-additive or an identifier, or over a level over time without its last value. `no_sensibility_gate` is the previous behaviour.
+
+| system | data | KPIs emitted | nonsense measures | rate (pooled) | rate (mean of datasets) |
+|---|---|---|---|---|---|
+| full | 25 datasets | 328 | 54 | 16.5% | 19.6% |
+| full | adversarial shop table | 9 | 0 | 0.0% | 0.0% |
+| no_sensibility_gate | 25 datasets | 331 | 191 | 57.7% | 49.2% |
+| no_sensibility_gate | adversarial shop table | 10 | 5 | 50.0% | 35.7% |
+
+## Additivity classifier (both sides)
+
+A column is refused when the classifier is firm it must not be added up. Pooled over hand-labelled numeric columns (ambiguous ones excluded). The word lists and the few-codes rule were extended after a first run showed which columns slipped through (that run: 97 of 329 emitted KPIs were nonsense measures, 29.5%), so the rates here are tuned on this labelled set and are optimistic for other data.
+
+| data | columns that must not be summed | refused | recall | columns that may be summed | refused wrongly | false-refusal rate |
+|---|---|---|---|---|---|---|
+| 25 datasets | 215 | 161 | 74.9% | 115 | 2 | 1.7% |
+| adversarial shop table | 12 | 12 | 100.0% | 4 | 0 | 0.0% |
+
+## Explanation faithfulness
+
+Every number in every sentence of every card (English, Hindi, Marathi; KPIs shown and rejected) must be a recorded fact, a parameter of a recorded reason, a literal of the formula, or a value from the owner's own rows.
+
+| system | cards (KPI x language) | numbers checked | numbers nothing accounts for | cards with every number accounted for |
+|---|---|---|---|---|
+| full | 1011 | 6048 | 0 | 100.0% |
 
 ## Insights on shuffled-column (null) data
 
@@ -54,8 +83,9 @@ Pooled over cells. A planted mistake is detected when its cell is reported NOT_R
 
 | system | runs | mean | median | max |
 |---|---|---|---|---|
-| pipeline:full | 25 | 1.43 | 0.66 | 11.40 |
-| pipeline:no_kpi_verifier | 25 | 1.30 | 0.40 | 10.96 |
-| reverse:full | 24 | 0.29 | 0.10 | 1.95 |
-| reverse:no_reverse_consistency | 24 | 0.30 | 0.12 | 2.18 |
-| reverse:no_reverse_gate | 24 | 0.26 | 0.08 | 1.84 |
+| pipeline:full | 25 | 2.66 | 1.60 | 12.44 |
+| pipeline:no_kpi_verifier | 25 | 2.54 | 1.33 | 11.87 |
+| pipeline:no_sensibility_gate | 25 | 1.43 | 0.69 | 11.48 |
+| reverse:full | 24 | 0.30 | 0.13 | 1.98 |
+| reverse:no_reverse_consistency | 24 | 0.30 | 0.15 | 1.95 |
+| reverse:no_reverse_gate | 24 | 0.31 | 0.12 | 2.31 |

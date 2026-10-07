@@ -96,5 +96,6 @@ def test_engine_falls_back_when_the_domain_plugin_finds_none_of_its_columns(make
     report = KPIEngine().recommend(profile, df=df)
 
     assert report.total_kpis_recommended == 1
-    assert report.all_kpis[0].formula == "SUM('odd'[temperature_c])"
+    # a temperature is a per-reading value: it is averaged, never added up (it used to be summed)
+    assert report.all_kpis[0].formula == "AVERAGE('odd'[temperature_c])"
     assert report.all_kpis[0].verified is True

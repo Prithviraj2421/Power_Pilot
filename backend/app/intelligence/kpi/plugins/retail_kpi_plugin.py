@@ -44,6 +44,8 @@ class RetailKPIPlugin(BaseKPIPlugin):
             kpis.append(
                 KPICandidate(
                     name='Total Sales Revenue',
+                    question="How much money came in from sales?",
+                    roles=r.roles_for(revenue),
                     priority=Priority.CRITICAL,
                     confidence=0.95,
                     reason=f"Primary revenue metric for retail transactions (column '{revenue}').",
@@ -56,6 +58,8 @@ class RetailKPIPlugin(BaseKPIPlugin):
             kpis.append(
                 KPICandidate(
                     name='Average Order Value (AOV)',
+                    question="On average, how much does a customer spend on one order?",
+                    roles=r.roles_for(revenue, order_id),
                     priority=Priority.HIGH,
                     confidence=0.92,
                     reason=f"Total '{revenue}' over distinct '{order_id}' values.",
@@ -68,6 +72,8 @@ class RetailKPIPlugin(BaseKPIPlugin):
             kpis.append(
                 KPICandidate(
                     name='Total Units Sold',
+                    question="How many items did we sell?",
+                    roles=r.roles_for(quantity),
                     priority=Priority.HIGH,
                     confidence=0.9,
                     reason=f"Sum of '{quantity}'.",
@@ -80,6 +86,8 @@ class RetailKPIPlugin(BaseKPIPlugin):
             kpis.append(
                 KPICandidate(
                     name='Active Customer Count',
+                    question="How many different customers bought from us?",
+                    roles=r.roles_for(customer),
                     priority=Priority.MEDIUM,
                     confidence=0.85,
                     reason=f"Distinct count of '{customer}'.",

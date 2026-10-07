@@ -162,7 +162,13 @@ def _evaluate(node: Any, rows: list[dict]) -> Optional[float]:
             return None
         return numerator / denominator
     if name == "CALCULATE":
-        return _evaluate(args[0], [row for row in rows if all(_passes(f, row) for f in args[1:])])
+        scoped = rows
+        for flt in args[1:]:
+            if flt[0] == "call" and flt[1] == "LASTNONBLANK":
+                scoped = _last_non_blank(flt, scoped)
+            else:
+                scoped = [row for row in scoped if _passes(flt, row)]
+        return _evaluate(args[0], scoped)
     if not rows:
         return None
     if name == "COUNTROWS":
@@ -176,6 +182,19 @@ def _evaluate(node: Any, rows: list[dict]) -> Optional[float]:
     if not numbers:
         return None
     return {"SUM": sum, "AVERAGE": lambda xs: sum(xs) / len(xs), "MIN": min, "MAX": max}[name](numbers)
+
+
+def _last_non_blank(node: Any, rows: list[dict]) -> list[dict]:
+    """``LASTNONBLANK(column, expression)`` as a CALCULATE filter: the rows on the latest value of ``column`` for
+    which ``expression``, evaluated over just the rows with that value, is not BLANK."""
+    column, expression = node[2][0], node[2][1]
+    assert column[0] == "ref", "LASTNONBLANK takes a column"
+    seen = [row[column[1]] for row in rows if not _blank(row[column[1]])]
+    for value in sorted(set(seen), reverse=True):
+        here = [row for row in rows if not _blank(row[column[1]]) and row[column[1]] == value]
+        if _evaluate(expression, here) is not None:
+            return here
+    return []
 
 
 def _literal(node: Any) -> Any:

@@ -44,6 +44,8 @@ class DatasetRecord:
     verify_on: str = "cleaned"
     # JSON {"columns": {name: type}, "domain": str|None}: what a person confirmed about the data
     overrides_json: Optional[str] = None
+    # JSON {"kpi_fixes": {kpi key: {role: {column, force, why}}}, "spot_checks": {kpi key: {answer, ...}}}: what a person said about KPIs
+    feedback_json: Optional[str] = None
 
     @property
     def column_overrides(self) -> dict[str, str]:
@@ -52,6 +54,15 @@ class DatasetRecord:
     @property
     def domain_override(self) -> Optional[str]:
         return json.loads(self.overrides_json).get("domain") if self.overrides_json else None
+
+    @property
+    def feedback(self) -> dict:
+        data = json.loads(self.feedback_json) if self.feedback_json else {}
+        return {"kpi_fixes": dict(data.get("kpi_fixes") or {}), "spot_checks": dict(data.get("spot_checks") or {})}
+
+    @property
+    def kpi_fixes(self) -> dict:
+        return self.feedback["kpi_fixes"]
 
     @property
     def is_live_model(self) -> bool:

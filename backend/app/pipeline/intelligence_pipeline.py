@@ -67,6 +67,7 @@ class PowerPilotIntelligencePipeline:
         verify_on: Literal["cleaned", "source"] = "cleaned",
         column_overrides: Optional[dict[str, str]] = None,
         domain_override: Optional[str] = None,
+        kpi_fixes: Optional[dict] = None,
     ) -> MasterIntelligenceResult:
         """Run all 12 stages and return the analysis.
 
@@ -80,6 +81,7 @@ class PowerPilotIntelligencePipeline:
             verify_on=verify_on,
             column_overrides=column_overrides,
             domain_override=domain_override,
+            kpi_fixes=kpi_fixes,
         ).result
 
     @log_execution_time(logger, "Master Intelligence Pipeline Run")
@@ -93,6 +95,7 @@ class PowerPilotIntelligencePipeline:
         verify_on: Literal["cleaned", "source"] = "cleaned",
         column_overrides: Optional[dict[str, str]] = None,
         domain_override: Optional[str] = None,
+        kpi_fixes: Optional[dict] = None,
     ) -> PipelineExecution:
         """Run all 12 stages, returning the analysis and the cleaned DataFrame.
 
@@ -102,7 +105,8 @@ class PowerPilotIntelligencePipeline:
         (a live model, which holds the raw data and must be compared with itself).
 
         ``column_overrides`` ({column: semantic type}) and ``domain_override`` are a person's answers to what
-        PowerPilot was unsure about; they replace the detected values from Stage 3 on.
+        PowerPilot was unsure about; they replace the detected values from Stage 3 on. ``kpi_fixes`` ({kpi key: {role:
+        {column, force}}}) are a person's column choices for individual KPIs, applied to the KPI engine's proposals.
         """
         logger.info(f"Starting pipeline execution for dataset '{dataset_name}' ({len(df)} rows)")
 
@@ -128,7 +132,9 @@ class PowerPilotIntelligencePipeline:
         # anywhere (insights, executive summary, dashboard cards, exports) is one that was
         # compiled to DAX and verified against this cleaned data. Unverified ones are rejected.
         kpi_frame = df if verify_on == "source" else cleaned_df
-        kpi_report = self.kpi_engine.recommend(dataset_profile, entities=detected_entities, df=kpi_frame)
+        kpi_report = self.kpi_engine.recommend(
+            dataset_profile, entities=detected_entities, df=kpi_frame, kpi_fixes=kpi_fixes, basis=verify_on
+        )
 
         # Stage 6: Business Profiler. Its KPI lists are replaced with the verified ones.
         business_profile = self.business_profiler.profile(dataset_profile, detected_entities)

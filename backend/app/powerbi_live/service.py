@@ -1,12 +1,12 @@
 from __future__ import annotations
 
-import re
 from dataclasses import dataclass
 from typing import Any, Optional
 
 import pandas as pd
 
 from app.datasets.service import DatasetNotFoundError, DatasetService
+from app.intelligence.kpi.keys import kpi_key
 from app.intelligence.kpi.dax_executor import disagreement
 from app.models.kpi_recommendation import KPIRecommendation
 from app.powerbi_live.connector import ModelConnectionError, ModelConnector, NewMeasure
@@ -18,8 +18,7 @@ WRITTEN, VERIFIED, REFUSED, EXISTS, FAILED = "written", "verified", "refused", "
 
 def make_kpi_id(dataset_id: str, kpi_name: str) -> str:
     """A stable id for a KPI of one analysis: the dataset's id plus a slug of its name."""
-    slug = re.sub(r"[^a-z0-9]+", "-", kpi_name.lower()).strip("-")
-    return f"{dataset_id}:{slug}"
+    return f"{dataset_id}:{kpi_key(kpi_name)}"
 
 
 @dataclass(frozen=True)

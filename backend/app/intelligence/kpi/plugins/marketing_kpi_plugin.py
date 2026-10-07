@@ -45,6 +45,8 @@ class MarketingKPIPlugin(BaseKPIPlugin):
             kpis.append(
                 KPICandidate(
                     name='Return on Ad Spend (ROAS)',
+                    question="For every 1 spent on ads, how much came back in sales?",
+                    roles=r.roles_for(revenue, spend),
                     priority=Priority.CRITICAL,
                     confidence=0.95,
                     reason=f"'{revenue}' generated per unit of '{spend}'.",
@@ -57,6 +59,8 @@ class MarketingKPIPlugin(BaseKPIPlugin):
             kpis.append(
                 KPICandidate(
                     name='Cost Per Acquisition (CPA)',
+                    question="How much does it cost to win one customer?",
+                    roles=r.roles_for(spend, conversions),
                     priority=Priority.HIGH,
                     confidence=0.9,
                     reason=f"'{spend}' per '{conversions}'.",
@@ -69,6 +73,8 @@ class MarketingKPIPlugin(BaseKPIPlugin):
             kpis.append(
                 KPICandidate(
                     name='Click-Through Rate (CTR %)',
+                    question="Out of every 100 views, how many people clicked?",
+                    roles=r.roles_for(clicks, impressions),
                     priority=Priority.MEDIUM,
                     confidence=0.85,
                     reason=f"'{clicks}' as a share of '{impressions}'.",

@@ -19,8 +19,8 @@ export const KpiStudioView: React.FC<KpiStudioViewProps> = ({ report }) => {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {report.primary_kpis.map((kpi, idx) => (
-          <DaxFormulaCard key={idx} kpi={kpi} />
+        {report.primary_kpis.map((kpi) => (
+          <DaxFormulaCard key={kpi.name} kpi={kpi} />
         ))}
       </div>
 
@@ -30,8 +30,8 @@ export const KpiStudioView: React.FC<KpiStudioViewProps> = ({ report }) => {
             <h3 className="text-lg font-bold text-white mb-1">Secondary Measures</h3>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {report.secondary_kpis.map((kpi, idx) => (
-              <DaxFormulaCard key={idx} kpi={kpi} />
+            {report.secondary_kpis.map((kpi) => (
+              <DaxFormulaCard key={kpi.name} kpi={kpi} />
             ))}
           </div>
         </>

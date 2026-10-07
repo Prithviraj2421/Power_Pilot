@@ -35,3 +35,5 @@ class ColumnProfile:
     candidates: list[dict[str, Any]] = field(default_factory=list)
     ambiguous: bool = False
     confirmed: bool = False  # a person said what this column is
+    # How this numeric column may be aggregated (an ``AdditivityInfo``), set by the KPI engine; None for other columns.
+    additivity: Any = None

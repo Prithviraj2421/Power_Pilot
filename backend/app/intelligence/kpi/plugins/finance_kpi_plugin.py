@@ -42,6 +42,8 @@ class FinanceKPIPlugin(BaseKPIPlugin):
             kpis.append(
                 KPICandidate(
                     name='Gross Operating Revenue',
+                    question="How much money came in?",
+                    roles=r.roles_for(revenue),
                     priority=Priority.CRITICAL,
                     confidence=0.96,
                     reason=f"Core financial revenue metric (column '{revenue}').",
@@ -54,6 +56,8 @@ class FinanceKPIPlugin(BaseKPIPlugin):
             kpis.append(
                 KPICandidate(
                     name='Net EBITDA Profit',
+                    question="How much money was left after the expenses?",
+                    roles=r.roles_for(revenue, expenses),
                     priority=Priority.CRITICAL,
                     confidence=0.94,
                     reason=f"'{revenue}' less '{expenses}'.",
@@ -66,6 +70,8 @@ class FinanceKPIPlugin(BaseKPIPlugin):
             kpis.append(
                 KPICandidate(
                     name='Operating Expense Ratio',
+                    question="Out of every 100 that came in, how much went out on expenses?",
+                    roles=r.roles_for(revenue, expenses),
                     priority=Priority.HIGH,
                     confidence=0.88,
                     reason=f"'{expenses}' as a share of '{revenue}'.",

@@ -108,6 +108,10 @@ class Settings(BaseSettings):
     ambiguity_margin: float = Field(0.15, ge=0, lt=1)
     ambiguity_floor: float = Field(0.25, ge=0, lt=1)
     max_confirmation_questions: int = Field(5, ge=1, le=20)
+    # A column is refused for SUM only when PowerPilot is at least this sure it must not be added up.
+    additivity_min_confidence: float = Field(0.6, ge=0, le=1)
+    # A KPI whose value (as a share of its average) varies less than this across groups or months is not informative.
+    usefulness_min_cv: float = Field(0.05, ge=0, le=1)
 
     # --- Statistical honesty of insights ----------------------------------------
     # Every correlation pair and trend tested is pooled and corrected for multiple testing (Benjamini-Hochberg).

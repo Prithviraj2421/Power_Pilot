@@ -22,6 +22,7 @@ from app.pipeline.intelligence_pipeline import PowerPilotIntelligencePipeline
 VARIANTS = {
     "full": "Everything on.",
     "no_kpi_verifier": "KPI verification gate removed: every candidate KPI is emitted as if verified.",
+    "no_sensibility_gate": "Sensibility gate removed: every numeric column counts as additive, so prices, rates and ids are summed (the old behaviour).",
     "no_copilot_verifier": "The copilot's numeric-claim verifier removed: an LLM answer is shown as written.",
     "no_reverse_consistency": "Reverse-engineering without the neighbour-consistency pass.",
     "no_reverse_gate": "Reverse-engineering that trusts the search value instead of recomputing with verify().",
@@ -29,7 +30,18 @@ VARIANTS = {
 }
 
 
-def _permissive_verify(expr, df: pd.DataFrame, table: str, basis: str = "") -> Verification:
+def _everything_additive(profile, df, entities=None):  # noqa: ANN001
+    """The classifier without a verdict: every numeric column is a quantity, so nothing is refused or rewritten."""
+    from app.intelligence.kpi.additivity import Additivity, AdditivityInfo, _NUMERIC
+
+    out = {}
+    for column in profile.columns:
+        if column.physical_type in _NUMERIC and column.name in df.columns:
+            column.additivity = out[column.name] = AdditivityInfo(column.name, Additivity.ADDITIVE, "ablation: no sensibility gate", 1.0)
+    return out
+
+
+def _permissive_verify(expr, df: pd.DataFrame, table: str, basis: str = "", additivity=None, date_column=None) -> Verification:
     """What `verify` would be without its checks: compile, try to compute, and call it verified regardless."""
     try:
         dax = DaxCompiler(table).compile(expr)
@@ -47,6 +59,8 @@ def ablation(variant: str) -> Iterator[None]:
     patches: list[Any] = []
     if variant == "no_kpi_verifier":
         patches.append(mock.patch("app.intelligence.kpi_engine.verify", _permissive_verify))
+    elif variant == "no_sensibility_gate":
+        patches.append(mock.patch("app.intelligence.kpi_engine.classify_columns", _everything_additive))
     elif variant == "no_copilot_verifier":
         from app.intelligence.llm.facts import strip_citations
         from app.intelligence.llm.verifier import CitationResult
@@ -92,11 +106,11 @@ class PipelineRun:
     error: Optional[str] = None
 
 
-def run_pipeline(df: pd.DataFrame, name: str, variant: str = "full") -> PipelineRun:
+def run_pipeline(df: pd.DataFrame, name: str, variant: str = "full", **options: Any) -> PipelineRun:
     started = time.perf_counter()
     try:
         with ablation(variant):
-            execution = PowerPilotIntelligencePipeline().execute(df.copy(), dataset_name=name)
+            execution = PowerPilotIntelligencePipeline().execute(df.copy(), dataset_name=name, **options)
         return PipelineRun(execution.result, execution.cleaned_dataframe, time.perf_counter() - started)
     except Exception as exc:  # a crash is a result, not a reason to stop the benchmark
         return PipelineRun(None, None, time.perf_counter() - started, f"{type(exc).__name__}: {exc}")

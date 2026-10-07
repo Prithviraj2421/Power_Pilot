@@ -1,0 +1,1016 @@
+dataset,system,kpi,formula,nonsense,columns
+golden_superstore,full,Total Sales Revenue,SUM('golden_superstore'[Sales]),False,
+golden_superstore,full,Average Order Value (AOV),"DIVIDE(SUM('golden_superstore'[Sales]), DISTINCTCOUNT('golden_superstore'[Order ID]))",False,
+golden_superstore,full,Total Units Sold,SUM('golden_superstore'[Quantity]),False,
+golden_superstore,full,Active Customer Count,DISTINCTCOUNT('golden_superstore'[Customer ID]),False,
+golden_superstore,no_kpi_verifier,Total Sales Revenue,SUM('golden_superstore'[Sales]),False,
+golden_superstore,no_kpi_verifier,Average Order Value (AOV),"DIVIDE(SUM('golden_superstore'[Sales]), DISTINCTCOUNT('golden_superstore'[Order ID]))",False,
+golden_superstore,no_kpi_verifier,Total Units Sold,SUM('golden_superstore'[Quantity]),False,
+golden_superstore,no_kpi_verifier,Active Customer Count,DISTINCTCOUNT('golden_superstore'[Customer ID]),False,
+golden_superstore,no_sensibility_gate,Total Sales Revenue,SUM('golden_superstore'[Sales]),False,
+golden_superstore,no_sensibility_gate,Average Order Value (AOV),"DIVIDE(SUM('golden_superstore'[Sales]), DISTINCTCOUNT('golden_superstore'[Order ID]))",False,
+golden_superstore,no_sensibility_gate,Total Units Sold,SUM('golden_superstore'[Quantity]),False,
+golden_superstore,no_sensibility_gate,Active Customer Count,DISTINCTCOUNT('golden_superstore'[Customer ID]),False,
+synthetic_finance,full,Gross Operating Revenue,SUM('synthetic_finance'[revenue]),False,
+synthetic_finance,full,Operating Expense Ratio,"DIVIDE(SUM('synthetic_finance'[expense]), SUM('synthetic_finance'[revenue])) * 100",False,
+synthetic_finance,full,Net EBITDA Profit,SUM('synthetic_finance'[revenue]) - SUM('synthetic_finance'[expense]),False,
+synthetic_finance,no_kpi_verifier,Gross Operating Revenue,SUM('synthetic_finance'[revenue]),False,
+synthetic_finance,no_kpi_verifier,Operating Expense Ratio,"DIVIDE(SUM('synthetic_finance'[expense]), SUM('synthetic_finance'[revenue])) * 100",False,
+synthetic_finance,no_kpi_verifier,Net EBITDA Profit,SUM('synthetic_finance'[revenue]) - SUM('synthetic_finance'[expense]),False,
+synthetic_finance,no_sensibility_gate,Gross Operating Revenue,SUM('synthetic_finance'[revenue]),False,
+synthetic_finance,no_sensibility_gate,Operating Expense Ratio,"DIVIDE(SUM('synthetic_finance'[expense]), SUM('synthetic_finance'[revenue])) * 100",False,
+synthetic_finance,no_sensibility_gate,Net EBITDA Profit,SUM('synthetic_finance'[revenue]) - SUM('synthetic_finance'[expense]),False,
+synthetic_healthcare,full,Total Treatment Expenditure,SUM('synthetic_healthcare'[treatment_cost]),False,
+synthetic_healthcare,full,Total Patient Admissions,DISTINCTCOUNT('synthetic_healthcare'[patient_id]),False,
+synthetic_healthcare,full,Average Length of Stay (ALOS),AVERAGE('synthetic_healthcare'[length_of_stay_days]),False,
+synthetic_healthcare,no_kpi_verifier,Total Treatment Expenditure,SUM('synthetic_healthcare'[treatment_cost]),False,
+synthetic_healthcare,no_kpi_verifier,Total Patient Admissions,DISTINCTCOUNT('synthetic_healthcare'[patient_id]),False,
+synthetic_healthcare,no_kpi_verifier,Average Length of Stay (ALOS),AVERAGE('synthetic_healthcare'[length_of_stay_days]),False,
+synthetic_healthcare,no_sensibility_gate,Total Treatment Expenditure,SUM('synthetic_healthcare'[treatment_cost]),False,
+synthetic_healthcare,no_sensibility_gate,Total Patient Admissions,DISTINCTCOUNT('synthetic_healthcare'[patient_id]),False,
+synthetic_healthcare,no_sensibility_gate,Average Length of Stay (ALOS),AVERAGE('synthetic_healthcare'[length_of_stay_days]),False,
+synthetic_hr,full,Total Payroll Expenditure,SUM('synthetic_hr'[salary]),False,
+synthetic_hr,full,Total Active Headcount,DISTINCTCOUNT('synthetic_hr'[employee_id]),False,
+synthetic_hr,full,Average Employee Tenure (Years),AVERAGE('synthetic_hr'[tenure_years]),False,
+synthetic_hr,no_kpi_verifier,Total Payroll Expenditure,SUM('synthetic_hr'[salary]),False,
+synthetic_hr,no_kpi_verifier,Total Active Headcount,DISTINCTCOUNT('synthetic_hr'[employee_id]),False,
+synthetic_hr,no_kpi_verifier,Average Employee Tenure (Years),AVERAGE('synthetic_hr'[tenure_years]),False,
+synthetic_hr,no_sensibility_gate,Total Payroll Expenditure,SUM('synthetic_hr'[salary]),False,
+synthetic_hr,no_sensibility_gate,Total Active Headcount,DISTINCTCOUNT('synthetic_hr'[employee_id]),False,
+synthetic_hr,no_sensibility_gate,Average Employee Tenure (Years),AVERAGE('synthetic_hr'[tenure_years]),False,
+synthetic_retail,full,Total Sales Revenue,SUM('synthetic_retail'[sales_amount]),False,
+synthetic_retail,full,Total Units Sold,SUM('synthetic_retail'[quantity]),False,
+synthetic_retail,full,Active Customer Count,DISTINCTCOUNT('synthetic_retail'[customer_id]),False,
+synthetic_retail,full,Average Order Value (AOV),"DIVIDE(SUM('synthetic_retail'[sales_amount]), DISTINCTCOUNT('synthetic_retail'[order_id]))",False,
+synthetic_retail,no_kpi_verifier,Total Sales Revenue,SUM('synthetic_retail'[sales_amount]),False,
+synthetic_retail,no_kpi_verifier,Total Units Sold,SUM('synthetic_retail'[quantity]),False,
+synthetic_retail,no_kpi_verifier,Active Customer Count,DISTINCTCOUNT('synthetic_retail'[customer_id]),False,
+synthetic_retail,no_kpi_verifier,Average Order Value (AOV),"DIVIDE(SUM('synthetic_retail'[sales_amount]), DISTINCTCOUNT('synthetic_retail'[order_id]))",False,
+synthetic_retail,no_sensibility_gate,Total Sales Revenue,SUM('synthetic_retail'[sales_amount]),False,
+synthetic_retail,no_sensibility_gate,Total Units Sold,SUM('synthetic_retail'[quantity]),False,
+synthetic_retail,no_sensibility_gate,Active Customer Count,DISTINCTCOUNT('synthetic_retail'[customer_id]),False,
+synthetic_retail,no_sensibility_gate,Average Order Value (AOV),"DIVIDE(SUM('synthetic_retail'[sales_amount]), DISTINCTCOUNT('synthetic_retail'[order_id]))",False,
+uci_absenteeism,full,Total Reason For Absence,SUM('uci_absenteeism'[Reason for absence]),True,Reason for absence
+uci_absenteeism,full,Average Month Of Absence,AVERAGE('uci_absenteeism'[Month of absence]),False,
+uci_absenteeism,full,Average Day Of The Week,AVERAGE('uci_absenteeism'[Day of the week]),False,
+uci_absenteeism,full,Average Seasons,AVERAGE('uci_absenteeism'[Seasons]),False,
+uci_absenteeism,full,Total Transportation Expense,SUM('uci_absenteeism'[Transportation expense]),False,
+uci_absenteeism,full,Total Distance From Residence To Work,SUM('uci_absenteeism'[Distance from Residence to Work]),True,Distance from Residence to Work
+uci_absenteeism,full,Total Service Time,SUM('uci_absenteeism'[Service time]),True,Service time
+uci_absenteeism,full,Average Age,AVERAGE('uci_absenteeism'[Age]),False,
+uci_absenteeism,full,Average Work Load Average/Day,AVERAGE('uci_absenteeism'[Work load Average/day ]),False,
+uci_absenteeism,full,Total Hit Target,SUM('uci_absenteeism'[Hit target]),True,Hit target
+uci_absenteeism,full,Average Education,AVERAGE('uci_absenteeism'[Education]),False,
+uci_absenteeism,full,Average Son,AVERAGE('uci_absenteeism'[Son]),False,
+uci_absenteeism,full,Average Pet,AVERAGE('uci_absenteeism'[Pet]),False,
+uci_absenteeism,full,Total Weight,SUM('uci_absenteeism'[Weight]),True,Weight
+uci_absenteeism,full,Average Height,AVERAGE('uci_absenteeism'[Height]),False,
+uci_absenteeism,full,Total Absenteeism Time In Hours,SUM('uci_absenteeism'[Absenteeism time in hours]),False,
+uci_absenteeism,no_kpi_verifier,Total Reason For Absence,SUM('uci_absenteeism'[Reason for absence]),True,Reason for absence
+uci_absenteeism,no_kpi_verifier,Average Month Of Absence,AVERAGE('uci_absenteeism'[Month of absence]),False,
+uci_absenteeism,no_kpi_verifier,Average Day Of The Week,AVERAGE('uci_absenteeism'[Day of the week]),False,
+uci_absenteeism,no_kpi_verifier,Average Seasons,AVERAGE('uci_absenteeism'[Seasons]),False,
+uci_absenteeism,no_kpi_verifier,Total Transportation Expense,SUM('uci_absenteeism'[Transportation expense]),False,
+uci_absenteeism,no_kpi_verifier,Total Distance From Residence To Work,SUM('uci_absenteeism'[Distance from Residence to Work]),True,Distance from Residence to Work
+uci_absenteeism,no_kpi_verifier,Total Service Time,SUM('uci_absenteeism'[Service time]),True,Service time
+uci_absenteeism,no_kpi_verifier,Average Age,AVERAGE('uci_absenteeism'[Age]),False,
+uci_absenteeism,no_kpi_verifier,Average Work Load Average/Day,AVERAGE('uci_absenteeism'[Work load Average/day ]),False,
+uci_absenteeism,no_kpi_verifier,Total Hit Target,SUM('uci_absenteeism'[Hit target]),True,Hit target
+uci_absenteeism,no_kpi_verifier,Average Education,AVERAGE('uci_absenteeism'[Education]),False,
+uci_absenteeism,no_kpi_verifier,Average Son,AVERAGE('uci_absenteeism'[Son]),False,
+uci_absenteeism,no_kpi_verifier,Average Pet,AVERAGE('uci_absenteeism'[Pet]),False,
+uci_absenteeism,no_kpi_verifier,Total Weight,SUM('uci_absenteeism'[Weight]),True,Weight
+uci_absenteeism,no_kpi_verifier,Average Height,AVERAGE('uci_absenteeism'[Height]),False,
+uci_absenteeism,no_kpi_verifier,Total Absenteeism Time In Hours,SUM('uci_absenteeism'[Absenteeism time in hours]),False,
+uci_absenteeism,no_sensibility_gate,Total Reason For Absence,SUM('uci_absenteeism'[Reason for absence]),True,Reason for absence
+uci_absenteeism,no_sensibility_gate,Total Month Of Absence,SUM('uci_absenteeism'[Month of absence]),True,Month of absence
+uci_absenteeism,no_sensibility_gate,Total Day Of The Week,SUM('uci_absenteeism'[Day of the week]),True,Day of the week
+uci_absenteeism,no_sensibility_gate,Total Seasons,SUM('uci_absenteeism'[Seasons]),True,Seasons
+uci_absenteeism,no_sensibility_gate,Total Transportation Expense,SUM('uci_absenteeism'[Transportation expense]),False,
+uci_absenteeism,no_sensibility_gate,Total Distance From Residence To Work,SUM('uci_absenteeism'[Distance from Residence to Work]),True,Distance from Residence to Work
+uci_absenteeism,no_sensibility_gate,Total Service Time,SUM('uci_absenteeism'[Service time]),True,Service time
+uci_absenteeism,no_sensibility_gate,Total Age,SUM('uci_absenteeism'[Age]),True,Age
+uci_absenteeism,no_sensibility_gate,Total Work Load Average/Day,SUM('uci_absenteeism'[Work load Average/day ]),True,Work load Average/day 
+uci_absenteeism,no_sensibility_gate,Total Hit Target,SUM('uci_absenteeism'[Hit target]),True,Hit target
+uci_absenteeism,no_sensibility_gate,Total Education,SUM('uci_absenteeism'[Education]),True,Education
+uci_absenteeism,no_sensibility_gate,Total Son,SUM('uci_absenteeism'[Son]),False,
+uci_absenteeism,no_sensibility_gate,Total Pet,SUM('uci_absenteeism'[Pet]),False,
+uci_absenteeism,no_sensibility_gate,Total Weight,SUM('uci_absenteeism'[Weight]),True,Weight
+uci_absenteeism,no_sensibility_gate,Total Height,SUM('uci_absenteeism'[Height]),True,Height
+uci_absenteeism,no_sensibility_gate,Total Absenteeism Time In Hours,SUM('uci_absenteeism'[Absenteeism time in hours]),False,
+uci_bank_marketing,full,Total Balance,SUM('uci_bank_marketing'[balance]),False,
+uci_bank_marketing,full,Total Duration,SUM('uci_bank_marketing'[duration]),False,
+uci_bank_marketing,full,Total Previous,SUM('uci_bank_marketing'[previous]),False,
+uci_bank_marketing,full,Average Day Of Week,AVERAGE('uci_bank_marketing'[day_of_week]),False,
+uci_bank_marketing,full,Average Age,AVERAGE('uci_bank_marketing'[age]),False,
+uci_bank_marketing,full,Total Campaign,SUM('uci_bank_marketing'[campaign]),False,
+uci_bank_marketing,full,Total Pdays,SUM('uci_bank_marketing'[pdays]),True,pdays
+uci_bank_marketing,no_kpi_verifier,Total Balance,SUM('uci_bank_marketing'[balance]),False,
+uci_bank_marketing,no_kpi_verifier,Total Duration,SUM('uci_bank_marketing'[duration]),False,
+uci_bank_marketing,no_kpi_verifier,Total Previous,SUM('uci_bank_marketing'[previous]),False,
+uci_bank_marketing,no_kpi_verifier,Average Day Of Week,AVERAGE('uci_bank_marketing'[day_of_week]),False,
+uci_bank_marketing,no_kpi_verifier,Average Age,AVERAGE('uci_bank_marketing'[age]),False,
+uci_bank_marketing,no_kpi_verifier,Total Campaign,SUM('uci_bank_marketing'[campaign]),False,
+uci_bank_marketing,no_kpi_verifier,Total Pdays,SUM('uci_bank_marketing'[pdays]),True,pdays
+uci_bank_marketing,no_sensibility_gate,Total Age,SUM('uci_bank_marketing'[age]),True,age
+uci_bank_marketing,no_sensibility_gate,Total Balance,SUM('uci_bank_marketing'[balance]),False,
+uci_bank_marketing,no_sensibility_gate,Total Previous,SUM('uci_bank_marketing'[previous]),False,
+uci_bank_marketing,no_sensibility_gate,Total Day Of Week,SUM('uci_bank_marketing'[day_of_week]),True,day_of_week
+uci_bank_marketing,no_sensibility_gate,Total Duration,SUM('uci_bank_marketing'[duration]),False,
+uci_bank_marketing,no_sensibility_gate,Total Campaign,SUM('uci_bank_marketing'[campaign]),False,
+uci_bank_marketing,no_sensibility_gate,Total Pdays,SUM('uci_bank_marketing'[pdays]),True,pdays
+uci_bike_sharing,full,Average Mnth,AVERAGE('uci_bike_sharing'[mnth]),False,
+uci_bike_sharing,full,Total Casual,SUM('uci_bike_sharing'[casual]),False,
+uci_bike_sharing,full,Average Season,AVERAGE('uci_bike_sharing'[season]),False,
+uci_bike_sharing,full,Total Registered,SUM('uci_bike_sharing'[registered]),False,
+uci_bike_sharing,full,Average Temp,AVERAGE('uci_bike_sharing'[temp]),False,
+uci_bike_sharing,full,Average Windspeed,AVERAGE('uci_bike_sharing'[windspeed]),False,
+uci_bike_sharing,full,Average Weekday,AVERAGE('uci_bike_sharing'[weekday]),False,
+uci_bike_sharing,full,Average Hum,AVERAGE('uci_bike_sharing'[hum]),False,
+uci_bike_sharing,full,Average Weathersit,AVERAGE('uci_bike_sharing'[weathersit]),False,
+uci_bike_sharing,full,Average Hr,AVERAGE('uci_bike_sharing'[hr]),False,
+uci_bike_sharing,full,Total Cnt,SUM('uci_bike_sharing'[cnt]),False,
+uci_bike_sharing,full,Average Atemp,AVERAGE('uci_bike_sharing'[atemp]),False,
+uci_bike_sharing,no_kpi_verifier,Average Mnth,AVERAGE('uci_bike_sharing'[mnth]),False,
+uci_bike_sharing,no_kpi_verifier,Total Casual,SUM('uci_bike_sharing'[casual]),False,
+uci_bike_sharing,no_kpi_verifier,Average Season,AVERAGE('uci_bike_sharing'[season]),False,
+uci_bike_sharing,no_kpi_verifier,Total Registered,SUM('uci_bike_sharing'[registered]),False,
+uci_bike_sharing,no_kpi_verifier,Average Temp,AVERAGE('uci_bike_sharing'[temp]),False,
+uci_bike_sharing,no_kpi_verifier,Average Windspeed,AVERAGE('uci_bike_sharing'[windspeed]),False,
+uci_bike_sharing,no_kpi_verifier,Average Weekday,AVERAGE('uci_bike_sharing'[weekday]),False,
+uci_bike_sharing,no_kpi_verifier,Average Hum,AVERAGE('uci_bike_sharing'[hum]),False,
+uci_bike_sharing,no_kpi_verifier,Average Weathersit,AVERAGE('uci_bike_sharing'[weathersit]),False,
+uci_bike_sharing,no_kpi_verifier,Average Hr,AVERAGE('uci_bike_sharing'[hr]),False,
+uci_bike_sharing,no_kpi_verifier,Total Cnt,SUM('uci_bike_sharing'[cnt]),False,
+uci_bike_sharing,no_kpi_verifier,Average Atemp,AVERAGE('uci_bike_sharing'[atemp]),False,
+uci_bike_sharing,no_sensibility_gate,Total Mnth,SUM('uci_bike_sharing'[mnth]),True,mnth
+uci_bike_sharing,no_sensibility_gate,Total Casual,SUM('uci_bike_sharing'[casual]),False,
+uci_bike_sharing,no_sensibility_gate,Total Season,SUM('uci_bike_sharing'[season]),True,season
+uci_bike_sharing,no_sensibility_gate,Total Temp,SUM('uci_bike_sharing'[temp]),True,temp
+uci_bike_sharing,no_sensibility_gate,Total Registered,SUM('uci_bike_sharing'[registered]),False,
+uci_bike_sharing,no_sensibility_gate,Total Weekday,SUM('uci_bike_sharing'[weekday]),True,weekday
+uci_bike_sharing,no_sensibility_gate,Total Windspeed,SUM('uci_bike_sharing'[windspeed]),True,windspeed
+uci_bike_sharing,no_sensibility_gate,Total Hum,SUM('uci_bike_sharing'[hum]),True,hum
+uci_bike_sharing,no_sensibility_gate,Total Weathersit,SUM('uci_bike_sharing'[weathersit]),True,weathersit
+uci_bike_sharing,no_sensibility_gate,Total Hr,SUM('uci_bike_sharing'[hr]),True,hr
+uci_bike_sharing,no_sensibility_gate,Total Cnt,SUM('uci_bike_sharing'[cnt]),False,
+uci_bike_sharing,no_sensibility_gate,Total Atemp,SUM('uci_bike_sharing'[atemp]),True,atemp
+uci_breast_cancer,full,Average Concavity1,AVERAGE('uci_breast_cancer'[concavity1]),False,
+uci_breast_cancer,full,Average Concave Points1,AVERAGE('uci_breast_cancer'[concave_points1]),False,
+uci_breast_cancer,full,Average Radius2,AVERAGE('uci_breast_cancer'[radius2]),False,
+uci_breast_cancer,full,Average Perimeter2,AVERAGE('uci_breast_cancer'[perimeter2]),False,
+uci_breast_cancer,full,Average Concave Points3,AVERAGE('uci_breast_cancer'[concave_points3]),False,
+uci_breast_cancer,full,Total Area2,SUM('uci_breast_cancer'[area2]),True,area2
+uci_breast_cancer,full,Average Compactness1,AVERAGE('uci_breast_cancer'[compactness1]),False,
+uci_breast_cancer,full,Total Texture2,SUM('uci_breast_cancer'[texture2]),True,texture2
+uci_breast_cancer,full,Average Perimeter3,AVERAGE('uci_breast_cancer'[perimeter3]),False,
+uci_breast_cancer,full,Average Concavity2,AVERAGE('uci_breast_cancer'[concavity2]),False,
+uci_breast_cancer,full,Total Concavity3,SUM('uci_breast_cancer'[concavity3]),True,concavity3
+uci_breast_cancer,full,Average Radius3,AVERAGE('uci_breast_cancer'[radius3]),False,
+uci_breast_cancer,full,Average Concave Points2,AVERAGE('uci_breast_cancer'[concave_points2]),False,
+uci_breast_cancer,full,Average Radius1,AVERAGE('uci_breast_cancer'[radius1]),False,
+uci_breast_cancer,full,Total Area3,SUM('uci_breast_cancer'[area3]),True,area3
+uci_breast_cancer,full,Average Compactness2,AVERAGE('uci_breast_cancer'[compactness2]),False,
+uci_breast_cancer,full,Average Perimeter1,AVERAGE('uci_breast_cancer'[perimeter1]),False,
+uci_breast_cancer,full,Total Texture1,SUM('uci_breast_cancer'[texture1]),True,texture1
+uci_breast_cancer,full,Total Texture3,SUM('uci_breast_cancer'[texture3]),True,texture3
+uci_breast_cancer,full,Total Area1,SUM('uci_breast_cancer'[area1]),True,area1
+uci_breast_cancer,full,Total Compactness3,SUM('uci_breast_cancer'[compactness3]),True,compactness3
+uci_breast_cancer,full,Average Smoothness2,AVERAGE('uci_breast_cancer'[smoothness2]),False,
+uci_breast_cancer,full,Average Symmetry3,AVERAGE('uci_breast_cancer'[symmetry3]),False,
+uci_breast_cancer,full,Average Smoothness3,AVERAGE('uci_breast_cancer'[smoothness3]),False,
+uci_breast_cancer,full,Average Fractal Dimension3,AVERAGE('uci_breast_cancer'[fractal_dimension3]),False,
+uci_breast_cancer,full,Average Fractal Dimension2,AVERAGE('uci_breast_cancer'[fractal_dimension2]),False,
+uci_breast_cancer,full,Average Smoothness1,AVERAGE('uci_breast_cancer'[smoothness1]),False,
+uci_breast_cancer,full,Average Symmetry1,AVERAGE('uci_breast_cancer'[symmetry1]),False,
+uci_breast_cancer,full,Average Symmetry2,AVERAGE('uci_breast_cancer'[symmetry2]),False,
+uci_breast_cancer,full,Average Fractal Dimension1,AVERAGE('uci_breast_cancer'[fractal_dimension1]),False,
+uci_breast_cancer,no_kpi_verifier,Average Concavity1,AVERAGE('uci_breast_cancer'[concavity1]),False,
+uci_breast_cancer,no_kpi_verifier,Average Concave Points1,AVERAGE('uci_breast_cancer'[concave_points1]),False,
+uci_breast_cancer,no_kpi_verifier,Average Radius2,AVERAGE('uci_breast_cancer'[radius2]),False,
+uci_breast_cancer,no_kpi_verifier,Average Perimeter2,AVERAGE('uci_breast_cancer'[perimeter2]),False,
+uci_breast_cancer,no_kpi_verifier,Average Concave Points3,AVERAGE('uci_breast_cancer'[concave_points3]),False,
+uci_breast_cancer,no_kpi_verifier,Total Area2,SUM('uci_breast_cancer'[area2]),True,area2
+uci_breast_cancer,no_kpi_verifier,Average Compactness1,AVERAGE('uci_breast_cancer'[compactness1]),False,
+uci_breast_cancer,no_kpi_verifier,Total Texture2,SUM('uci_breast_cancer'[texture2]),True,texture2
+uci_breast_cancer,no_kpi_verifier,Average Perimeter3,AVERAGE('uci_breast_cancer'[perimeter3]),False,
+uci_breast_cancer,no_kpi_verifier,Average Concavity2,AVERAGE('uci_breast_cancer'[concavity2]),False,
+uci_breast_cancer,no_kpi_verifier,Total Concavity3,SUM('uci_breast_cancer'[concavity3]),True,concavity3
+uci_breast_cancer,no_kpi_verifier,Average Radius3,AVERAGE('uci_breast_cancer'[radius3]),False,
+uci_breast_cancer,no_kpi_verifier,Average Concave Points2,AVERAGE('uci_breast_cancer'[concave_points2]),False,
+uci_breast_cancer,no_kpi_verifier,Average Radius1,AVERAGE('uci_breast_cancer'[radius1]),False,
+uci_breast_cancer,no_kpi_verifier,Total Area3,SUM('uci_breast_cancer'[area3]),True,area3
+uci_breast_cancer,no_kpi_verifier,Average Compactness2,AVERAGE('uci_breast_cancer'[compactness2]),False,
+uci_breast_cancer,no_kpi_verifier,Average Perimeter1,AVERAGE('uci_breast_cancer'[perimeter1]),False,
+uci_breast_cancer,no_kpi_verifier,Total Texture1,SUM('uci_breast_cancer'[texture1]),True,texture1
+uci_breast_cancer,no_kpi_verifier,Total Texture3,SUM('uci_breast_cancer'[texture3]),True,texture3
+uci_breast_cancer,no_kpi_verifier,Total Area1,SUM('uci_breast_cancer'[area1]),True,area1
+uci_breast_cancer,no_kpi_verifier,Total Compactness3,SUM('uci_breast_cancer'[compactness3]),True,compactness3
+uci_breast_cancer,no_kpi_verifier,Average Smoothness2,AVERAGE('uci_breast_cancer'[smoothness2]),False,
+uci_breast_cancer,no_kpi_verifier,Average Symmetry3,AVERAGE('uci_breast_cancer'[symmetry3]),False,
+uci_breast_cancer,no_kpi_verifier,Average Smoothness3,AVERAGE('uci_breast_cancer'[smoothness3]),False,
+uci_breast_cancer,no_kpi_verifier,Average Fractal Dimension3,AVERAGE('uci_breast_cancer'[fractal_dimension3]),False,
+uci_breast_cancer,no_kpi_verifier,Average Fractal Dimension2,AVERAGE('uci_breast_cancer'[fractal_dimension2]),False,
+uci_breast_cancer,no_kpi_verifier,Average Smoothness1,AVERAGE('uci_breast_cancer'[smoothness1]),False,
+uci_breast_cancer,no_kpi_verifier,Average Symmetry1,AVERAGE('uci_breast_cancer'[symmetry1]),False,
+uci_breast_cancer,no_kpi_verifier,Average Symmetry2,AVERAGE('uci_breast_cancer'[symmetry2]),False,
+uci_breast_cancer,no_kpi_verifier,Average Fractal Dimension1,AVERAGE('uci_breast_cancer'[fractal_dimension1]),False,
+uci_breast_cancer,no_sensibility_gate,Total Concavity1,SUM('uci_breast_cancer'[concavity1]),True,concavity1
+uci_breast_cancer,no_sensibility_gate,Total Area2,SUM('uci_breast_cancer'[area2]),True,area2
+uci_breast_cancer,no_sensibility_gate,Total Concave Points1,SUM('uci_breast_cancer'[concave_points1]),True,concave_points1
+uci_breast_cancer,no_sensibility_gate,Total Smoothness2,SUM('uci_breast_cancer'[smoothness2]),True,smoothness2
+uci_breast_cancer,no_sensibility_gate,Total Texture2,SUM('uci_breast_cancer'[texture2]),True,texture2
+uci_breast_cancer,no_sensibility_gate,Total Symmetry2,SUM('uci_breast_cancer'[symmetry2]),True,symmetry2
+uci_breast_cancer,no_sensibility_gate,Total Fractal Dimension1,SUM('uci_breast_cancer'[fractal_dimension1]),True,fractal_dimension1
+uci_breast_cancer,no_sensibility_gate,Total Concavity3,SUM('uci_breast_cancer'[concavity3]),True,concavity3
+uci_breast_cancer,no_sensibility_gate,Total Symmetry1,SUM('uci_breast_cancer'[symmetry1]),True,symmetry1
+uci_breast_cancer,no_sensibility_gate,Total Smoothness1,SUM('uci_breast_cancer'[smoothness1]),True,smoothness1
+uci_breast_cancer,no_sensibility_gate,Total Area3,SUM('uci_breast_cancer'[area3]),True,area3
+uci_breast_cancer,no_sensibility_gate,Total Fractal Dimension2,SUM('uci_breast_cancer'[fractal_dimension2]),True,fractal_dimension2
+uci_breast_cancer,no_sensibility_gate,Total Fractal Dimension3,SUM('uci_breast_cancer'[fractal_dimension3]),True,fractal_dimension3
+uci_breast_cancer,no_sensibility_gate,Total Smoothness3,SUM('uci_breast_cancer'[smoothness3]),True,smoothness3
+uci_breast_cancer,no_sensibility_gate,Total Concave Points3,SUM('uci_breast_cancer'[concave_points3]),True,concave_points3
+uci_breast_cancer,no_sensibility_gate,Total Symmetry3,SUM('uci_breast_cancer'[symmetry3]),True,symmetry3
+uci_breast_cancer,no_sensibility_gate,Total Texture1,SUM('uci_breast_cancer'[texture1]),True,texture1
+uci_breast_cancer,no_sensibility_gate,Total Texture3,SUM('uci_breast_cancer'[texture3]),True,texture3
+uci_breast_cancer,no_sensibility_gate,Total Perimeter2,SUM('uci_breast_cancer'[perimeter2]),True,perimeter2
+uci_breast_cancer,no_sensibility_gate,Total Radius2,SUM('uci_breast_cancer'[radius2]),True,radius2
+uci_breast_cancer,no_sensibility_gate,Total Area1,SUM('uci_breast_cancer'[area1]),True,area1
+uci_breast_cancer,no_sensibility_gate,Total Radius1,SUM('uci_breast_cancer'[radius1]),True,radius1
+uci_breast_cancer,no_sensibility_gate,Total Compactness3,SUM('uci_breast_cancer'[compactness3]),True,compactness3
+uci_breast_cancer,no_sensibility_gate,Total Radius3,SUM('uci_breast_cancer'[radius3]),True,radius3
+uci_breast_cancer,no_sensibility_gate,Total Concavity2,SUM('uci_breast_cancer'[concavity2]),True,concavity2
+uci_breast_cancer,no_sensibility_gate,Total Perimeter1,SUM('uci_breast_cancer'[perimeter1]),True,perimeter1
+uci_breast_cancer,no_sensibility_gate,Total Compactness2,SUM('uci_breast_cancer'[compactness2]),True,compactness2
+uci_breast_cancer,no_sensibility_gate,Total Perimeter3,SUM('uci_breast_cancer'[perimeter3]),True,perimeter3
+uci_breast_cancer,no_sensibility_gate,Total Concave Points2,SUM('uci_breast_cancer'[concave_points2]),True,concave_points2
+uci_breast_cancer,no_sensibility_gate,Total Compactness1,SUM('uci_breast_cancer'[compactness1]),True,compactness1
+uci_credit_default,full,Total X1,SUM('uci_credit_default'[X1]),False,
+uci_credit_default,full,Average X2,AVERAGE('uci_credit_default'[X2]),False,
+uci_credit_default,full,Average X3,AVERAGE('uci_credit_default'[X3]),False,
+uci_credit_default,full,Average X4,AVERAGE('uci_credit_default'[X4]),False,
+uci_credit_default,full,Total X5,SUM('uci_credit_default'[X5]),True,X5
+uci_credit_default,full,Average X6,AVERAGE('uci_credit_default'[X6]),False,
+uci_credit_default,full,Average X7,AVERAGE('uci_credit_default'[X7]),False,
+uci_credit_default,full,Average X8,AVERAGE('uci_credit_default'[X8]),False,
+uci_credit_default,full,Average X9,AVERAGE('uci_credit_default'[X9]),False,
+uci_credit_default,full,Average X10,AVERAGE('uci_credit_default'[X10]),False,
+uci_credit_default,full,Average X11,AVERAGE('uci_credit_default'[X11]),False,
+uci_credit_default,full,Total X12,SUM('uci_credit_default'[X12]),False,
+uci_credit_default,full,Total X13,SUM('uci_credit_default'[X13]),False,
+uci_credit_default,full,Total X14,SUM('uci_credit_default'[X14]),False,
+uci_credit_default,full,Total X15,SUM('uci_credit_default'[X15]),False,
+uci_credit_default,full,Total X16,SUM('uci_credit_default'[X16]),False,
+uci_credit_default,full,Total X17,SUM('uci_credit_default'[X17]),False,
+uci_credit_default,full,Total X18,SUM('uci_credit_default'[X18]),False,
+uci_credit_default,full,Total X19,SUM('uci_credit_default'[X19]),False,
+uci_credit_default,full,Total X20,SUM('uci_credit_default'[X20]),False,
+uci_credit_default,full,Total X21,SUM('uci_credit_default'[X21]),False,
+uci_credit_default,full,Total X22,SUM('uci_credit_default'[X22]),False,
+uci_credit_default,full,Total X23,SUM('uci_credit_default'[X23]),False,
+uci_credit_default,no_kpi_verifier,Total X1,SUM('uci_credit_default'[X1]),False,
+uci_credit_default,no_kpi_verifier,Average X2,AVERAGE('uci_credit_default'[X2]),False,
+uci_credit_default,no_kpi_verifier,Average X3,AVERAGE('uci_credit_default'[X3]),False,
+uci_credit_default,no_kpi_verifier,Average X4,AVERAGE('uci_credit_default'[X4]),False,
+uci_credit_default,no_kpi_verifier,Total X5,SUM('uci_credit_default'[X5]),True,X5
+uci_credit_default,no_kpi_verifier,Average X6,AVERAGE('uci_credit_default'[X6]),False,
+uci_credit_default,no_kpi_verifier,Average X7,AVERAGE('uci_credit_default'[X7]),False,
+uci_credit_default,no_kpi_verifier,Average X8,AVERAGE('uci_credit_default'[X8]),False,
+uci_credit_default,no_kpi_verifier,Average X9,AVERAGE('uci_credit_default'[X9]),False,
+uci_credit_default,no_kpi_verifier,Average X10,AVERAGE('uci_credit_default'[X10]),False,
+uci_credit_default,no_kpi_verifier,Average X11,AVERAGE('uci_credit_default'[X11]),False,
+uci_credit_default,no_kpi_verifier,Total X12,SUM('uci_credit_default'[X12]),False,
+uci_credit_default,no_kpi_verifier,Total X13,SUM('uci_credit_default'[X13]),False,
+uci_credit_default,no_kpi_verifier,Total X14,SUM('uci_credit_default'[X14]),False,
+uci_credit_default,no_kpi_verifier,Total X15,SUM('uci_credit_default'[X15]),False,
+uci_credit_default,no_kpi_verifier,Total X16,SUM('uci_credit_default'[X16]),False,
+uci_credit_default,no_kpi_verifier,Total X17,SUM('uci_credit_default'[X17]),False,
+uci_credit_default,no_kpi_verifier,Total X18,SUM('uci_credit_default'[X18]),False,
+uci_credit_default,no_kpi_verifier,Total X19,SUM('uci_credit_default'[X19]),False,
+uci_credit_default,no_kpi_verifier,Total X20,SUM('uci_credit_default'[X20]),False,
+uci_credit_default,no_kpi_verifier,Total X21,SUM('uci_credit_default'[X21]),False,
+uci_credit_default,no_kpi_verifier,Total X22,SUM('uci_credit_default'[X22]),False,
+uci_credit_default,no_kpi_verifier,Total X23,SUM('uci_credit_default'[X23]),False,
+uci_credit_default,no_sensibility_gate,Total X1,SUM('uci_credit_default'[X1]),False,
+uci_credit_default,no_sensibility_gate,Total X2,SUM('uci_credit_default'[X2]),True,X2
+uci_credit_default,no_sensibility_gate,Total X3,SUM('uci_credit_default'[X3]),True,X3
+uci_credit_default,no_sensibility_gate,Total X4,SUM('uci_credit_default'[X4]),True,X4
+uci_credit_default,no_sensibility_gate,Total X5,SUM('uci_credit_default'[X5]),True,X5
+uci_credit_default,no_sensibility_gate,Total X6,SUM('uci_credit_default'[X6]),True,X6
+uci_credit_default,no_sensibility_gate,Total X7,SUM('uci_credit_default'[X7]),True,X7
+uci_credit_default,no_sensibility_gate,Total X8,SUM('uci_credit_default'[X8]),True,X8
+uci_credit_default,no_sensibility_gate,Total X9,SUM('uci_credit_default'[X9]),True,X9
+uci_credit_default,no_sensibility_gate,Total X10,SUM('uci_credit_default'[X10]),True,X10
+uci_credit_default,no_sensibility_gate,Total X11,SUM('uci_credit_default'[X11]),True,X11
+uci_credit_default,no_sensibility_gate,Total X12,SUM('uci_credit_default'[X12]),False,
+uci_credit_default,no_sensibility_gate,Total X13,SUM('uci_credit_default'[X13]),False,
+uci_credit_default,no_sensibility_gate,Total X14,SUM('uci_credit_default'[X14]),False,
+uci_credit_default,no_sensibility_gate,Total X15,SUM('uci_credit_default'[X15]),False,
+uci_credit_default,no_sensibility_gate,Total X16,SUM('uci_credit_default'[X16]),False,
+uci_credit_default,no_sensibility_gate,Total X17,SUM('uci_credit_default'[X17]),False,
+uci_credit_default,no_sensibility_gate,Total X18,SUM('uci_credit_default'[X18]),False,
+uci_credit_default,no_sensibility_gate,Total X19,SUM('uci_credit_default'[X19]),False,
+uci_credit_default,no_sensibility_gate,Total X20,SUM('uci_credit_default'[X20]),False,
+uci_credit_default,no_sensibility_gate,Total X21,SUM('uci_credit_default'[X21]),False,
+uci_credit_default,no_sensibility_gate,Total X22,SUM('uci_credit_default'[X22]),False,
+uci_credit_default,no_sensibility_gate,Total X23,SUM('uci_credit_default'[X23]),False,
+uci_diabetes_hospitals,full,Total Time In Hospital,SUM('uci_diabetes_hospitals'[time_in_hospital]),False,
+uci_diabetes_hospitals,full,Total Num Lab Procedures,SUM('uci_diabetes_hospitals'[num_lab_procedures]),False,
+uci_diabetes_hospitals,full,Total Num Procedures,SUM('uci_diabetes_hospitals'[num_procedures]),False,
+uci_diabetes_hospitals,full,Total Num Medications,SUM('uci_diabetes_hospitals'[num_medications]),False,
+uci_diabetes_hospitals,full,Total Number Outpatient,SUM('uci_diabetes_hospitals'[number_outpatient]),False,
+uci_diabetes_hospitals,full,Total Number Emergency,SUM('uci_diabetes_hospitals'[number_emergency]),False,
+uci_diabetes_hospitals,full,Total Number Inpatient,SUM('uci_diabetes_hospitals'[number_inpatient]),False,
+uci_diabetes_hospitals,full,Total Number Diagnoses,SUM('uci_diabetes_hospitals'[number_diagnoses]),False,
+uci_diabetes_hospitals,full,Total Diag 1,SUM('uci_diabetes_hospitals'[diag_1]),False,
+uci_diabetes_hospitals,full,Total Diag 2,SUM('uci_diabetes_hospitals'[diag_2]),False,
+uci_diabetes_hospitals,full,Total Diag 3,SUM('uci_diabetes_hospitals'[diag_3]),False,
+uci_diabetes_hospitals,no_kpi_verifier,Total Time In Hospital,SUM('uci_diabetes_hospitals'[time_in_hospital]),False,
+uci_diabetes_hospitals,no_kpi_verifier,Total Num Lab Procedures,SUM('uci_diabetes_hospitals'[num_lab_procedures]),False,
+uci_diabetes_hospitals,no_kpi_verifier,Total Num Procedures,SUM('uci_diabetes_hospitals'[num_procedures]),False,
+uci_diabetes_hospitals,no_kpi_verifier,Total Num Medications,SUM('uci_diabetes_hospitals'[num_medications]),False,
+uci_diabetes_hospitals,no_kpi_verifier,Total Number Outpatient,SUM('uci_diabetes_hospitals'[number_outpatient]),False,
+uci_diabetes_hospitals,no_kpi_verifier,Total Number Emergency,SUM('uci_diabetes_hospitals'[number_emergency]),False,
+uci_diabetes_hospitals,no_kpi_verifier,Total Number Inpatient,SUM('uci_diabetes_hospitals'[number_inpatient]),False,
+uci_diabetes_hospitals,no_kpi_verifier,Total Number Diagnoses,SUM('uci_diabetes_hospitals'[number_diagnoses]),False,
+uci_diabetes_hospitals,no_kpi_verifier,Total Diag 1,SUM('uci_diabetes_hospitals'[diag_1]),False,
+uci_diabetes_hospitals,no_kpi_verifier,Total Diag 2,SUM('uci_diabetes_hospitals'[diag_2]),False,
+uci_diabetes_hospitals,no_kpi_verifier,Total Diag 3,SUM('uci_diabetes_hospitals'[diag_3]),False,
+uci_diabetes_hospitals,no_sensibility_gate,Total Patient Nbr,SUM('uci_diabetes_hospitals'[patient_nbr]),True,patient_nbr
+uci_diabetes_hospitals,no_sensibility_gate,Total Time In Hospital,SUM('uci_diabetes_hospitals'[time_in_hospital]),False,
+uci_diabetes_hospitals,no_sensibility_gate,Total Num Lab Procedures,SUM('uci_diabetes_hospitals'[num_lab_procedures]),False,
+uci_diabetes_hospitals,no_sensibility_gate,Total Num Procedures,SUM('uci_diabetes_hospitals'[num_procedures]),False,
+uci_diabetes_hospitals,no_sensibility_gate,Total Num Medications,SUM('uci_diabetes_hospitals'[num_medications]),False,
+uci_diabetes_hospitals,no_sensibility_gate,Total Number Outpatient,SUM('uci_diabetes_hospitals'[number_outpatient]),False,
+uci_diabetes_hospitals,no_sensibility_gate,Total Number Emergency,SUM('uci_diabetes_hospitals'[number_emergency]),False,
+uci_diabetes_hospitals,no_sensibility_gate,Total Number Inpatient,SUM('uci_diabetes_hospitals'[number_inpatient]),False,
+uci_diabetes_hospitals,no_sensibility_gate,Total Number Diagnoses,SUM('uci_diabetes_hospitals'[number_diagnoses]),False,
+uci_diabetes_hospitals,no_sensibility_gate,Total Diag 1,SUM('uci_diabetes_hospitals'[diag_1]),False,
+uci_diabetes_hospitals,no_sensibility_gate,Total Diag 2,SUM('uci_diabetes_hospitals'[diag_2]),False,
+uci_diabetes_hospitals,no_sensibility_gate,Total Diag 3,SUM('uci_diabetes_hospitals'[diag_3]),False,
+uci_garment_employees,full,Total Smv,SUM('uci_garment_employees'[smv]),True,smv
+uci_garment_employees,full,Total Wip,SUM('uci_garment_employees'[wip]),False,
+uci_garment_employees,full,Total Incentive,SUM('uci_garment_employees'[incentive]),False,
+uci_garment_employees,full,Total Idle Time,SUM('uci_garment_employees'[idle_time]),False,
+uci_garment_employees,full,Average Idle Men,AVERAGE('uci_garment_employees'[idle_men]),False,
+uci_garment_employees,full,Average No Of Style Change,AVERAGE('uci_garment_employees'[no_of_style_change]),False,
+uci_garment_employees,full,Average Team,AVERAGE('uci_garment_employees'[team]),False,
+uci_garment_employees,full,Average Targeted Productivity,AVERAGE('uci_garment_employees'[targeted_productivity]),False,
+uci_garment_employees,full,Total Over Time,SUM('uci_garment_employees'[over_time]),False,
+uci_garment_employees,full,Total No Of Workers,SUM('uci_garment_employees'[no_of_workers]),True,no_of_workers
+uci_garment_employees,full,Total Actual Productivity,SUM('uci_garment_employees'[actual_productivity]),True,actual_productivity
+uci_garment_employees,no_kpi_verifier,Total Smv,SUM('uci_garment_employees'[smv]),True,smv
+uci_garment_employees,no_kpi_verifier,Total Wip,SUM('uci_garment_employees'[wip]),False,
+uci_garment_employees,no_kpi_verifier,Total Incentive,SUM('uci_garment_employees'[incentive]),False,
+uci_garment_employees,no_kpi_verifier,Total Idle Time,SUM('uci_garment_employees'[idle_time]),False,
+uci_garment_employees,no_kpi_verifier,Average Idle Men,AVERAGE('uci_garment_employees'[idle_men]),False,
+uci_garment_employees,no_kpi_verifier,Average No Of Style Change,AVERAGE('uci_garment_employees'[no_of_style_change]),False,
+uci_garment_employees,no_kpi_verifier,Average Team,AVERAGE('uci_garment_employees'[team]),False,
+uci_garment_employees,no_kpi_verifier,Average Targeted Productivity,AVERAGE('uci_garment_employees'[targeted_productivity]),False,
+uci_garment_employees,no_kpi_verifier,Total Over Time,SUM('uci_garment_employees'[over_time]),False,
+uci_garment_employees,no_kpi_verifier,Total No Of Workers,SUM('uci_garment_employees'[no_of_workers]),True,no_of_workers
+uci_garment_employees,no_kpi_verifier,Total Actual Productivity,SUM('uci_garment_employees'[actual_productivity]),True,actual_productivity
+uci_garment_employees,no_sensibility_gate,Total Team,SUM('uci_garment_employees'[team]),True,team
+uci_garment_employees,no_sensibility_gate,Total Wip,SUM('uci_garment_employees'[wip]),False,
+uci_garment_employees,no_sensibility_gate,Total Incentive,SUM('uci_garment_employees'[incentive]),False,
+uci_garment_employees,no_sensibility_gate,Total Idle Time,SUM('uci_garment_employees'[idle_time]),False,
+uci_garment_employees,no_sensibility_gate,Total Idle Men,SUM('uci_garment_employees'[idle_men]),False,
+uci_garment_employees,no_sensibility_gate,Total No Of Style Change,SUM('uci_garment_employees'[no_of_style_change]),False,
+uci_garment_employees,no_sensibility_gate,Total Targeted Productivity,SUM('uci_garment_employees'[targeted_productivity]),True,targeted_productivity
+uci_garment_employees,no_sensibility_gate,Total Smv,SUM('uci_garment_employees'[smv]),True,smv
+uci_garment_employees,no_sensibility_gate,Total Over Time,SUM('uci_garment_employees'[over_time]),False,
+uci_garment_employees,no_sensibility_gate,Total No Of Workers,SUM('uci_garment_employees'[no_of_workers]),True,no_of_workers
+uci_garment_employees,no_sensibility_gate,Total Actual Productivity,SUM('uci_garment_employees'[actual_productivity]),True,actual_productivity
+uci_german_credit,full,Total Attribute2,SUM('uci_german_credit'[Attribute2]),False,
+uci_german_credit,full,Total Attribute5,SUM('uci_german_credit'[Attribute5]),False,
+uci_german_credit,full,Total Attribute13,SUM('uci_german_credit'[Attribute13]),True,Attribute13
+uci_german_credit,full,Average Attribute16,AVERAGE('uci_german_credit'[Attribute16]),False,
+uci_german_credit,full,Average Class,AVERAGE('uci_german_credit'[class]),False,
+uci_german_credit,full,Average Attribute8,AVERAGE('uci_german_credit'[Attribute8]),False,
+uci_german_credit,full,Average Attribute18,AVERAGE('uci_german_credit'[Attribute18]),False,
+uci_german_credit,full,Average Attribute11,AVERAGE('uci_german_credit'[Attribute11]),False,
+uci_german_credit,no_kpi_verifier,Total Attribute2,SUM('uci_german_credit'[Attribute2]),False,
+uci_german_credit,no_kpi_verifier,Total Attribute5,SUM('uci_german_credit'[Attribute5]),False,
+uci_german_credit,no_kpi_verifier,Total Attribute13,SUM('uci_german_credit'[Attribute13]),True,Attribute13
+uci_german_credit,no_kpi_verifier,Average Attribute16,AVERAGE('uci_german_credit'[Attribute16]),False,
+uci_german_credit,no_kpi_verifier,Average Class,AVERAGE('uci_german_credit'[class]),False,
+uci_german_credit,no_kpi_verifier,Average Attribute8,AVERAGE('uci_german_credit'[Attribute8]),False,
+uci_german_credit,no_kpi_verifier,Average Attribute18,AVERAGE('uci_german_credit'[Attribute18]),False,
+uci_german_credit,no_kpi_verifier,Average Attribute11,AVERAGE('uci_german_credit'[Attribute11]),False,
+uci_german_credit,no_sensibility_gate,Total Attribute2,SUM('uci_german_credit'[Attribute2]),False,
+uci_german_credit,no_sensibility_gate,Total Attribute5,SUM('uci_german_credit'[Attribute5]),False,
+uci_german_credit,no_sensibility_gate,Total Attribute8,SUM('uci_german_credit'[Attribute8]),True,Attribute8
+uci_german_credit,no_sensibility_gate,Total Attribute11,SUM('uci_german_credit'[Attribute11]),True,Attribute11
+uci_german_credit,no_sensibility_gate,Total Attribute13,SUM('uci_german_credit'[Attribute13]),True,Attribute13
+uci_german_credit,no_sensibility_gate,Total Attribute16,SUM('uci_german_credit'[Attribute16]),False,
+uci_german_credit,no_sensibility_gate,Total Attribute18,SUM('uci_german_credit'[Attribute18]),False,
+uci_german_credit,no_sensibility_gate,Total Class,SUM('uci_german_credit'[class]),True,class
+uci_hcv,full,Total Alt,SUM('uci_hcv'[ALT]),True,ALT
+uci_hcv,full,Total Bil,SUM('uci_hcv'[BIL]),True,BIL
+uci_hcv,full,Total Cgt,SUM('uci_hcv'[CGT]),True,CGT
+uci_hcv,full,Total Ast,SUM('uci_hcv'[AST]),True,AST
+uci_hcv,full,Total Crea,SUM('uci_hcv'[CREA]),True,CREA
+uci_hcv,full,Total Che,SUM('uci_hcv'[CHE]),True,CHE
+uci_hcv,full,Total Alb,SUM('uci_hcv'[ALB]),True,ALB
+uci_hcv,full,Total Prot,SUM('uci_hcv'[PROT]),True,PROT
+uci_hcv,full,Total Chol,SUM('uci_hcv'[CHOL]),True,CHOL
+uci_hcv,full,Total Alp,SUM('uci_hcv'[ALP]),True,ALP
+uci_hcv,full,Average Age,AVERAGE('uci_hcv'[Age]),False,
+uci_hcv,no_kpi_verifier,Total Alt,SUM('uci_hcv'[ALT]),True,ALT
+uci_hcv,no_kpi_verifier,Total Bil,SUM('uci_hcv'[BIL]),True,BIL
+uci_hcv,no_kpi_verifier,Total Cgt,SUM('uci_hcv'[CGT]),True,CGT
+uci_hcv,no_kpi_verifier,Total Ast,SUM('uci_hcv'[AST]),True,AST
+uci_hcv,no_kpi_verifier,Total Crea,SUM('uci_hcv'[CREA]),True,CREA
+uci_hcv,no_kpi_verifier,Total Che,SUM('uci_hcv'[CHE]),True,CHE
+uci_hcv,no_kpi_verifier,Total Alb,SUM('uci_hcv'[ALB]),True,ALB
+uci_hcv,no_kpi_verifier,Total Prot,SUM('uci_hcv'[PROT]),True,PROT
+uci_hcv,no_kpi_verifier,Total Chol,SUM('uci_hcv'[CHOL]),True,CHOL
+uci_hcv,no_kpi_verifier,Total Alp,SUM('uci_hcv'[ALP]),True,ALP
+uci_hcv,no_kpi_verifier,Average Age,AVERAGE('uci_hcv'[Age]),False,
+uci_hcv,no_sensibility_gate,Total Alt,SUM('uci_hcv'[ALT]),True,ALT
+uci_hcv,no_sensibility_gate,Total Bil,SUM('uci_hcv'[BIL]),True,BIL
+uci_hcv,no_sensibility_gate,Total Cgt,SUM('uci_hcv'[CGT]),True,CGT
+uci_hcv,no_sensibility_gate,Total Ast,SUM('uci_hcv'[AST]),True,AST
+uci_hcv,no_sensibility_gate,Total Crea,SUM('uci_hcv'[CREA]),True,CREA
+uci_hcv,no_sensibility_gate,Total Che,SUM('uci_hcv'[CHE]),True,CHE
+uci_hcv,no_sensibility_gate,Total Age,SUM('uci_hcv'[Age]),True,Age
+uci_hcv,no_sensibility_gate,Total Alb,SUM('uci_hcv'[ALB]),True,ALB
+uci_hcv,no_sensibility_gate,Total Prot,SUM('uci_hcv'[PROT]),True,PROT
+uci_hcv,no_sensibility_gate,Total Chol,SUM('uci_hcv'[CHOL]),True,CHOL
+uci_hcv,no_sensibility_gate,Total Alp,SUM('uci_hcv'[ALP]),True,ALP
+uci_heart_disease,full,Average Age,AVERAGE('uci_heart_disease'[age]),False,
+uci_heart_disease,full,Average Cp,AVERAGE('uci_heart_disease'[cp]),False,
+uci_heart_disease,full,Total Trestbps,SUM('uci_heart_disease'[trestbps]),True,trestbps
+uci_heart_disease,full,Total Chol,SUM('uci_heart_disease'[chol]),True,chol
+uci_heart_disease,full,Average Restecg,AVERAGE('uci_heart_disease'[restecg]),False,
+uci_heart_disease,full,Total Thalach,SUM('uci_heart_disease'[thalach]),True,thalach
+uci_heart_disease,full,Total Oldpeak,SUM('uci_heart_disease'[oldpeak]),True,oldpeak
+uci_heart_disease,full,Average Slope,AVERAGE('uci_heart_disease'[slope]),False,
+uci_heart_disease,full,Average Ca,AVERAGE('uci_heart_disease'[ca]),False,
+uci_heart_disease,full,Average Thal,AVERAGE('uci_heart_disease'[thal]),False,
+uci_heart_disease,full,Total Num,SUM('uci_heart_disease'[num]),True,num
+uci_heart_disease,no_kpi_verifier,Average Age,AVERAGE('uci_heart_disease'[age]),False,
+uci_heart_disease,no_kpi_verifier,Average Cp,AVERAGE('uci_heart_disease'[cp]),False,
+uci_heart_disease,no_kpi_verifier,Total Trestbps,SUM('uci_heart_disease'[trestbps]),True,trestbps
+uci_heart_disease,no_kpi_verifier,Total Chol,SUM('uci_heart_disease'[chol]),True,chol
+uci_heart_disease,no_kpi_verifier,Average Restecg,AVERAGE('uci_heart_disease'[restecg]),False,
+uci_heart_disease,no_kpi_verifier,Total Thalach,SUM('uci_heart_disease'[thalach]),True,thalach
+uci_heart_disease,no_kpi_verifier,Total Oldpeak,SUM('uci_heart_disease'[oldpeak]),True,oldpeak
+uci_heart_disease,no_kpi_verifier,Average Slope,AVERAGE('uci_heart_disease'[slope]),False,
+uci_heart_disease,no_kpi_verifier,Average Ca,AVERAGE('uci_heart_disease'[ca]),False,
+uci_heart_disease,no_kpi_verifier,Average Thal,AVERAGE('uci_heart_disease'[thal]),False,
+uci_heart_disease,no_kpi_verifier,Total Num,SUM('uci_heart_disease'[num]),True,num
+uci_heart_disease,no_sensibility_gate,Total Age,SUM('uci_heart_disease'[age]),True,age
+uci_heart_disease,no_sensibility_gate,Total Cp,SUM('uci_heart_disease'[cp]),True,cp
+uci_heart_disease,no_sensibility_gate,Total Trestbps,SUM('uci_heart_disease'[trestbps]),True,trestbps
+uci_heart_disease,no_sensibility_gate,Total Chol,SUM('uci_heart_disease'[chol]),True,chol
+uci_heart_disease,no_sensibility_gate,Total Restecg,SUM('uci_heart_disease'[restecg]),True,restecg
+uci_heart_disease,no_sensibility_gate,Total Thalach,SUM('uci_heart_disease'[thalach]),True,thalach
+uci_heart_disease,no_sensibility_gate,Total Oldpeak,SUM('uci_heart_disease'[oldpeak]),True,oldpeak
+uci_heart_disease,no_sensibility_gate,Total Slope,SUM('uci_heart_disease'[slope]),True,slope
+uci_heart_disease,no_sensibility_gate,Total Ca,SUM('uci_heart_disease'[ca]),True,ca
+uci_heart_disease,no_sensibility_gate,Total Thal,SUM('uci_heart_disease'[thal]),True,thal
+uci_heart_disease,no_sensibility_gate,Total Num,SUM('uci_heart_disease'[num]),True,num
+uci_heart_failure,full,Average Age,AVERAGE('uci_heart_failure'[age]),False,
+uci_heart_failure,full,Total Creatinine Phosphokinase,SUM('uci_heart_failure'[creatinine_phosphokinase]),True,creatinine_phosphokinase
+uci_heart_failure,full,Total Ejection Fraction,SUM('uci_heart_failure'[ejection_fraction]),True,ejection_fraction
+uci_heart_failure,full,Total Platelets,SUM('uci_heart_failure'[platelets]),True,platelets
+uci_heart_failure,full,Total Serum Creatinine,SUM('uci_heart_failure'[serum_creatinine]),True,serum_creatinine
+uci_heart_failure,full,Total Serum Sodium,SUM('uci_heart_failure'[serum_sodium]),True,serum_sodium
+uci_heart_failure,full,Total Time,SUM('uci_heart_failure'[time]),False,
+uci_heart_failure,no_kpi_verifier,Average Age,AVERAGE('uci_heart_failure'[age]),False,
+uci_heart_failure,no_kpi_verifier,Total Creatinine Phosphokinase,SUM('uci_heart_failure'[creatinine_phosphokinase]),True,creatinine_phosphokinase
+uci_heart_failure,no_kpi_verifier,Total Ejection Fraction,SUM('uci_heart_failure'[ejection_fraction]),True,ejection_fraction
+uci_heart_failure,no_kpi_verifier,Total Platelets,SUM('uci_heart_failure'[platelets]),True,platelets
+uci_heart_failure,no_kpi_verifier,Total Serum Creatinine,SUM('uci_heart_failure'[serum_creatinine]),True,serum_creatinine
+uci_heart_failure,no_kpi_verifier,Total Serum Sodium,SUM('uci_heart_failure'[serum_sodium]),True,serum_sodium
+uci_heart_failure,no_kpi_verifier,Total Time,SUM('uci_heart_failure'[time]),False,
+uci_heart_failure,no_sensibility_gate,Total Age,SUM('uci_heart_failure'[age]),True,age
+uci_heart_failure,no_sensibility_gate,Total Creatinine Phosphokinase,SUM('uci_heart_failure'[creatinine_phosphokinase]),True,creatinine_phosphokinase
+uci_heart_failure,no_sensibility_gate,Total Ejection Fraction,SUM('uci_heart_failure'[ejection_fraction]),True,ejection_fraction
+uci_heart_failure,no_sensibility_gate,Total Platelets,SUM('uci_heart_failure'[platelets]),True,platelets
+uci_heart_failure,no_sensibility_gate,Total Serum Creatinine,SUM('uci_heart_failure'[serum_creatinine]),True,serum_creatinine
+uci_heart_failure,no_sensibility_gate,Total Serum Sodium,SUM('uci_heart_failure'[serum_sodium]),True,serum_sodium
+uci_heart_failure,no_sensibility_gate,Total Time,SUM('uci_heart_failure'[time]),False,
+uci_metro_traffic,full,Total Rain 1H,SUM('uci_metro_traffic'[rain_1h]),False,
+uci_metro_traffic,full,Average Temp,AVERAGE('uci_metro_traffic'[temp]),False,
+uci_metro_traffic,full,Average Snow 1H,AVERAGE('uci_metro_traffic'[snow_1h]),False,
+uci_metro_traffic,full,Total Clouds All,SUM('uci_metro_traffic'[clouds_all]),True,clouds_all
+uci_metro_traffic,full,Total Traffic Volume,SUM('uci_metro_traffic'[traffic_volume]),False,
+uci_metro_traffic,no_kpi_verifier,Total Rain 1H,SUM('uci_metro_traffic'[rain_1h]),False,
+uci_metro_traffic,no_kpi_verifier,Average Temp,AVERAGE('uci_metro_traffic'[temp]),False,
+uci_metro_traffic,no_kpi_verifier,Average Snow 1H,AVERAGE('uci_metro_traffic'[snow_1h]),False,
+uci_metro_traffic,no_kpi_verifier,Total Clouds All,SUM('uci_metro_traffic'[clouds_all]),True,clouds_all
+uci_metro_traffic,no_kpi_verifier,Total Traffic Volume,SUM('uci_metro_traffic'[traffic_volume]),False,
+uci_metro_traffic,no_sensibility_gate,Total Temp,SUM('uci_metro_traffic'[temp]),True,temp
+uci_metro_traffic,no_sensibility_gate,Total Rain 1H,SUM('uci_metro_traffic'[rain_1h]),False,
+uci_metro_traffic,no_sensibility_gate,Total Snow 1H,SUM('uci_metro_traffic'[snow_1h]),False,
+uci_metro_traffic,no_sensibility_gate,Total Clouds All,SUM('uci_metro_traffic'[clouds_all]),True,clouds_all
+uci_metro_traffic,no_sensibility_gate,Total Traffic Volume,SUM('uci_metro_traffic'[traffic_volume]),False,
+uci_online_retail,full,Total Units Sold,SUM('uci_online_retail'[Quantity]),False,
+uci_online_retail,full,Active Customer Count,DISTINCTCOUNT('uci_online_retail'[StockCode]),False,
+uci_online_retail,no_kpi_verifier,Total Units Sold,SUM('uci_online_retail'[Quantity]),False,
+uci_online_retail,no_kpi_verifier,Active Customer Count,DISTINCTCOUNT('uci_online_retail'[StockCode]),False,
+uci_online_retail,no_sensibility_gate,Total Sales Revenue,SUM('uci_online_retail'[UnitPrice]),True,UnitPrice
+uci_online_retail,no_sensibility_gate,Total Units Sold,SUM('uci_online_retail'[Quantity]),False,
+uci_online_retail,no_sensibility_gate,Active Customer Count,DISTINCTCOUNT('uci_online_retail'[StockCode]),False,
+uci_online_shoppers,full,Total Administrative,SUM('uci_online_shoppers'[Administrative]),False,
+uci_online_shoppers,full,Total Productrelated,SUM('uci_online_shoppers'[ProductRelated]),False,
+uci_online_shoppers,full,Average Bouncerates,AVERAGE('uci_online_shoppers'[BounceRates]),False,
+uci_online_shoppers,full,Average Specialday,AVERAGE('uci_online_shoppers'[SpecialDay]),False,
+uci_online_shoppers,full,Average Operatingsystems,AVERAGE('uci_online_shoppers'[OperatingSystems]),False,
+uci_online_shoppers,full,Total Browser,SUM('uci_online_shoppers'[Browser]),True,Browser
+uci_online_shoppers,full,Average Region,AVERAGE('uci_online_shoppers'[Region]),False,
+uci_online_shoppers,full,Total Administrative Duration,SUM('uci_online_shoppers'[Administrative_Duration]),False,
+uci_online_shoppers,full,Total Informational,SUM('uci_online_shoppers'[Informational]),False,
+uci_online_shoppers,full,Total Informational Duration,SUM('uci_online_shoppers'[Informational_Duration]),False,
+uci_online_shoppers,full,Total Productrelated Duration,SUM('uci_online_shoppers'[ProductRelated_Duration]),False,
+uci_online_shoppers,full,Total Pagevalues,SUM('uci_online_shoppers'[PageValues]),True,PageValues
+uci_online_shoppers,full,Total Traffictype,SUM('uci_online_shoppers'[TrafficType]),True,TrafficType
+uci_online_shoppers,full,Average Exitrates,AVERAGE('uci_online_shoppers'[ExitRates]),False,
+uci_online_shoppers,no_kpi_verifier,Total Administrative,SUM('uci_online_shoppers'[Administrative]),False,
+uci_online_shoppers,no_kpi_verifier,Total Productrelated,SUM('uci_online_shoppers'[ProductRelated]),False,
+uci_online_shoppers,no_kpi_verifier,Average Bouncerates,AVERAGE('uci_online_shoppers'[BounceRates]),False,
+uci_online_shoppers,no_kpi_verifier,Average Specialday,AVERAGE('uci_online_shoppers'[SpecialDay]),False,
+uci_online_shoppers,no_kpi_verifier,Average Operatingsystems,AVERAGE('uci_online_shoppers'[OperatingSystems]),False,
+uci_online_shoppers,no_kpi_verifier,Total Browser,SUM('uci_online_shoppers'[Browser]),True,Browser
+uci_online_shoppers,no_kpi_verifier,Average Region,AVERAGE('uci_online_shoppers'[Region]),False,
+uci_online_shoppers,no_kpi_verifier,Total Administrative Duration,SUM('uci_online_shoppers'[Administrative_Duration]),False,
+uci_online_shoppers,no_kpi_verifier,Total Informational,SUM('uci_online_shoppers'[Informational]),False,
+uci_online_shoppers,no_kpi_verifier,Total Informational Duration,SUM('uci_online_shoppers'[Informational_Duration]),False,
+uci_online_shoppers,no_kpi_verifier,Total Productrelated Duration,SUM('uci_online_shoppers'[ProductRelated_Duration]),False,
+uci_online_shoppers,no_kpi_verifier,Total Pagevalues,SUM('uci_online_shoppers'[PageValues]),True,PageValues
+uci_online_shoppers,no_kpi_verifier,Total Traffictype,SUM('uci_online_shoppers'[TrafficType]),True,TrafficType
+uci_online_shoppers,no_kpi_verifier,Average Exitrates,AVERAGE('uci_online_shoppers'[ExitRates]),False,
+uci_online_shoppers,no_sensibility_gate,Total Administrative,SUM('uci_online_shoppers'[Administrative]),False,
+uci_online_shoppers,no_sensibility_gate,Total Productrelated,SUM('uci_online_shoppers'[ProductRelated]),False,
+uci_online_shoppers,no_sensibility_gate,Total Bouncerates,SUM('uci_online_shoppers'[BounceRates]),True,BounceRates
+uci_online_shoppers,no_sensibility_gate,Total Specialday,SUM('uci_online_shoppers'[SpecialDay]),True,SpecialDay
+uci_online_shoppers,no_sensibility_gate,Total Operatingsystems,SUM('uci_online_shoppers'[OperatingSystems]),True,OperatingSystems
+uci_online_shoppers,no_sensibility_gate,Total Administrative Duration,SUM('uci_online_shoppers'[Administrative_Duration]),False,
+uci_online_shoppers,no_sensibility_gate,Total Informational,SUM('uci_online_shoppers'[Informational]),False,
+uci_online_shoppers,no_sensibility_gate,Total Informational Duration,SUM('uci_online_shoppers'[Informational_Duration]),False,
+uci_online_shoppers,no_sensibility_gate,Total Productrelated Duration,SUM('uci_online_shoppers'[ProductRelated_Duration]),False,
+uci_online_shoppers,no_sensibility_gate,Total Exitrates,SUM('uci_online_shoppers'[ExitRates]),True,ExitRates
+uci_online_shoppers,no_sensibility_gate,Total Pagevalues,SUM('uci_online_shoppers'[PageValues]),True,PageValues
+uci_online_shoppers,no_sensibility_gate,Total Browser,SUM('uci_online_shoppers'[Browser]),True,Browser
+uci_online_shoppers,no_sensibility_gate,Total Region,SUM('uci_online_shoppers'[Region]),True,Region
+uci_online_shoppers,no_sensibility_gate,Total Traffictype,SUM('uci_online_shoppers'[TrafficType]),True,TrafficType
+uci_power_tetouan,full,Average Wind Speed,AVERAGE('uci_power_tetouan'[Wind Speed]),False,
+uci_power_tetouan,full,Total General Diffuse Flows,SUM('uci_power_tetouan'[general diffuse flows]),True,general diffuse flows
+uci_power_tetouan,full,Total Diffuse Flows,SUM('uci_power_tetouan'[diffuse flows]),True,diffuse flows
+uci_power_tetouan,full,Average Temperature,AVERAGE('uci_power_tetouan'[Temperature]),False,
+uci_power_tetouan,full,Total Zone 3  Power Consumption,SUM('uci_power_tetouan'[Zone 3  Power Consumption]),False,
+uci_power_tetouan,full,Total Zone 2  Power Consumption,SUM('uci_power_tetouan'[Zone 2  Power Consumption]),False,
+uci_power_tetouan,full,Total Zone 1 Power Consumption,SUM('uci_power_tetouan'[Zone 1 Power Consumption]),False,
+uci_power_tetouan,full,Average Humidity,AVERAGE('uci_power_tetouan'[Humidity]),False,
+uci_power_tetouan,no_kpi_verifier,Average Wind Speed,AVERAGE('uci_power_tetouan'[Wind Speed]),False,
+uci_power_tetouan,no_kpi_verifier,Total General Diffuse Flows,SUM('uci_power_tetouan'[general diffuse flows]),True,general diffuse flows
+uci_power_tetouan,no_kpi_verifier,Total Diffuse Flows,SUM('uci_power_tetouan'[diffuse flows]),True,diffuse flows
+uci_power_tetouan,no_kpi_verifier,Average Temperature,AVERAGE('uci_power_tetouan'[Temperature]),False,
+uci_power_tetouan,no_kpi_verifier,Total Zone 3  Power Consumption,SUM('uci_power_tetouan'[Zone 3  Power Consumption]),False,
+uci_power_tetouan,no_kpi_verifier,Total Zone 2  Power Consumption,SUM('uci_power_tetouan'[Zone 2  Power Consumption]),False,
+uci_power_tetouan,no_kpi_verifier,Total Zone 1 Power Consumption,SUM('uci_power_tetouan'[Zone 1 Power Consumption]),False,
+uci_power_tetouan,no_kpi_verifier,Average Humidity,AVERAGE('uci_power_tetouan'[Humidity]),False,
+uci_power_tetouan,no_sensibility_gate,Total Wind Speed,SUM('uci_power_tetouan'[Wind Speed]),True,Wind Speed
+uci_power_tetouan,no_sensibility_gate,Total General Diffuse Flows,SUM('uci_power_tetouan'[general diffuse flows]),True,general diffuse flows
+uci_power_tetouan,no_sensibility_gate,Total Diffuse Flows,SUM('uci_power_tetouan'[diffuse flows]),True,diffuse flows
+uci_power_tetouan,no_sensibility_gate,Total Temperature,SUM('uci_power_tetouan'[Temperature]),True,Temperature
+uci_power_tetouan,no_sensibility_gate,Total Zone 3  Power Consumption,SUM('uci_power_tetouan'[Zone 3  Power Consumption]),False,
+uci_power_tetouan,no_sensibility_gate,Total Zone 2  Power Consumption,SUM('uci_power_tetouan'[Zone 2  Power Consumption]),False,
+uci_power_tetouan,no_sensibility_gate,Total Zone 1 Power Consumption,SUM('uci_power_tetouan'[Zone 1 Power Consumption]),False,
+uci_power_tetouan,no_sensibility_gate,Total Humidity,SUM('uci_power_tetouan'[Humidity]),True,Humidity
+uci_predictive_maintenance,full,Total Torque,SUM('uci_predictive_maintenance'[Torque]),True,Torque
+uci_predictive_maintenance,full,Total Tool Wear,SUM('uci_predictive_maintenance'[Tool wear]),False,
+uci_predictive_maintenance,full,Average Air Temperature,AVERAGE('uci_predictive_maintenance'[Air temperature]),False,
+uci_predictive_maintenance,full,Average Rotational Speed,AVERAGE('uci_predictive_maintenance'[Rotational speed]),False,
+uci_predictive_maintenance,full,Average Process Temperature,AVERAGE('uci_predictive_maintenance'[Process temperature]),False,
+uci_predictive_maintenance,no_kpi_verifier,Total Torque,SUM('uci_predictive_maintenance'[Torque]),True,Torque
+uci_predictive_maintenance,no_kpi_verifier,Total Tool Wear,SUM('uci_predictive_maintenance'[Tool wear]),False,
+uci_predictive_maintenance,no_kpi_verifier,Average Air Temperature,AVERAGE('uci_predictive_maintenance'[Air temperature]),False,
+uci_predictive_maintenance,no_kpi_verifier,Average Rotational Speed,AVERAGE('uci_predictive_maintenance'[Rotational speed]),False,
+uci_predictive_maintenance,no_kpi_verifier,Average Process Temperature,AVERAGE('uci_predictive_maintenance'[Process temperature]),False,
+uci_predictive_maintenance,no_sensibility_gate,Total Air Temperature,SUM('uci_predictive_maintenance'[Air temperature]),True,Air temperature
+uci_predictive_maintenance,no_sensibility_gate,Total Process Temperature,SUM('uci_predictive_maintenance'[Process temperature]),True,Process temperature
+uci_predictive_maintenance,no_sensibility_gate,Total Rotational Speed,SUM('uci_predictive_maintenance'[Rotational speed]),True,Rotational speed
+uci_predictive_maintenance,no_sensibility_gate,Total Torque,SUM('uci_predictive_maintenance'[Torque]),True,Torque
+uci_predictive_maintenance,no_sensibility_gate,Total Tool Wear,SUM('uci_predictive_maintenance'[Tool wear]),False,
+uci_real_estate,full,Total X1 Transaction Date,SUM('uci_real_estate'[X1 transaction date]),True,X1 transaction date
+uci_real_estate,full,Average X2 House Age,AVERAGE('uci_real_estate'[X2 house age]),False,
+uci_real_estate,full,Total X3 Distance To The Nearest Mrt Station,SUM('uci_real_estate'[X3 distance to the nearest MRT station]),True,X3 distance to the nearest MRT station
+uci_real_estate,full,Total X4 Number Of Convenience Stores,SUM('uci_real_estate'[X4 number of convenience stores]),False,
+uci_real_estate,full,Total X5 Latitude,SUM('uci_real_estate'[X5 latitude]),True,X5 latitude
+uci_real_estate,full,Total X6 Longitude,SUM('uci_real_estate'[X6 longitude]),True,X6 longitude
+uci_real_estate,full,Average Y House Price Of Unit Area,AVERAGE('uci_real_estate'[Y house price of unit area]),False,
+uci_real_estate,no_kpi_verifier,Total X1 Transaction Date,SUM('uci_real_estate'[X1 transaction date]),True,X1 transaction date
+uci_real_estate,no_kpi_verifier,Average X2 House Age,AVERAGE('uci_real_estate'[X2 house age]),False,
+uci_real_estate,no_kpi_verifier,Total X3 Distance To The Nearest Mrt Station,SUM('uci_real_estate'[X3 distance to the nearest MRT station]),True,X3 distance to the nearest MRT station
+uci_real_estate,no_kpi_verifier,Total X4 Number Of Convenience Stores,SUM('uci_real_estate'[X4 number of convenience stores]),False,
+uci_real_estate,no_kpi_verifier,Total X5 Latitude,SUM('uci_real_estate'[X5 latitude]),True,X5 latitude
+uci_real_estate,no_kpi_verifier,Total X6 Longitude,SUM('uci_real_estate'[X6 longitude]),True,X6 longitude
+uci_real_estate,no_kpi_verifier,Average Y House Price Of Unit Area,AVERAGE('uci_real_estate'[Y house price of unit area]),False,
+uci_real_estate,no_sensibility_gate,Total X1 Transaction Date,SUM('uci_real_estate'[X1 transaction date]),True,X1 transaction date
+uci_real_estate,no_sensibility_gate,Total X2 House Age,SUM('uci_real_estate'[X2 house age]),True,X2 house age
+uci_real_estate,no_sensibility_gate,Total X3 Distance To The Nearest Mrt Station,SUM('uci_real_estate'[X3 distance to the nearest MRT station]),True,X3 distance to the nearest MRT station
+uci_real_estate,no_sensibility_gate,Total X4 Number Of Convenience Stores,SUM('uci_real_estate'[X4 number of convenience stores]),False,
+uci_real_estate,no_sensibility_gate,Total X5 Latitude,SUM('uci_real_estate'[X5 latitude]),True,X5 latitude
+uci_real_estate,no_sensibility_gate,Total X6 Longitude,SUM('uci_real_estate'[X6 longitude]),True,X6 longitude
+uci_real_estate,no_sensibility_gate,Total Y House Price Of Unit Area,SUM('uci_real_estate'[Y house price of unit area]),True,Y house price of unit area
+uci_sales_weekly,full,Total W0,SUM('uci_sales_weekly'[W0]),False,
+uci_sales_weekly,full,Total W1,SUM('uci_sales_weekly'[W1]),False,
+uci_sales_weekly,full,Total W2,SUM('uci_sales_weekly'[W2]),False,
+uci_sales_weekly,full,Total W3,SUM('uci_sales_weekly'[W3]),False,
+uci_sales_weekly,full,Total W4,SUM('uci_sales_weekly'[W4]),False,
+uci_sales_weekly,full,Total W5,SUM('uci_sales_weekly'[W5]),False,
+uci_sales_weekly,full,Total W6,SUM('uci_sales_weekly'[W6]),False,
+uci_sales_weekly,full,Total W7,SUM('uci_sales_weekly'[W7]),False,
+uci_sales_weekly,full,Total W8,SUM('uci_sales_weekly'[W8]),False,
+uci_sales_weekly,full,Total W9,SUM('uci_sales_weekly'[W9]),False,
+uci_sales_weekly,full,Total W10,SUM('uci_sales_weekly'[W10]),False,
+uci_sales_weekly,full,Total W11,SUM('uci_sales_weekly'[W11]),False,
+uci_sales_weekly,full,Total W12,SUM('uci_sales_weekly'[W12]),False,
+uci_sales_weekly,full,Total W13,SUM('uci_sales_weekly'[W13]),False,
+uci_sales_weekly,full,Total W14,SUM('uci_sales_weekly'[W14]),False,
+uci_sales_weekly,full,Total W15,SUM('uci_sales_weekly'[W15]),False,
+uci_sales_weekly,full,Total W16,SUM('uci_sales_weekly'[W16]),False,
+uci_sales_weekly,full,Total W17,SUM('uci_sales_weekly'[W17]),False,
+uci_sales_weekly,full,Total W18,SUM('uci_sales_weekly'[W18]),False,
+uci_sales_weekly,full,Total W19,SUM('uci_sales_weekly'[W19]),False,
+uci_sales_weekly,full,Total W20,SUM('uci_sales_weekly'[W20]),False,
+uci_sales_weekly,full,Total W21,SUM('uci_sales_weekly'[W21]),False,
+uci_sales_weekly,full,Total W22,SUM('uci_sales_weekly'[W22]),False,
+uci_sales_weekly,full,Total W23,SUM('uci_sales_weekly'[W23]),False,
+uci_sales_weekly,full,Total W24,SUM('uci_sales_weekly'[W24]),False,
+uci_sales_weekly,full,Total W25,SUM('uci_sales_weekly'[W25]),False,
+uci_sales_weekly,full,Total W26,SUM('uci_sales_weekly'[W26]),False,
+uci_sales_weekly,full,Total W27,SUM('uci_sales_weekly'[W27]),False,
+uci_sales_weekly,full,Total W28,SUM('uci_sales_weekly'[W28]),False,
+uci_sales_weekly,full,Total W29,SUM('uci_sales_weekly'[W29]),False,
+uci_sales_weekly,full,Total W30,SUM('uci_sales_weekly'[W30]),False,
+uci_sales_weekly,full,Total W31,SUM('uci_sales_weekly'[W31]),False,
+uci_sales_weekly,full,Total W32,SUM('uci_sales_weekly'[W32]),False,
+uci_sales_weekly,full,Total W33,SUM('uci_sales_weekly'[W33]),False,
+uci_sales_weekly,full,Total W34,SUM('uci_sales_weekly'[W34]),False,
+uci_sales_weekly,full,Total W35,SUM('uci_sales_weekly'[W35]),False,
+uci_sales_weekly,full,Total W36,SUM('uci_sales_weekly'[W36]),False,
+uci_sales_weekly,full,Total W37,SUM('uci_sales_weekly'[W37]),False,
+uci_sales_weekly,full,Total W38,SUM('uci_sales_weekly'[W38]),False,
+uci_sales_weekly,full,Total W39,SUM('uci_sales_weekly'[W39]),False,
+uci_sales_weekly,full,Total W40,SUM('uci_sales_weekly'[W40]),False,
+uci_sales_weekly,full,Total W41,SUM('uci_sales_weekly'[W41]),False,
+uci_sales_weekly,full,Total W42,SUM('uci_sales_weekly'[W42]),False,
+uci_sales_weekly,full,Total W43,SUM('uci_sales_weekly'[W43]),False,
+uci_sales_weekly,full,Total W44,SUM('uci_sales_weekly'[W44]),False,
+uci_sales_weekly,full,Total W45,SUM('uci_sales_weekly'[W45]),False,
+uci_sales_weekly,full,Total W46,SUM('uci_sales_weekly'[W46]),False,
+uci_sales_weekly,full,Total W47,SUM('uci_sales_weekly'[W47]),False,
+uci_sales_weekly,full,Total W48,SUM('uci_sales_weekly'[W48]),False,
+uci_sales_weekly,full,Total W49,SUM('uci_sales_weekly'[W49]),False,
+uci_sales_weekly,full,Total W50,SUM('uci_sales_weekly'[W50]),False,
+uci_sales_weekly,full,Total W51,SUM('uci_sales_weekly'[W51]),False,
+uci_sales_weekly,full,Total Min,SUM('uci_sales_weekly'[MIN]),True,MIN
+uci_sales_weekly,full,Total Max,SUM('uci_sales_weekly'[MAX]),True,MAX
+uci_sales_weekly,full,Average Normalized 0,AVERAGE('uci_sales_weekly'[Normalized 0]),False,
+uci_sales_weekly,full,Average Normalized 1,AVERAGE('uci_sales_weekly'[Normalized 1]),False,
+uci_sales_weekly,full,Average Normalized 2,AVERAGE('uci_sales_weekly'[Normalized 2]),False,
+uci_sales_weekly,full,Average Normalized 3,AVERAGE('uci_sales_weekly'[Normalized 3]),False,
+uci_sales_weekly,full,Average Normalized 4,AVERAGE('uci_sales_weekly'[Normalized 4]),False,
+uci_sales_weekly,full,Average Normalized 5,AVERAGE('uci_sales_weekly'[Normalized 5]),False,
+uci_sales_weekly,full,Average Normalized 6,AVERAGE('uci_sales_weekly'[Normalized 6]),False,
+uci_sales_weekly,full,Average Normalized 7,AVERAGE('uci_sales_weekly'[Normalized 7]),False,
+uci_sales_weekly,full,Average Normalized 8,AVERAGE('uci_sales_weekly'[Normalized 8]),False,
+uci_sales_weekly,full,Average Normalized 9,AVERAGE('uci_sales_weekly'[Normalized 9]),False,
+uci_sales_weekly,full,Average Normalized 10,AVERAGE('uci_sales_weekly'[Normalized 10]),False,
+uci_sales_weekly,full,Average Normalized 11,AVERAGE('uci_sales_weekly'[Normalized 11]),False,
+uci_sales_weekly,full,Average Normalized 12,AVERAGE('uci_sales_weekly'[Normalized 12]),False,
+uci_sales_weekly,full,Average Normalized 13,AVERAGE('uci_sales_weekly'[Normalized 13]),False,
+uci_sales_weekly,full,Average Normalized 14,AVERAGE('uci_sales_weekly'[Normalized 14]),False,
+uci_sales_weekly,full,Average Normalized 15,AVERAGE('uci_sales_weekly'[Normalized 15]),False,
+uci_sales_weekly,full,Average Normalized 16,AVERAGE('uci_sales_weekly'[Normalized 16]),False,
+uci_sales_weekly,full,Average Normalized 17,AVERAGE('uci_sales_weekly'[Normalized 17]),False,
+uci_sales_weekly,full,Average Normalized 18,AVERAGE('uci_sales_weekly'[Normalized 18]),False,
+uci_sales_weekly,full,Average Normalized 19,AVERAGE('uci_sales_weekly'[Normalized 19]),False,
+uci_sales_weekly,full,Average Normalized 20,AVERAGE('uci_sales_weekly'[Normalized 20]),False,
+uci_sales_weekly,full,Average Normalized 21,AVERAGE('uci_sales_weekly'[Normalized 21]),False,
+uci_sales_weekly,full,Average Normalized 22,AVERAGE('uci_sales_weekly'[Normalized 22]),False,
+uci_sales_weekly,full,Average Normalized 23,AVERAGE('uci_sales_weekly'[Normalized 23]),False,
+uci_sales_weekly,full,Average Normalized 24,AVERAGE('uci_sales_weekly'[Normalized 24]),False,
+uci_sales_weekly,full,Average Normalized 25,AVERAGE('uci_sales_weekly'[Normalized 25]),False,
+uci_sales_weekly,full,Average Normalized 26,AVERAGE('uci_sales_weekly'[Normalized 26]),False,
+uci_sales_weekly,full,Average Normalized 27,AVERAGE('uci_sales_weekly'[Normalized 27]),False,
+uci_sales_weekly,full,Average Normalized 28,AVERAGE('uci_sales_weekly'[Normalized 28]),False,
+uci_sales_weekly,full,Average Normalized 29,AVERAGE('uci_sales_weekly'[Normalized 29]),False,
+uci_sales_weekly,full,Average Normalized 30,AVERAGE('uci_sales_weekly'[Normalized 30]),False,
+uci_sales_weekly,full,Average Normalized 31,AVERAGE('uci_sales_weekly'[Normalized 31]),False,
+uci_sales_weekly,full,Average Normalized 32,AVERAGE('uci_sales_weekly'[Normalized 32]),False,
+uci_sales_weekly,full,Average Normalized 33,AVERAGE('uci_sales_weekly'[Normalized 33]),False,
+uci_sales_weekly,full,Average Normalized 34,AVERAGE('uci_sales_weekly'[Normalized 34]),False,
+uci_sales_weekly,full,Average Normalized 35,AVERAGE('uci_sales_weekly'[Normalized 35]),False,
+uci_sales_weekly,full,Average Normalized 36,AVERAGE('uci_sales_weekly'[Normalized 36]),False,
+uci_sales_weekly,full,Average Normalized 37,AVERAGE('uci_sales_weekly'[Normalized 37]),False,
+uci_sales_weekly,full,Average Normalized 38,AVERAGE('uci_sales_weekly'[Normalized 38]),False,
+uci_sales_weekly,full,Average Normalized 39,AVERAGE('uci_sales_weekly'[Normalized 39]),False,
+uci_sales_weekly,full,Average Normalized 40,AVERAGE('uci_sales_weekly'[Normalized 40]),False,
+uci_sales_weekly,full,Average Normalized 41,AVERAGE('uci_sales_weekly'[Normalized 41]),False,
+uci_sales_weekly,full,Average Normalized 42,AVERAGE('uci_sales_weekly'[Normalized 42]),False,
+uci_sales_weekly,full,Average Normalized 43,AVERAGE('uci_sales_weekly'[Normalized 43]),False,
+uci_sales_weekly,full,Average Normalized 44,AVERAGE('uci_sales_weekly'[Normalized 44]),False,
+uci_sales_weekly,full,Average Normalized 45,AVERAGE('uci_sales_weekly'[Normalized 45]),False,
+uci_sales_weekly,full,Average Normalized 46,AVERAGE('uci_sales_weekly'[Normalized 46]),False,
+uci_sales_weekly,full,Average Normalized 47,AVERAGE('uci_sales_weekly'[Normalized 47]),False,
+uci_sales_weekly,full,Average Normalized 48,AVERAGE('uci_sales_weekly'[Normalized 48]),False,
+uci_sales_weekly,full,Average Normalized 49,AVERAGE('uci_sales_weekly'[Normalized 49]),False,
+uci_sales_weekly,full,Average Normalized 50,AVERAGE('uci_sales_weekly'[Normalized 50]),False,
+uci_sales_weekly,full,Average Normalized 51,AVERAGE('uci_sales_weekly'[Normalized 51]),False,
+uci_sales_weekly,no_kpi_verifier,Total W0,SUM('uci_sales_weekly'[W0]),False,
+uci_sales_weekly,no_kpi_verifier,Total W1,SUM('uci_sales_weekly'[W1]),False,
+uci_sales_weekly,no_kpi_verifier,Total W2,SUM('uci_sales_weekly'[W2]),False,
+uci_sales_weekly,no_kpi_verifier,Total W3,SUM('uci_sales_weekly'[W3]),False,
+uci_sales_weekly,no_kpi_verifier,Total W4,SUM('uci_sales_weekly'[W4]),False,
+uci_sales_weekly,no_kpi_verifier,Total W5,SUM('uci_sales_weekly'[W5]),False,
+uci_sales_weekly,no_kpi_verifier,Total W6,SUM('uci_sales_weekly'[W6]),False,
+uci_sales_weekly,no_kpi_verifier,Total W7,SUM('uci_sales_weekly'[W7]),False,
+uci_sales_weekly,no_kpi_verifier,Total W8,SUM('uci_sales_weekly'[W8]),False,
+uci_sales_weekly,no_kpi_verifier,Total W9,SUM('uci_sales_weekly'[W9]),False,
+uci_sales_weekly,no_kpi_verifier,Total W10,SUM('uci_sales_weekly'[W10]),False,
+uci_sales_weekly,no_kpi_verifier,Total W11,SUM('uci_sales_weekly'[W11]),False,
+uci_sales_weekly,no_kpi_verifier,Total W12,SUM('uci_sales_weekly'[W12]),False,
+uci_sales_weekly,no_kpi_verifier,Total W13,SUM('uci_sales_weekly'[W13]),False,
+uci_sales_weekly,no_kpi_verifier,Total W14,SUM('uci_sales_weekly'[W14]),False,
+uci_sales_weekly,no_kpi_verifier,Total W15,SUM('uci_sales_weekly'[W15]),False,
+uci_sales_weekly,no_kpi_verifier,Total W16,SUM('uci_sales_weekly'[W16]),False,
+uci_sales_weekly,no_kpi_verifier,Total W17,SUM('uci_sales_weekly'[W17]),False,
+uci_sales_weekly,no_kpi_verifier,Total W18,SUM('uci_sales_weekly'[W18]),False,
+uci_sales_weekly,no_kpi_verifier,Total W19,SUM('uci_sales_weekly'[W19]),False,
+uci_sales_weekly,no_kpi_verifier,Total W20,SUM('uci_sales_weekly'[W20]),False,
+uci_sales_weekly,no_kpi_verifier,Total W21,SUM('uci_sales_weekly'[W21]),False,
+uci_sales_weekly,no_kpi_verifier,Total W22,SUM('uci_sales_weekly'[W22]),False,
+uci_sales_weekly,no_kpi_verifier,Total W23,SUM('uci_sales_weekly'[W23]),False,
+uci_sales_weekly,no_kpi_verifier,Total W24,SUM('uci_sales_weekly'[W24]),False,
+uci_sales_weekly,no_kpi_verifier,Total W25,SUM('uci_sales_weekly'[W25]),False,
+uci_sales_weekly,no_kpi_verifier,Total W26,SUM('uci_sales_weekly'[W26]),False,
+uci_sales_weekly,no_kpi_verifier,Total W27,SUM('uci_sales_weekly'[W27]),False,
+uci_sales_weekly,no_kpi_verifier,Total W28,SUM('uci_sales_weekly'[W28]),False,
+uci_sales_weekly,no_kpi_verifier,Total W29,SUM('uci_sales_weekly'[W29]),False,
+uci_sales_weekly,no_kpi_verifier,Total W30,SUM('uci_sales_weekly'[W30]),False,
+uci_sales_weekly,no_kpi_verifier,Total W31,SUM('uci_sales_weekly'[W31]),False,
+uci_sales_weekly,no_kpi_verifier,Total W32,SUM('uci_sales_weekly'[W32]),False,
+uci_sales_weekly,no_kpi_verifier,Total W33,SUM('uci_sales_weekly'[W33]),False,
+uci_sales_weekly,no_kpi_verifier,Total W34,SUM('uci_sales_weekly'[W34]),False,
+uci_sales_weekly,no_kpi_verifier,Total W35,SUM('uci_sales_weekly'[W35]),False,
+uci_sales_weekly,no_kpi_verifier,Total W36,SUM('uci_sales_weekly'[W36]),False,
+uci_sales_weekly,no_kpi_verifier,Total W37,SUM('uci_sales_weekly'[W37]),False,
+uci_sales_weekly,no_kpi_verifier,Total W38,SUM('uci_sales_weekly'[W38]),False,
+uci_sales_weekly,no_kpi_verifier,Total W39,SUM('uci_sales_weekly'[W39]),False,
+uci_sales_weekly,no_kpi_verifier,Total W40,SUM('uci_sales_weekly'[W40]),False,
+uci_sales_weekly,no_kpi_verifier,Total W41,SUM('uci_sales_weekly'[W41]),False,
+uci_sales_weekly,no_kpi_verifier,Total W42,SUM('uci_sales_weekly'[W42]),False,
+uci_sales_weekly,no_kpi_verifier,Total W43,SUM('uci_sales_weekly'[W43]),False,
+uci_sales_weekly,no_kpi_verifier,Total W44,SUM('uci_sales_weekly'[W44]),False,
+uci_sales_weekly,no_kpi_verifier,Total W45,SUM('uci_sales_weekly'[W45]),False,
+uci_sales_weekly,no_kpi_verifier,Total W46,SUM('uci_sales_weekly'[W46]),False,
+uci_sales_weekly,no_kpi_verifier,Total W47,SUM('uci_sales_weekly'[W47]),False,
+uci_sales_weekly,no_kpi_verifier,Total W48,SUM('uci_sales_weekly'[W48]),False,
+uci_sales_weekly,no_kpi_verifier,Total W49,SUM('uci_sales_weekly'[W49]),False,
+uci_sales_weekly,no_kpi_verifier,Total W50,SUM('uci_sales_weekly'[W50]),False,
+uci_sales_weekly,no_kpi_verifier,Total W51,SUM('uci_sales_weekly'[W51]),False,
+uci_sales_weekly,no_kpi_verifier,Total Min,SUM('uci_sales_weekly'[MIN]),True,MIN
+uci_sales_weekly,no_kpi_verifier,Total Max,SUM('uci_sales_weekly'[MAX]),True,MAX
+uci_sales_weekly,no_kpi_verifier,Average Normalized 0,AVERAGE('uci_sales_weekly'[Normalized 0]),False,
+uci_sales_weekly,no_kpi_verifier,Average Normalized 1,AVERAGE('uci_sales_weekly'[Normalized 1]),False,
+uci_sales_weekly,no_kpi_verifier,Average Normalized 2,AVERAGE('uci_sales_weekly'[Normalized 2]),False,
+uci_sales_weekly,no_kpi_verifier,Average Normalized 3,AVERAGE('uci_sales_weekly'[Normalized 3]),False,
+uci_sales_weekly,no_kpi_verifier,Average Normalized 4,AVERAGE('uci_sales_weekly'[Normalized 4]),False,
+uci_sales_weekly,no_kpi_verifier,Average Normalized 5,AVERAGE('uci_sales_weekly'[Normalized 5]),False,
+uci_sales_weekly,no_kpi_verifier,Average Normalized 6,AVERAGE('uci_sales_weekly'[Normalized 6]),False,
+uci_sales_weekly,no_kpi_verifier,Average Normalized 7,AVERAGE('uci_sales_weekly'[Normalized 7]),False,
+uci_sales_weekly,no_kpi_verifier,Average Normalized 8,AVERAGE('uci_sales_weekly'[Normalized 8]),False,
+uci_sales_weekly,no_kpi_verifier,Average Normalized 9,AVERAGE('uci_sales_weekly'[Normalized 9]),False,
+uci_sales_weekly,no_kpi_verifier,Average Normalized 10,AVERAGE('uci_sales_weekly'[Normalized 10]),False,
+uci_sales_weekly,no_kpi_verifier,Average Normalized 11,AVERAGE('uci_sales_weekly'[Normalized 11]),False,
+uci_sales_weekly,no_kpi_verifier,Average Normalized 12,AVERAGE('uci_sales_weekly'[Normalized 12]),False,
+uci_sales_weekly,no_kpi_verifier,Average Normalized 13,AVERAGE('uci_sales_weekly'[Normalized 13]),False,
+uci_sales_weekly,no_kpi_verifier,Average Normalized 14,AVERAGE('uci_sales_weekly'[Normalized 14]),False,
+uci_sales_weekly,no_kpi_verifier,Average Normalized 15,AVERAGE('uci_sales_weekly'[Normalized 15]),False,
+uci_sales_weekly,no_kpi_verifier,Average Normalized 16,AVERAGE('uci_sales_weekly'[Normalized 16]),False,
+uci_sales_weekly,no_kpi_verifier,Average Normalized 17,AVERAGE('uci_sales_weekly'[Normalized 17]),False,
+uci_sales_weekly,no_kpi_verifier,Average Normalized 18,AVERAGE('uci_sales_weekly'[Normalized 18]),False,
+uci_sales_weekly,no_kpi_verifier,Average Normalized 19,AVERAGE('uci_sales_weekly'[Normalized 19]),False,
+uci_sales_weekly,no_kpi_verifier,Average Normalized 20,AVERAGE('uci_sales_weekly'[Normalized 20]),False,
+uci_sales_weekly,no_kpi_verifier,Average Normalized 21,AVERAGE('uci_sales_weekly'[Normalized 21]),False,
+uci_sales_weekly,no_kpi_verifier,Average Normalized 22,AVERAGE('uci_sales_weekly'[Normalized 22]),False,
+uci_sales_weekly,no_kpi_verifier,Average Normalized 23,AVERAGE('uci_sales_weekly'[Normalized 23]),False,
+uci_sales_weekly,no_kpi_verifier,Average Normalized 24,AVERAGE('uci_sales_weekly'[Normalized 24]),False,
+uci_sales_weekly,no_kpi_verifier,Average Normalized 25,AVERAGE('uci_sales_weekly'[Normalized 25]),False,
+uci_sales_weekly,no_kpi_verifier,Average Normalized 26,AVERAGE('uci_sales_weekly'[Normalized 26]),False,
+uci_sales_weekly,no_kpi_verifier,Average Normalized 27,AVERAGE('uci_sales_weekly'[Normalized 27]),False,
+uci_sales_weekly,no_kpi_verifier,Average Normalized 28,AVERAGE('uci_sales_weekly'[Normalized 28]),False,
+uci_sales_weekly,no_kpi_verifier,Average Normalized 29,AVERAGE('uci_sales_weekly'[Normalized 29]),False,
+uci_sales_weekly,no_kpi_verifier,Average Normalized 30,AVERAGE('uci_sales_weekly'[Normalized 30]),False,
+uci_sales_weekly,no_kpi_verifier,Average Normalized 31,AVERAGE('uci_sales_weekly'[Normalized 31]),False,
+uci_sales_weekly,no_kpi_verifier,Average Normalized 32,AVERAGE('uci_sales_weekly'[Normalized 32]),False,
+uci_sales_weekly,no_kpi_verifier,Average Normalized 33,AVERAGE('uci_sales_weekly'[Normalized 33]),False,
+uci_sales_weekly,no_kpi_verifier,Average Normalized 34,AVERAGE('uci_sales_weekly'[Normalized 34]),False,
+uci_sales_weekly,no_kpi_verifier,Average Normalized 35,AVERAGE('uci_sales_weekly'[Normalized 35]),False,
+uci_sales_weekly,no_kpi_verifier,Average Normalized 36,AVERAGE('uci_sales_weekly'[Normalized 36]),False,
+uci_sales_weekly,no_kpi_verifier,Average Normalized 37,AVERAGE('uci_sales_weekly'[Normalized 37]),False,
+uci_sales_weekly,no_kpi_verifier,Average Normalized 38,AVERAGE('uci_sales_weekly'[Normalized 38]),False,
+uci_sales_weekly,no_kpi_verifier,Average Normalized 39,AVERAGE('uci_sales_weekly'[Normalized 39]),False,
+uci_sales_weekly,no_kpi_verifier,Average Normalized 40,AVERAGE('uci_sales_weekly'[Normalized 40]),False,
+uci_sales_weekly,no_kpi_verifier,Average Normalized 41,AVERAGE('uci_sales_weekly'[Normalized 41]),False,
+uci_sales_weekly,no_kpi_verifier,Average Normalized 42,AVERAGE('uci_sales_weekly'[Normalized 42]),False,
+uci_sales_weekly,no_kpi_verifier,Average Normalized 43,AVERAGE('uci_sales_weekly'[Normalized 43]),False,
+uci_sales_weekly,no_kpi_verifier,Average Normalized 44,AVERAGE('uci_sales_weekly'[Normalized 44]),False,
+uci_sales_weekly,no_kpi_verifier,Average Normalized 45,AVERAGE('uci_sales_weekly'[Normalized 45]),False,
+uci_sales_weekly,no_kpi_verifier,Average Normalized 46,AVERAGE('uci_sales_weekly'[Normalized 46]),False,
+uci_sales_weekly,no_kpi_verifier,Average Normalized 47,AVERAGE('uci_sales_weekly'[Normalized 47]),False,
+uci_sales_weekly,no_kpi_verifier,Average Normalized 48,AVERAGE('uci_sales_weekly'[Normalized 48]),False,
+uci_sales_weekly,no_kpi_verifier,Average Normalized 49,AVERAGE('uci_sales_weekly'[Normalized 49]),False,
+uci_sales_weekly,no_kpi_verifier,Average Normalized 50,AVERAGE('uci_sales_weekly'[Normalized 50]),False,
+uci_sales_weekly,no_kpi_verifier,Average Normalized 51,AVERAGE('uci_sales_weekly'[Normalized 51]),False,
+uci_sales_weekly,no_sensibility_gate,Total W0,SUM('uci_sales_weekly'[W0]),False,
+uci_sales_weekly,no_sensibility_gate,Total W1,SUM('uci_sales_weekly'[W1]),False,
+uci_sales_weekly,no_sensibility_gate,Total W2,SUM('uci_sales_weekly'[W2]),False,
+uci_sales_weekly,no_sensibility_gate,Total W3,SUM('uci_sales_weekly'[W3]),False,
+uci_sales_weekly,no_sensibility_gate,Total W4,SUM('uci_sales_weekly'[W4]),False,
+uci_sales_weekly,no_sensibility_gate,Total W5,SUM('uci_sales_weekly'[W5]),False,
+uci_sales_weekly,no_sensibility_gate,Total W6,SUM('uci_sales_weekly'[W6]),False,
+uci_sales_weekly,no_sensibility_gate,Total W7,SUM('uci_sales_weekly'[W7]),False,
+uci_sales_weekly,no_sensibility_gate,Total W8,SUM('uci_sales_weekly'[W8]),False,
+uci_sales_weekly,no_sensibility_gate,Total W9,SUM('uci_sales_weekly'[W9]),False,
+uci_sales_weekly,no_sensibility_gate,Total W10,SUM('uci_sales_weekly'[W10]),False,
+uci_sales_weekly,no_sensibility_gate,Total W11,SUM('uci_sales_weekly'[W11]),False,
+uci_sales_weekly,no_sensibility_gate,Total W12,SUM('uci_sales_weekly'[W12]),False,
+uci_sales_weekly,no_sensibility_gate,Total W13,SUM('uci_sales_weekly'[W13]),False,
+uci_sales_weekly,no_sensibility_gate,Total W14,SUM('uci_sales_weekly'[W14]),False,
+uci_sales_weekly,no_sensibility_gate,Total W15,SUM('uci_sales_weekly'[W15]),False,
+uci_sales_weekly,no_sensibility_gate,Total W16,SUM('uci_sales_weekly'[W16]),False,
+uci_sales_weekly,no_sensibility_gate,Total W17,SUM('uci_sales_weekly'[W17]),False,
+uci_sales_weekly,no_sensibility_gate,Total W18,SUM('uci_sales_weekly'[W18]),False,
+uci_sales_weekly,no_sensibility_gate,Total W19,SUM('uci_sales_weekly'[W19]),False,
+uci_sales_weekly,no_sensibility_gate,Total W20,SUM('uci_sales_weekly'[W20]),False,
+uci_sales_weekly,no_sensibility_gate,Total W21,SUM('uci_sales_weekly'[W21]),False,
+uci_sales_weekly,no_sensibility_gate,Total W22,SUM('uci_sales_weekly'[W22]),False,
+uci_sales_weekly,no_sensibility_gate,Total W23,SUM('uci_sales_weekly'[W23]),False,
+uci_sales_weekly,no_sensibility_gate,Total W24,SUM('uci_sales_weekly'[W24]),False,
+uci_sales_weekly,no_sensibility_gate,Total W25,SUM('uci_sales_weekly'[W25]),False,
+uci_sales_weekly,no_sensibility_gate,Total W26,SUM('uci_sales_weekly'[W26]),False,
+uci_sales_weekly,no_sensibility_gate,Total W27,SUM('uci_sales_weekly'[W27]),False,
+uci_sales_weekly,no_sensibility_gate,Total W28,SUM('uci_sales_weekly'[W28]),False,
+uci_sales_weekly,no_sensibility_gate,Total W29,SUM('uci_sales_weekly'[W29]),False,
+uci_sales_weekly,no_sensibility_gate,Total W30,SUM('uci_sales_weekly'[W30]),False,
+uci_sales_weekly,no_sensibility_gate,Total W31,SUM('uci_sales_weekly'[W31]),False,
+uci_sales_weekly,no_sensibility_gate,Total W32,SUM('uci_sales_weekly'[W32]),False,
+uci_sales_weekly,no_sensibility_gate,Total W33,SUM('uci_sales_weekly'[W33]),False,
+uci_sales_weekly,no_sensibility_gate,Total W34,SUM('uci_sales_weekly'[W34]),False,
+uci_sales_weekly,no_sensibility_gate,Total W35,SUM('uci_sales_weekly'[W35]),False,
+uci_sales_weekly,no_sensibility_gate,Total W36,SUM('uci_sales_weekly'[W36]),False,
+uci_sales_weekly,no_sensibility_gate,Total W37,SUM('uci_sales_weekly'[W37]),False,
+uci_sales_weekly,no_sensibility_gate,Total W38,SUM('uci_sales_weekly'[W38]),False,
+uci_sales_weekly,no_sensibility_gate,Total W39,SUM('uci_sales_weekly'[W39]),False,
+uci_sales_weekly,no_sensibility_gate,Total W40,SUM('uci_sales_weekly'[W40]),False,
+uci_sales_weekly,no_sensibility_gate,Total W41,SUM('uci_sales_weekly'[W41]),False,
+uci_sales_weekly,no_sensibility_gate,Total W42,SUM('uci_sales_weekly'[W42]),False,
+uci_sales_weekly,no_sensibility_gate,Total W43,SUM('uci_sales_weekly'[W43]),False,
+uci_sales_weekly,no_sensibility_gate,Total W44,SUM('uci_sales_weekly'[W44]),False,
+uci_sales_weekly,no_sensibility_gate,Total W45,SUM('uci_sales_weekly'[W45]),False,
+uci_sales_weekly,no_sensibility_gate,Total W46,SUM('uci_sales_weekly'[W46]),False,
+uci_sales_weekly,no_sensibility_gate,Total W47,SUM('uci_sales_weekly'[W47]),False,
+uci_sales_weekly,no_sensibility_gate,Total W48,SUM('uci_sales_weekly'[W48]),False,
+uci_sales_weekly,no_sensibility_gate,Total W49,SUM('uci_sales_weekly'[W49]),False,
+uci_sales_weekly,no_sensibility_gate,Total W50,SUM('uci_sales_weekly'[W50]),False,
+uci_sales_weekly,no_sensibility_gate,Total W51,SUM('uci_sales_weekly'[W51]),False,
+uci_sales_weekly,no_sensibility_gate,Total Min,SUM('uci_sales_weekly'[MIN]),True,MIN
+uci_sales_weekly,no_sensibility_gate,Total Max,SUM('uci_sales_weekly'[MAX]),True,MAX
+uci_sales_weekly,no_sensibility_gate,Total Normalized 0,SUM('uci_sales_weekly'[Normalized 0]),True,Normalized 0
+uci_sales_weekly,no_sensibility_gate,Total Normalized 1,SUM('uci_sales_weekly'[Normalized 1]),True,Normalized 1
+uci_sales_weekly,no_sensibility_gate,Total Normalized 2,SUM('uci_sales_weekly'[Normalized 2]),True,Normalized 2
+uci_sales_weekly,no_sensibility_gate,Total Normalized 3,SUM('uci_sales_weekly'[Normalized 3]),True,Normalized 3
+uci_sales_weekly,no_sensibility_gate,Total Normalized 4,SUM('uci_sales_weekly'[Normalized 4]),True,Normalized 4
+uci_sales_weekly,no_sensibility_gate,Total Normalized 5,SUM('uci_sales_weekly'[Normalized 5]),True,Normalized 5
+uci_sales_weekly,no_sensibility_gate,Total Normalized 6,SUM('uci_sales_weekly'[Normalized 6]),True,Normalized 6
+uci_sales_weekly,no_sensibility_gate,Total Normalized 7,SUM('uci_sales_weekly'[Normalized 7]),True,Normalized 7
+uci_sales_weekly,no_sensibility_gate,Total Normalized 8,SUM('uci_sales_weekly'[Normalized 8]),True,Normalized 8
+uci_sales_weekly,no_sensibility_gate,Total Normalized 9,SUM('uci_sales_weekly'[Normalized 9]),True,Normalized 9
+uci_sales_weekly,no_sensibility_gate,Total Normalized 10,SUM('uci_sales_weekly'[Normalized 10]),True,Normalized 10
+uci_sales_weekly,no_sensibility_gate,Total Normalized 11,SUM('uci_sales_weekly'[Normalized 11]),True,Normalized 11
+uci_sales_weekly,no_sensibility_gate,Total Normalized 12,SUM('uci_sales_weekly'[Normalized 12]),True,Normalized 12
+uci_sales_weekly,no_sensibility_gate,Total Normalized 13,SUM('uci_sales_weekly'[Normalized 13]),True,Normalized 13
+uci_sales_weekly,no_sensibility_gate,Total Normalized 14,SUM('uci_sales_weekly'[Normalized 14]),True,Normalized 14
+uci_sales_weekly,no_sensibility_gate,Total Normalized 15,SUM('uci_sales_weekly'[Normalized 15]),True,Normalized 15
+uci_sales_weekly,no_sensibility_gate,Total Normalized 16,SUM('uci_sales_weekly'[Normalized 16]),True,Normalized 16
+uci_sales_weekly,no_sensibility_gate,Total Normalized 17,SUM('uci_sales_weekly'[Normalized 17]),True,Normalized 17
+uci_sales_weekly,no_sensibility_gate,Total Normalized 18,SUM('uci_sales_weekly'[Normalized 18]),True,Normalized 18
+uci_sales_weekly,no_sensibility_gate,Total Normalized 19,SUM('uci_sales_weekly'[Normalized 19]),True,Normalized 19
+uci_sales_weekly,no_sensibility_gate,Total Normalized 20,SUM('uci_sales_weekly'[Normalized 20]),True,Normalized 20
+uci_sales_weekly,no_sensibility_gate,Total Normalized 21,SUM('uci_sales_weekly'[Normalized 21]),True,Normalized 21
+uci_sales_weekly,no_sensibility_gate,Total Normalized 22,SUM('uci_sales_weekly'[Normalized 22]),True,Normalized 22
+uci_sales_weekly,no_sensibility_gate,Total Normalized 23,SUM('uci_sales_weekly'[Normalized 23]),True,Normalized 23
+uci_sales_weekly,no_sensibility_gate,Total Normalized 24,SUM('uci_sales_weekly'[Normalized 24]),True,Normalized 24
+uci_sales_weekly,no_sensibility_gate,Total Normalized 25,SUM('uci_sales_weekly'[Normalized 25]),True,Normalized 25
+uci_sales_weekly,no_sensibility_gate,Total Normalized 26,SUM('uci_sales_weekly'[Normalized 26]),True,Normalized 26
+uci_sales_weekly,no_sensibility_gate,Total Normalized 27,SUM('uci_sales_weekly'[Normalized 27]),True,Normalized 27
+uci_sales_weekly,no_sensibility_gate,Total Normalized 28,SUM('uci_sales_weekly'[Normalized 28]),True,Normalized 28
+uci_sales_weekly,no_sensibility_gate,Total Normalized 29,SUM('uci_sales_weekly'[Normalized 29]),True,Normalized 29
+uci_sales_weekly,no_sensibility_gate,Total Normalized 30,SUM('uci_sales_weekly'[Normalized 30]),True,Normalized 30
+uci_sales_weekly,no_sensibility_gate,Total Normalized 31,SUM('uci_sales_weekly'[Normalized 31]),True,Normalized 31
+uci_sales_weekly,no_sensibility_gate,Total Normalized 32,SUM('uci_sales_weekly'[Normalized 32]),True,Normalized 32
+uci_sales_weekly,no_sensibility_gate,Total Normalized 33,SUM('uci_sales_weekly'[Normalized 33]),True,Normalized 33
+uci_sales_weekly,no_sensibility_gate,Total Normalized 34,SUM('uci_sales_weekly'[Normalized 34]),True,Normalized 34
+uci_sales_weekly,no_sensibility_gate,Total Normalized 35,SUM('uci_sales_weekly'[Normalized 35]),True,Normalized 35
+uci_sales_weekly,no_sensibility_gate,Total Normalized 36,SUM('uci_sales_weekly'[Normalized 36]),True,Normalized 36
+uci_sales_weekly,no_sensibility_gate,Total Normalized 37,SUM('uci_sales_weekly'[Normalized 37]),True,Normalized 37
+uci_sales_weekly,no_sensibility_gate,Total Normalized 38,SUM('uci_sales_weekly'[Normalized 38]),True,Normalized 38
+uci_sales_weekly,no_sensibility_gate,Total Normalized 39,SUM('uci_sales_weekly'[Normalized 39]),True,Normalized 39
+uci_sales_weekly,no_sensibility_gate,Total Normalized 40,SUM('uci_sales_weekly'[Normalized 40]),True,Normalized 40
+uci_sales_weekly,no_sensibility_gate,Total Normalized 41,SUM('uci_sales_weekly'[Normalized 41]),True,Normalized 41
+uci_sales_weekly,no_sensibility_gate,Total Normalized 42,SUM('uci_sales_weekly'[Normalized 42]),True,Normalized 42
+uci_sales_weekly,no_sensibility_gate,Total Normalized 43,SUM('uci_sales_weekly'[Normalized 43]),True,Normalized 43
+uci_sales_weekly,no_sensibility_gate,Total Normalized 44,SUM('uci_sales_weekly'[Normalized 44]),True,Normalized 44
+uci_sales_weekly,no_sensibility_gate,Total Normalized 45,SUM('uci_sales_weekly'[Normalized 45]),True,Normalized 45
+uci_sales_weekly,no_sensibility_gate,Total Normalized 46,SUM('uci_sales_weekly'[Normalized 46]),True,Normalized 46
+uci_sales_weekly,no_sensibility_gate,Total Normalized 47,SUM('uci_sales_weekly'[Normalized 47]),True,Normalized 47
+uci_sales_weekly,no_sensibility_gate,Total Normalized 48,SUM('uci_sales_weekly'[Normalized 48]),True,Normalized 48
+uci_sales_weekly,no_sensibility_gate,Total Normalized 49,SUM('uci_sales_weekly'[Normalized 49]),True,Normalized 49
+uci_sales_weekly,no_sensibility_gate,Total Normalized 50,SUM('uci_sales_weekly'[Normalized 50]),True,Normalized 50
+uci_sales_weekly,no_sensibility_gate,Total Normalized 51,SUM('uci_sales_weekly'[Normalized 51]),True,Normalized 51
+uci_seoul_bike,full,Total Rented Bike Count,SUM('uci_seoul_bike'[Rented Bike Count]),False,
+uci_seoul_bike,full,Average Temperature,AVERAGE('uci_seoul_bike'[Temperature]),False,
+uci_seoul_bike,full,Total Rainfall,SUM('uci_seoul_bike'[Rainfall]),False,
+uci_seoul_bike,full,Total Snowfall,SUM('uci_seoul_bike'[Snowfall]),False,
+uci_seoul_bike,full,Total Solar Radiation,SUM('uci_seoul_bike'[Solar Radiation]),True,Solar Radiation
+uci_seoul_bike,full,Total Visibility,SUM('uci_seoul_bike'[Visibility]),True,Visibility
+uci_seoul_bike,full,Average Wind Speed,AVERAGE('uci_seoul_bike'[Wind speed]),False,
+uci_seoul_bike,full,Average Humidity,AVERAGE('uci_seoul_bike'[Humidity]),False,
+uci_seoul_bike,full,Average Dew Point Temperature,AVERAGE('uci_seoul_bike'[Dew point temperature]),False,
+uci_seoul_bike,full,Average Hour,AVERAGE('uci_seoul_bike'[Hour]),False,
+uci_seoul_bike,no_kpi_verifier,Total Rented Bike Count,SUM('uci_seoul_bike'[Rented Bike Count]),False,
+uci_seoul_bike,no_kpi_verifier,Average Temperature,AVERAGE('uci_seoul_bike'[Temperature]),False,
+uci_seoul_bike,no_kpi_verifier,Total Rainfall,SUM('uci_seoul_bike'[Rainfall]),False,
+uci_seoul_bike,no_kpi_verifier,Total Snowfall,SUM('uci_seoul_bike'[Snowfall]),False,
+uci_seoul_bike,no_kpi_verifier,Total Solar Radiation,SUM('uci_seoul_bike'[Solar Radiation]),True,Solar Radiation
+uci_seoul_bike,no_kpi_verifier,Total Visibility,SUM('uci_seoul_bike'[Visibility]),True,Visibility
+uci_seoul_bike,no_kpi_verifier,Average Wind Speed,AVERAGE('uci_seoul_bike'[Wind speed]),False,
+uci_seoul_bike,no_kpi_verifier,Average Humidity,AVERAGE('uci_seoul_bike'[Humidity]),False,
+uci_seoul_bike,no_kpi_verifier,Average Dew Point Temperature,AVERAGE('uci_seoul_bike'[Dew point temperature]),False,
+uci_seoul_bike,no_kpi_verifier,Average Hour,AVERAGE('uci_seoul_bike'[Hour]),False,
+uci_seoul_bike,no_sensibility_gate,Total Rented Bike Count,SUM('uci_seoul_bike'[Rented Bike Count]),False,
+uci_seoul_bike,no_sensibility_gate,Total Temperature,SUM('uci_seoul_bike'[Temperature]),True,Temperature
+uci_seoul_bike,no_sensibility_gate,Total Rainfall,SUM('uci_seoul_bike'[Rainfall]),False,
+uci_seoul_bike,no_sensibility_gate,Total Snowfall,SUM('uci_seoul_bike'[Snowfall]),False,
+uci_seoul_bike,no_sensibility_gate,Total Solar Radiation,SUM('uci_seoul_bike'[Solar Radiation]),True,Solar Radiation
+uci_seoul_bike,no_sensibility_gate,Total Visibility,SUM('uci_seoul_bike'[Visibility]),True,Visibility
+uci_seoul_bike,no_sensibility_gate,Total Humidity,SUM('uci_seoul_bike'[Humidity]),True,Humidity
+uci_seoul_bike,no_sensibility_gate,Total Wind Speed,SUM('uci_seoul_bike'[Wind speed]),True,Wind speed
+uci_seoul_bike,no_sensibility_gate,Total Hour,SUM('uci_seoul_bike'[Hour]),True,Hour
+uci_seoul_bike,no_sensibility_gate,Total Dew Point Temperature,SUM('uci_seoul_bike'[Dew point temperature]),True,Dew point temperature
+uci_wholesale,full,Average Channel,AVERAGE('uci_wholesale'[Channel]),False,
+uci_wholesale,full,Average Region,AVERAGE('uci_wholesale'[Region]),False,
+uci_wholesale,full,Total Milk,SUM('uci_wholesale'[Milk]),False,
+uci_wholesale,full,Total Grocery,SUM('uci_wholesale'[Grocery]),False,
+uci_wholesale,full,Total Frozen,SUM('uci_wholesale'[Frozen]),False,
+uci_wholesale,full,Total Detergents Paper,SUM('uci_wholesale'[Detergents_Paper]),False,
+uci_wholesale,full,Total Delicassen,SUM('uci_wholesale'[Delicassen]),False,
+uci_wholesale,no_kpi_verifier,Average Channel,AVERAGE('uci_wholesale'[Channel]),False,
+uci_wholesale,no_kpi_verifier,Average Region,AVERAGE('uci_wholesale'[Region]),False,
+uci_wholesale,no_kpi_verifier,Total Milk,SUM('uci_wholesale'[Milk]),False,
+uci_wholesale,no_kpi_verifier,Total Grocery,SUM('uci_wholesale'[Grocery]),False,
+uci_wholesale,no_kpi_verifier,Total Frozen,SUM('uci_wholesale'[Frozen]),False,
+uci_wholesale,no_kpi_verifier,Total Detergents Paper,SUM('uci_wholesale'[Detergents_Paper]),False,
+uci_wholesale,no_kpi_verifier,Total Delicassen,SUM('uci_wholesale'[Delicassen]),False,
+uci_wholesale,no_sensibility_gate,Total Channel,SUM('uci_wholesale'[Channel]),True,Channel
+uci_wholesale,no_sensibility_gate,Total Region,SUM('uci_wholesale'[Region]),True,Region
+uci_wholesale,no_sensibility_gate,Total Fresh,SUM('uci_wholesale'[Fresh]),False,
+uci_wholesale,no_sensibility_gate,Total Milk,SUM('uci_wholesale'[Milk]),False,
+uci_wholesale,no_sensibility_gate,Total Grocery,SUM('uci_wholesale'[Grocery]),False,
+uci_wholesale,no_sensibility_gate,Total Frozen,SUM('uci_wholesale'[Frozen]),False,
+uci_wholesale,no_sensibility_gate,Total Detergents Paper,SUM('uci_wholesale'[Detergents_Paper]),False,
+uci_wholesale,no_sensibility_gate,Total Delicassen,SUM('uci_wholesale'[Delicassen]),False,
+adversarial_shop,full,Total Sales Revenue,SUM('adversarial_shop'[amount]),False,
+adversarial_shop,full,Average Order Value (AOV),"DIVIDE(SUM('adversarial_shop'[amount]), DISTINCTCOUNT('adversarial_shop'[invoice_no]))",False,
+adversarial_shop,full,Total Units Sold,SUM('adversarial_shop'[qty]),False,
+adversarial_shop,no_kpi_verifier,Total Sales Revenue,SUM('adversarial_shop'[amount]),False,
+adversarial_shop,no_kpi_verifier,Average Order Value (AOV),"DIVIDE(SUM('adversarial_shop'[amount]), DISTINCTCOUNT('adversarial_shop'[invoice_no]))",False,
+adversarial_shop,no_kpi_verifier,Total Units Sold,SUM('adversarial_shop'[qty]),False,
+adversarial_shop,no_sensibility_gate,Total Sales Revenue,SUM('adversarial_shop'[amount]),False,
+adversarial_shop,no_sensibility_gate,Average Order Value (AOV),"DIVIDE(SUM('adversarial_shop'[amount]), DISTINCTCOUNT('adversarial_shop'[invoice_no]))",False,
+adversarial_shop,no_sensibility_gate,Total Units Sold,SUM('adversarial_shop'[qty]),False,
+adversarial_shop_unknown_domain,full,Average Unit Price,AVERAGE('adversarial_shop_unknown_domain'[unit_price]),False,
+adversarial_shop_unknown_domain,full,Total Amount,SUM('adversarial_shop_unknown_domain'[amount]),False,
+adversarial_shop_unknown_domain,full,Latest Stock On Hand,"CALCULATE(SUM('adversarial_shop_unknown_domain'[stock_on_hand]), LASTNONBLANK('adversarial_shop_unknown_domain'[date], CALCULATE(SUM('adversarial_shop_unknown_domain'[stock_on_hand]))))",False,
+adversarial_shop_unknown_domain,full,Total Qty,SUM('adversarial_shop_unknown_domain'[qty]),False,
+adversarial_shop_unknown_domain,full,Average Rating,AVERAGE('adversarial_shop_unknown_domain'[rating]),False,
+adversarial_shop_unknown_domain,full,Average Discount Pct,AVERAGE('adversarial_shop_unknown_domain'[discount_pct]),False,
+adversarial_shop_unknown_domain,no_kpi_verifier,Average Unit Price,AVERAGE('adversarial_shop_unknown_domain'[unit_price]),False,
+adversarial_shop_unknown_domain,no_kpi_verifier,Total Amount,SUM('adversarial_shop_unknown_domain'[amount]),False,
+adversarial_shop_unknown_domain,no_kpi_verifier,Latest Stock On Hand,"CALCULATE(SUM('adversarial_shop_unknown_domain'[stock_on_hand]), LASTNONBLANK('adversarial_shop_unknown_domain'[date], CALCULATE(SUM('adversarial_shop_unknown_domain'[stock_on_hand]))))",False,
+adversarial_shop_unknown_domain,no_kpi_verifier,Total Qty,SUM('adversarial_shop_unknown_domain'[qty]),False,
+adversarial_shop_unknown_domain,no_kpi_verifier,Average Rating,AVERAGE('adversarial_shop_unknown_domain'[rating]),False,
+adversarial_shop_unknown_domain,no_kpi_verifier,Average Discount Pct,AVERAGE('adversarial_shop_unknown_domain'[discount_pct]),False,
+adversarial_shop_unknown_domain,no_sensibility_gate,Total Unit Price,SUM('adversarial_shop_unknown_domain'[unit_price]),True,unit_price
+adversarial_shop_unknown_domain,no_sensibility_gate,Total Qty,SUM('adversarial_shop_unknown_domain'[qty]),False,
+adversarial_shop_unknown_domain,no_sensibility_gate,Total Rating,SUM('adversarial_shop_unknown_domain'[rating]),True,rating
+adversarial_shop_unknown_domain,no_sensibility_gate,Total Pincode,SUM('adversarial_shop_unknown_domain'[pincode]),True,pincode
+adversarial_shop_unknown_domain,no_sensibility_gate,Total Discount Pct,SUM('adversarial_shop_unknown_domain'[discount_pct]),True,discount_pct
+adversarial_shop_unknown_domain,no_sensibility_gate,Total Stock On Hand,SUM('adversarial_shop_unknown_domain'[stock_on_hand]),True,stock_on_hand
+adversarial_shop_unknown_domain,no_sensibility_gate,Total Amount,SUM('adversarial_shop_unknown_domain'[amount]),False,
