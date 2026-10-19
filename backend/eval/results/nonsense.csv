@@ -29,9 +29,9 @@ no_sensibility_gate,uci_breast_cancer,30,30,1.0
 full,uci_credit_default,23,1,0.043478260869565216
 no_kpi_verifier,uci_credit_default,23,1,0.043478260869565216
 no_sensibility_gate,uci_credit_default,23,10,0.43478260869565216
-full,uci_diabetes_hospitals,11,0,0.0
-no_kpi_verifier,uci_diabetes_hospitals,11,0,0.0
-no_sensibility_gate,uci_diabetes_hospitals,12,1,0.08333333333333333
+full,uci_diabetes_hospitals,1,0,0.0
+no_kpi_verifier,uci_diabetes_hospitals,1,0,0.0
+no_sensibility_gate,uci_diabetes_hospitals,1,0,0.0
 full,uci_garment_employees,11,3,0.2727272727272727
 no_kpi_verifier,uci_garment_employees,11,3,0.2727272727272727
 no_sensibility_gate,uci_garment_employees,11,5,0.45454545454545453
@@ -52,7 +52,7 @@ no_kpi_verifier,uci_metro_traffic,5,1,0.2
 no_sensibility_gate,uci_metro_traffic,5,2,0.4
 full,uci_online_retail,2,0,0.0
 no_kpi_verifier,uci_online_retail,2,0,0.0
-no_sensibility_gate,uci_online_retail,3,1,0.3333333333333333
+no_sensibility_gate,uci_online_retail,4,2,0.5
 full,uci_online_shoppers,14,3,0.21428571428571427
 no_kpi_verifier,uci_online_shoppers,14,3,0.21428571428571427
 no_sensibility_gate,uci_online_shoppers,14,8,0.5714285714285714
@@ -74,9 +74,9 @@ no_sensibility_gate,uci_seoul_bike,10,7,0.7
 full,uci_wholesale,7,0,0.0
 no_kpi_verifier,uci_wholesale,7,0,0.0
 no_sensibility_gate,uci_wholesale,8,2,0.25
-full,adversarial_shop,3,0,0.0
-no_kpi_verifier,adversarial_shop,3,0,0.0
-no_sensibility_gate,adversarial_shop,3,0,0.0
+full,adversarial_shop,4,0,0.0
+no_kpi_verifier,adversarial_shop,4,0,0.0
+no_sensibility_gate,adversarial_shop,4,0,0.0
 full,adversarial_shop_unknown_domain,6,0,0.0
 no_kpi_verifier,adversarial_shop_unknown_domain,6,0,0.0
 no_sensibility_gate,adversarial_shop_unknown_domain,7,5,0.7142857142857143

@@ -5,7 +5,7 @@ import pandas as pd
 from app.intelligence.entity.base_entity_detector import BaseEntityDetector
 from app.models.column_profile import ColumnProfile
 from app.models.entity_detection_result import EntityDetectionResult
-from app.common.keyword_match import any_keyword_matches
+from app.common.keyword_match import any_keyword_matches, split_camel_case
 from app.common.enums import SemanticType, PhysicalType
 
 
@@ -27,7 +27,9 @@ class ProfitDetector(BaseEntityDetector):
         confidence = 0.0
         evidence = []
 
-        col_name_lower = column.name.lower()
+        col_name_lower = split_camel_case(column.name).lower()
+        if not any_keyword_matches(col_name_lower, self.KEYWORDS):
+            return None  # nothing in the name says profit; a number alone is not evidence
         if any_keyword_matches(col_name_lower, self.KEYWORDS):
             confidence += 0.5
             evidence.append(f"Column name '{column.name}' contains profit keywords.")

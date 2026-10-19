@@ -8,7 +8,7 @@ Column accuracy counts `unknown` as a class; F1 is over the columns that mean so
 
 | system | datasets | column accuracy | F1 (labelled columns) | column ECE | domain accuracy | domain ECE (5 bins) |
 |---|---|---|---|---|---|---|
-| full | 25 | 39.9% | 33.3% | 0.340 | 28.0% | 0.100 |
+| full | 25 | 85.3% | 61.8% | 0.149 | 28.0% | 0.101 |
 | raw_llm | not run |  |  |  |  |  |
 
 ## KPIs
@@ -17,9 +17,9 @@ Validity and value accuracy are checked by an independent DAX evaluator. Recover
 
 | system | datasets | validity (refs exist and executes) | value accuracy | hand-computed KPIs recovered |
 |---|---|---|---|---|
-| full | 25 | 98.9% | 98.9% | 31.5% |
-| no_kpi_verifier | 25 | 98.9% | 98.9% | 31.5% |
-| no_sensibility_gate | 25 | 99.0% | 99.0% | 22.3% |
+| full | 25 | 100.0% | 100.0% | 30.7% |
+| no_kpi_verifier | 25 | 100.0% | 100.0% | 30.7% |
+| no_sensibility_gate | 25 | 99.0% | 99.0% | 21.5% |
 | raw_llm | not run |  |  |  |
 
 ## Nonsense measures
@@ -28,10 +28,10 @@ A nonsense measure is a KPI whose DAX is SUM over a column the hand labels (eval
 
 | system | data | KPIs emitted | nonsense measures | rate (pooled) | rate (mean of datasets) |
 |---|---|---|---|---|---|
-| full | 25 datasets | 328 | 54 | 16.5% | 19.6% |
-| full | adversarial shop table | 9 | 0 | 0.0% | 0.0% |
-| no_sensibility_gate | 25 datasets | 331 | 191 | 57.7% | 49.2% |
-| no_sensibility_gate | adversarial shop table | 10 | 5 | 50.0% | 35.7% |
+| full | 25 datasets | 318 | 54 | 17.0% | 19.6% |
+| full | adversarial shop table | 10 | 0 | 0.0% | 0.0% |
+| no_sensibility_gate | 25 datasets | 321 | 191 | 59.5% | 49.6% |
+| no_sensibility_gate | adversarial shop table | 11 | 5 | 45.5% | 35.7% |
 
 ## Additivity classifier (both sides)
 
@@ -48,7 +48,7 @@ Every number in every sentence of every card (English, Hindi, Marathi; KPIs show
 
 | system | cards (KPI x language) | numbers checked | numbers nothing accounts for | cards with every number accounted for |
 |---|---|---|---|---|
-| full | 1011 | 6048 | 0 | 100.0% |
+| full | 984 | 5805 | 0 | 100.0% |
 
 ## Insights on shuffled-column (null) data
 
@@ -83,9 +83,9 @@ Pooled over cells. A planted mistake is detected when its cell is reported NOT_R
 
 | system | runs | mean | median | max |
 |---|---|---|---|---|
-| pipeline:full | 25 | 2.66 | 1.60 | 12.44 |
-| pipeline:no_kpi_verifier | 25 | 2.54 | 1.33 | 11.87 |
-| pipeline:no_sensibility_gate | 25 | 1.43 | 0.69 | 11.48 |
-| reverse:full | 24 | 0.30 | 0.13 | 1.98 |
-| reverse:no_reverse_consistency | 24 | 0.30 | 0.15 | 1.95 |
-| reverse:no_reverse_gate | 24 | 0.31 | 0.12 | 2.31 |
+| pipeline:full | 25 | 2.91 | 1.83 | 14.79 |
+| pipeline:no_kpi_verifier | 25 | 2.90 | 1.87 | 13.68 |
+| pipeline:no_sensibility_gate | 25 | 1.70 | 0.54 | 14.13 |
+| reverse:full | 24 | 0.35 | 0.15 | 2.23 |
+| reverse:no_reverse_consistency | 24 | 0.35 | 0.13 | 2.56 |
+| reverse:no_reverse_gate | 24 | 0.35 | 0.11 | 3.08 |

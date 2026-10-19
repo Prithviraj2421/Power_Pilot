@@ -24,7 +24,7 @@ import numpy as np
 import pandas as pd
 
 from app.common.enums import PhysicalType, SemanticType
-from app.common.keyword_match import matched_keywords
+from app.common.keyword_match import matched_keywords, split_camel_case
 from app.models.column_profile import ColumnProfile
 from app.models.dataset_profile import DatasetProfile
 from app.models.detected_entity import DetectedEntity
@@ -110,16 +110,8 @@ class AdditivityInfo:
         }
 
 
-_CAMEL = re.compile(r"(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])")
-
-
-def _spaced(name: str) -> str:
-    """``UnitPrice`` -> ``Unit_Price`` and ``CustomerID`` -> ``Customer_ID``: keyword matching reads whole tokens only."""
-    return _CAMEL.sub("_", name)
-
-
 def _tokens_in(name: str, tokens: tuple[str, ...]) -> list[str]:
-    return sorted(matched_keywords(_spaced(name), tokens))
+    return sorted(matched_keywords(split_camel_case(name), tokens))
 
 
 def _numbers(series: pd.Series) -> pd.Series:

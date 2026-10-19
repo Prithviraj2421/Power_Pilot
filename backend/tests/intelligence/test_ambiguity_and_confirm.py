@@ -244,23 +244,23 @@ def test_a_domain_override_wins_and_is_never_asked_again() -> None:
     assert profile.detected_domain is DatasetDomain.UNKNOWN
 
 
-def amt_frame() -> pd.DataFrame:
+def earnings_frame() -> pd.DataFrame:
     return pd.DataFrame(
-        {"order_date": pd.date_range("2024-01-01", periods=30).strftime("%Y-%m-%d"), "amt": [float(v) for v in (np.random.default_rng(0).integers(8, 40, 30) * 12.5 + 0.5)], "region": ["N", "S", "E"] * 10}
+        {"order_date": pd.date_range("2024-01-01", periods=30).strftime("%Y-%m-%d"), "earnings": [float(v) for v in (np.random.default_rng(0).integers(-12, 40, 30) * 12.5 + 0.5)], "region": ["N", "S", "E"] * 10}
     )
 
 
 def test_the_pipeline_uses_the_answers_from_stage_three_on() -> None:
     pipeline = PowerPilotIntelligencePipeline()
-    plain = pipeline.run_pipeline(amt_frame(), dataset_name="s.csv")
-    answered = pipeline.run_pipeline(amt_frame(), dataset_name="s.csv", column_overrides={"amt": "cost"}, domain_override="finance")
+    plain = pipeline.run_pipeline(earnings_frame(), dataset_name="s.csv")
+    answered = pipeline.run_pipeline(earnings_frame(), dataset_name="s.csv", column_overrides={"earnings": "cost"}, domain_override="finance")
 
-    amt = {c.name: c for c in answered.dataset_profile.columns}["amt"]
-    assert amt.semantic_type is SemanticType.COST and amt.confirmed and amt.confidence == 1.0
-    assert {e.column_name: e.entity_type for e in answered.detected_entities}["amt"] == "cost"
+    earnings = {c.name: c for c in answered.dataset_profile.columns}["earnings"]
+    assert earnings.semantic_type is SemanticType.COST and earnings.confirmed and earnings.confidence == 1.0
+    assert {e.column_name: e.entity_type for e in answered.detected_entities}["earnings"] == "cost"
     assert answered.dataset_profile.detected_domain is DatasetDomain.FINANCE and answered.dataset_profile.domain_confirmed
-    assert "amt" not in [q["column"] for q in answered.confirmation_questions]
-    assert {c.name: c for c in plain.dataset_profile.columns}["amt"].semantic_type is not SemanticType.COST
+    assert "earnings" not in [q["column"] for q in answered.confirmation_questions]
+    assert {c.name: c for c in plain.dataset_profile.columns}["earnings"].semantic_type is not SemanticType.COST
 
 
 # --- registry persistence --------------------------------------------------------------------------------------------
@@ -272,10 +272,10 @@ def test_overrides_are_stored_in_the_registry_and_survive_a_restart(tmp_path) ->
                           domain_confidence=0.0, quality_grade="A", quality_score=100.0, quality_issues_count=0)
     assert record.column_overrides == {} and record.domain_override is None
 
-    store.set_overrides(record.dataset_id, {"amt": "cost"}, "finance")
+    store.set_overrides(record.dataset_id, {"earnings": "cost"}, "finance")
     reopened = DatasetStore(tmp_path / "r.sqlite3", tmp_path / "d").get(record.dataset_id)
-    assert reopened.column_overrides == {"amt": "cost"} and reopened.domain_override == "finance"
-    assert reopened.to_dict()["confirmed_columns"] == {"amt": "cost"} and reopened.to_dict()["confirmed_domain"] == "finance"
+    assert reopened.column_overrides == {"earnings": "cost"} and reopened.domain_override == "finance"
+    assert reopened.to_dict()["confirmed_columns"] == {"earnings": "cost"} and reopened.to_dict()["confirmed_domain"] == "finance"
 
 
 def test_an_older_registry_without_the_column_is_upgraded(tmp_path) -> None:
@@ -307,32 +307,32 @@ def questions_of(body: dict) -> list[str]:
 
 
 def unsure_frame(seed: int) -> pd.DataFrame:
-    """A column the detectors cannot place (`amt`), unique per test so the registry's dedup does not reuse an old dataset."""
-    frame = amt_frame()
-    frame["amt"] = frame["amt"] + seed
+    """A column whose name fits two readings (`earnings`: revenue or profit), unique per test so the registry's dedup does not reuse an old dataset."""
+    frame = earnings_frame()
+    frame["earnings"] = frame["earnings"] + seed
     return frame
 
 
 def test_upload_reports_what_it_is_unsure_about(client: TestClient) -> None:
     body = upload(client, unsure_frame(1), "unsure_one.csv")
-    assert "amt" in questions_of(body)
-    question = next(q for q in body["result"]["confirmation_questions"] if q["column"] == "amt")
-    assert question["prompt"].startswith("Is `amt`") and question["options"][-1]["value"] == "unknown"
+    assert "earnings" in questions_of(body)
+    question = next(q for q in body["result"]["confirmation_questions"] if q["column"] == "earnings")
+    assert question["prompt"].startswith("Is `earnings`") and question["options"][-1]["value"] == "unknown"
     assert body["result"]["ambiguous_total"] >= 1
 
 
 def test_confirming_changes_the_analysis_and_stops_the_question(client: TestClient) -> None:
     dataset_id = upload(client, unsure_frame(2), "unsure_two.csv")["dataset"]["dataset_id"]
 
-    response = client.post(f"/api/v1/datasets/{dataset_id}/confirm", json={"column_overrides": {"amt": "cost"}, "domain_override": "finance"})
+    response = client.post(f"/api/v1/datasets/{dataset_id}/confirm", json={"column_overrides": {"earnings": "cost"}, "domain_override": "finance"})
 
     assert response.status_code == 200, response.text
     body = response.json()
     columns = {c["name"]: c for c in body["result"]["dataset_profile"]["columns"]}
-    assert columns["amt"]["semantic_type"] == "cost" and columns["amt"]["confirmed"] is True
-    assert "amt" not in questions_of(body)
+    assert columns["earnings"]["semantic_type"] == "cost" and columns["earnings"]["confirmed"] is True
+    assert "earnings" not in questions_of(body)
     assert body["result"]["dataset_profile"]["detected_domain"] == "finance"
-    assert body["dataset"]["confirmed_columns"] == {"amt": "cost"} and body["dataset"]["confirmed_domain"] == "finance"
+    assert body["dataset"]["confirmed_columns"] == {"earnings": "cost"} and body["dataset"]["confirmed_domain"] == "finance"
     assert body["result"]["dataset_profile"]["domain_confirmed"] is True
 
 
@@ -340,13 +340,13 @@ def test_the_answers_outlive_the_cache(client: TestClient) -> None:
     from app.datasets.service import get_dataset_service
 
     dataset_id = upload(client, unsure_frame(3), "unsure_three.csv")["dataset"]["dataset_id"]
-    client.post(f"/api/v1/datasets/{dataset_id}/confirm", json={"column_overrides": {"amt": "profit"}})
+    client.post(f"/api/v1/datasets/{dataset_id}/confirm", json={"column_overrides": {"earnings": "profit"}})
     service = get_dataset_service()
 
     service._cache.invalidate(dataset_id)  # a cold cache recomputes from the stored file and the stored answers
     again = client.get(f"/api/v1/datasets/{dataset_id}/result").json()
 
-    assert {c["name"]: c for c in again["result"]["dataset_profile"]["columns"]}["amt"]["semantic_type"] == "profit"
+    assert {c["name"]: c for c in again["result"]["dataset_profile"]["columns"]}["earnings"]["semantic_type"] == "profit"
 
 
 def test_confirming_drops_the_stale_cached_analysis(client: TestClient) -> None:
@@ -355,27 +355,27 @@ def test_confirming_drops_the_stale_cached_analysis(client: TestClient) -> None:
     dataset_id = upload(client, unsure_frame(4), "unsure_four.csv")["dataset"]["dataset_id"]
     service = get_dataset_service()
     before = service.get_analysis(dataset_id).result
-    client.post(f"/api/v1/datasets/{dataset_id}/confirm", json={"column_overrides": {"amt": "cost"}})
+    client.post(f"/api/v1/datasets/{dataset_id}/confirm", json={"column_overrides": {"earnings": "cost"}})
     after = service.get_analysis(dataset_id).result
 
     assert after is not before
-    assert {c.name: c for c in after.dataset_profile.columns}["amt"].semantic_type is SemanticType.COST
+    assert {c.name: c for c in after.dataset_profile.columns}["earnings"].semantic_type is SemanticType.COST
 
 
 def test_later_answers_merge_with_earlier_ones_and_a_new_answer_replaces_the_old(client: TestClient) -> None:
     dataset_id = upload(client, unsure_frame(5), "unsure_five.csv")["dataset"]["dataset_id"]
-    client.post(f"/api/v1/datasets/{dataset_id}/confirm", json={"column_overrides": {"amt": "cost"}})
+    client.post(f"/api/v1/datasets/{dataset_id}/confirm", json={"column_overrides": {"earnings": "cost"}})
     body = client.post(f"/api/v1/datasets/{dataset_id}/confirm", json={"column_overrides": {"region": "region"}}).json()
-    assert body["dataset"]["confirmed_columns"] == {"amt": "cost", "region": "region"}
-    body = client.post(f"/api/v1/datasets/{dataset_id}/confirm", json={"column_overrides": {"amt": "revenue"}}).json()
-    assert body["dataset"]["confirmed_columns"] == {"amt": "revenue", "region": "region"}
+    assert body["dataset"]["confirmed_columns"] == {"earnings": "cost", "region": "region"}
+    body = client.post(f"/api/v1/datasets/{dataset_id}/confirm", json={"column_overrides": {"earnings": "revenue"}}).json()
+    assert body["dataset"]["confirmed_columns"] == {"earnings": "revenue", "region": "region"}
 
 
 @pytest.mark.parametrize(
     ("payload", "message"),
     [
         ({"column_overrides": {"nope": "revenue"}}, "no column 'nope'"),
-        ({"column_overrides": {"amt": "banana"}}, "not a column type"),
+        ({"column_overrides": {"earnings": "banana"}}, "not a column type"),
         ({"domain_override": "weather"}, "not a domain"),
         ({}, "Nothing to confirm"),
     ],
@@ -388,13 +388,13 @@ def test_bad_answers_are_refused_with_the_reason(client: TestClient, payload, me
 
 def test_the_endpoint_rejects_unknown_fields_and_unknown_datasets(client: TestClient) -> None:
     dataset_id = upload(client, unsure_frame(7), "unsure_seven.csv")["dataset"]["dataset_id"]
-    assert client.post(f"/api/v1/datasets/{dataset_id}/confirm", json={"column_overrides": {"amt": "cost"}, "dax": "1"}).status_code == 422
+    assert client.post(f"/api/v1/datasets/{dataset_id}/confirm", json={"column_overrides": {"earnings": "cost"}, "dax": "1"}).status_code == 422
     assert client.post("/api/v1/datasets/does-not-exist/confirm", json={"domain_override": "retail"}).status_code == 404
 
 
 def test_refused_answers_change_nothing(client: TestClient) -> None:
     dataset_id = upload(client, unsure_frame(8), "unsure_eight.csv")["dataset"]["dataset_id"]
-    client.post(f"/api/v1/datasets/{dataset_id}/confirm", json={"column_overrides": {"amt": "banana"}})
+    client.post(f"/api/v1/datasets/{dataset_id}/confirm", json={"column_overrides": {"earnings": "banana"}})
     assert client.get(f"/api/v1/datasets/{dataset_id}").json()["dataset"]["confirmed_columns"] == {}
 
 

@@ -45,6 +45,14 @@ def _compiled(keyword: str) -> re.Pattern[str]:
     return re.compile(rf"(?<![a-zA-Z]){escaped}(?![a-zA-Z])")
 
 
+_CAMEL = re.compile(r"(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])")
+
+
+def split_camel_case(name: str) -> str:
+    """``UnitPrice`` -> ``Unit_Price``, ``CustomerID`` -> ``Customer_ID``: whole-token matching cannot see words glued together."""
+    return _CAMEL.sub("_", name)
+
+
 def contains_keyword(text: str, keyword: str) -> bool:
     """Whether ``keyword`` appears in ``text`` as a whole token.
 

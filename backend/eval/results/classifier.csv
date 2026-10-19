@@ -3,348 +3,348 @@ full,golden_superstore,Row ID,identifier,identifier,0.857,True
 full,golden_superstore,Postal Code,identifier,identifier,0.611,True
 full,golden_superstore,Sales,additive,additive,0.778,False
 full,golden_superstore,Quantity,additive,additive,0.778,False
-full,golden_superstore,Discount,non_additive,non_additive,0.786,True
+full,golden_superstore,Discount,non_additive,non_additive,0.846,True
 full,golden_superstore,Profit,additive,additive,0.778,False
-full,synthetic_finance,account_id,identifier,identifier,0.667,True
+full,synthetic_finance,account_id,identifier,identifier,0.75,True
 full,synthetic_finance,revenue,additive,additive,0.778,False
 full,synthetic_finance,expense,additive,additive,0.778,False
 full,synthetic_finance,profit,additive,additive,0.778,False
-full,synthetic_finance,budget_amount,additive,additive,0.778,False
-full,synthetic_finance,budget_variance,additive,additive,0.333,False
-full,synthetic_healthcare,age,non_additive,non_additive,0.667,True
+full,synthetic_finance,budget_amount,additive,additive,0.75,False
+full,synthetic_finance,budget_variance,additive,additive,0.4,False
+full,synthetic_healthcare,age,non_additive,non_additive,0.75,True
 full,synthetic_healthcare,treatment_cost,additive,additive,0.778,False
-full,synthetic_healthcare,satisfaction_score,non_additive,non_additive,0.667,True
-full,synthetic_hr,tenure_years,non_additive,non_additive,0.667,True
-full,synthetic_hr,salary,additive,additive,0.778,False
-full,synthetic_hr,bonus,additive,additive,0.333,False
-full,synthetic_hr,performance_rating,non_additive,non_additive,0.667,True
+full,synthetic_healthcare,satisfaction_score,non_additive,non_additive,0.75,True
+full,synthetic_hr,tenure_years,non_additive,non_additive,0.75,True
+full,synthetic_hr,salary,additive,additive,0.75,False
+full,synthetic_hr,bonus,additive,additive,0.4,False
+full,synthetic_hr,performance_rating,non_additive,non_additive,0.75,True
 full,synthetic_retail,order_id,identifier,identifier,0.857,True
-full,synthetic_retail,customer_id,identifier,identifier,0.667,True
+full,synthetic_retail,customer_id,identifier,identifier,0.75,True
 full,synthetic_retail,quantity,additive,additive,0.778,False
-full,synthetic_retail,unit_price,non_additive,non_additive,0.667,True
-full,synthetic_retail,discount,non_additive,non_additive,0.786,True
+full,synthetic_retail,unit_price,non_additive,non_additive,0.75,True
+full,synthetic_retail,discount,non_additive,non_additive,0.846,True
 full,synthetic_retail,sales_amount,additive,additive,0.778,False
 full,synthetic_retail,profit,additive,additive,0.778,False
-full,uci_absenteeism,ID,identifier,identifier,0.667,True
-full,uci_absenteeism,Reason for absence,non_additive,additive,0.333,False
-full,uci_absenteeism,Month of absence,non_additive,non_additive,0.667,True
-full,uci_absenteeism,Day of the week,non_additive,non_additive,0.786,True
-full,uci_absenteeism,Seasons,non_additive,non_additive,0.625,True
-full,uci_absenteeism,Distance from Residence to Work,non_additive,additive,0.333,False
-full,uci_absenteeism,Service time,non_additive,additive,0.333,False
-full,uci_absenteeism,Age,non_additive,non_additive,0.667,True
-full,uci_absenteeism,Work load Average/day ,non_additive,non_additive,0.667,True
-full,uci_absenteeism,Hit target,non_additive,additive,0.333,False
-full,uci_absenteeism,Education,non_additive,non_additive,0.786,True
-full,uci_absenteeism,Weight,non_additive,additive,0.333,False
-full,uci_absenteeism,Height,non_additive,non_additive,0.667,True
-full,uci_absenteeism,Body mass index,non_additive,identifier,0.667,True
-full,uci_absenteeism,Absenteeism time in hours,additive,additive,0.333,False
-full,uci_bank_marketing,age,non_additive,non_additive,0.667,True
-full,uci_bank_marketing,day_of_week,non_additive,non_additive,0.667,True
-full,uci_bank_marketing,duration,additive,additive,0.333,False
-full,uci_bank_marketing,campaign,additive,additive,0.333,False
-full,uci_bank_marketing,pdays,non_additive,additive,0.333,False
-full,uci_bank_marketing,previous,additive,additive,0.333,False
+full,uci_absenteeism,ID,identifier,identifier,0.75,True
+full,uci_absenteeism,Reason for absence,non_additive,additive,0.4,False
+full,uci_absenteeism,Month of absence,non_additive,non_additive,0.75,True
+full,uci_absenteeism,Day of the week,non_additive,non_additive,0.846,True
+full,uci_absenteeism,Seasons,non_additive,non_additive,0.714,True
+full,uci_absenteeism,Distance from Residence to Work,non_additive,additive,0.4,False
+full,uci_absenteeism,Service time,non_additive,additive,0.4,False
+full,uci_absenteeism,Age,non_additive,non_additive,0.75,True
+full,uci_absenteeism,Work load Average/day ,non_additive,non_additive,0.75,True
+full,uci_absenteeism,Hit target,non_additive,additive,0.4,False
+full,uci_absenteeism,Education,non_additive,non_additive,0.846,True
+full,uci_absenteeism,Weight,non_additive,additive,0.4,False
+full,uci_absenteeism,Height,non_additive,non_additive,0.75,True
+full,uci_absenteeism,Body mass index,non_additive,identifier,0.75,True
+full,uci_absenteeism,Absenteeism time in hours,additive,additive,0.4,False
+full,uci_bank_marketing,age,non_additive,non_additive,0.75,True
+full,uci_bank_marketing,day_of_week,non_additive,non_additive,0.75,True
+full,uci_bank_marketing,duration,additive,additive,0.4,False
+full,uci_bank_marketing,campaign,additive,additive,0.4,False
+full,uci_bank_marketing,pdays,non_additive,additive,0.4,False
+full,uci_bank_marketing,previous,additive,additive,0.4,False
 full,uci_bike_sharing,instant,identifier,identifier,0.75,True
-full,uci_bike_sharing,season,non_additive,non_additive,0.786,True
-full,uci_bike_sharing,mnth,non_additive,non_additive,0.786,True
-full,uci_bike_sharing,hr,non_additive,non_additive,0.667,True
-full,uci_bike_sharing,weekday,non_additive,non_additive,0.786,True
-full,uci_bike_sharing,weathersit,non_additive,non_additive,0.625,True
-full,uci_bike_sharing,temp,non_additive,non_additive,0.786,True
-full,uci_bike_sharing,atemp,non_additive,non_additive,0.625,True
-full,uci_bike_sharing,hum,non_additive,non_additive,0.625,True
-full,uci_bike_sharing,windspeed,non_additive,non_additive,0.625,True
-full,uci_bike_sharing,casual,additive,additive,0.333,False
-full,uci_bike_sharing,registered,additive,additive,0.333,False
-full,uci_bike_sharing,cnt,additive,additive,0.333,False
+full,uci_bike_sharing,season,non_additive,non_additive,0.846,True
+full,uci_bike_sharing,mnth,non_additive,non_additive,0.846,True
+full,uci_bike_sharing,hr,non_additive,non_additive,0.75,True
+full,uci_bike_sharing,weekday,non_additive,non_additive,0.846,True
+full,uci_bike_sharing,weathersit,non_additive,non_additive,0.714,True
+full,uci_bike_sharing,temp,non_additive,non_additive,0.846,True
+full,uci_bike_sharing,atemp,non_additive,non_additive,0.714,True
+full,uci_bike_sharing,hum,non_additive,non_additive,0.714,True
+full,uci_bike_sharing,windspeed,non_additive,non_additive,0.714,True
+full,uci_bike_sharing,casual,additive,additive,0.4,False
+full,uci_bike_sharing,registered,additive,additive,0.4,False
+full,uci_bike_sharing,cnt,additive,additive,0.4,False
 full,uci_breast_cancer,ID,identifier,identifier,0.857,True
-full,uci_breast_cancer,radius1,non_additive,non_additive,0.667,True
-full,uci_breast_cancer,texture1,non_additive,additive,0.333,False
-full,uci_breast_cancer,perimeter1,non_additive,non_additive,0.667,True
-full,uci_breast_cancer,area1,non_additive,additive,0.333,False
-full,uci_breast_cancer,smoothness1,non_additive,non_additive,0.625,True
-full,uci_breast_cancer,compactness1,non_additive,non_additive,0.625,True
-full,uci_breast_cancer,concavity1,non_additive,non_additive,0.625,True
-full,uci_breast_cancer,concave_points1,non_additive,non_additive,0.625,True
-full,uci_breast_cancer,symmetry1,non_additive,non_additive,0.625,True
-full,uci_breast_cancer,fractal_dimension1,non_additive,non_additive,0.625,True
-full,uci_breast_cancer,radius2,non_additive,non_additive,0.667,True
-full,uci_breast_cancer,texture2,non_additive,additive,0.333,False
-full,uci_breast_cancer,perimeter2,non_additive,non_additive,0.667,True
-full,uci_breast_cancer,area2,non_additive,additive,0.333,False
-full,uci_breast_cancer,smoothness2,non_additive,non_additive,0.625,True
-full,uci_breast_cancer,compactness2,non_additive,non_additive,0.625,True
-full,uci_breast_cancer,concavity2,non_additive,non_additive,0.625,True
-full,uci_breast_cancer,concave_points2,non_additive,non_additive,0.625,True
-full,uci_breast_cancer,symmetry2,non_additive,non_additive,0.625,True
-full,uci_breast_cancer,fractal_dimension2,non_additive,non_additive,0.625,True
-full,uci_breast_cancer,radius3,non_additive,non_additive,0.667,True
-full,uci_breast_cancer,texture3,non_additive,additive,0.333,False
-full,uci_breast_cancer,perimeter3,non_additive,non_additive,0.667,True
-full,uci_breast_cancer,area3,non_additive,additive,0.333,False
-full,uci_breast_cancer,smoothness3,non_additive,non_additive,0.625,True
-full,uci_breast_cancer,compactness3,non_additive,additive,0.333,False
-full,uci_breast_cancer,concavity3,non_additive,additive,0.333,False
-full,uci_breast_cancer,concave_points3,non_additive,non_additive,0.625,True
-full,uci_breast_cancer,symmetry3,non_additive,non_additive,0.625,True
-full,uci_breast_cancer,fractal_dimension3,non_additive,non_additive,0.625,True
+full,uci_breast_cancer,radius1,non_additive,non_additive,0.75,True
+full,uci_breast_cancer,texture1,non_additive,additive,0.4,False
+full,uci_breast_cancer,perimeter1,non_additive,non_additive,0.75,True
+full,uci_breast_cancer,area1,non_additive,additive,0.4,False
+full,uci_breast_cancer,smoothness1,non_additive,non_additive,0.714,True
+full,uci_breast_cancer,compactness1,non_additive,non_additive,0.714,True
+full,uci_breast_cancer,concavity1,non_additive,non_additive,0.714,True
+full,uci_breast_cancer,concave_points1,non_additive,non_additive,0.714,True
+full,uci_breast_cancer,symmetry1,non_additive,non_additive,0.714,True
+full,uci_breast_cancer,fractal_dimension1,non_additive,non_additive,0.714,True
+full,uci_breast_cancer,radius2,non_additive,non_additive,0.75,True
+full,uci_breast_cancer,texture2,non_additive,additive,0.4,False
+full,uci_breast_cancer,perimeter2,non_additive,non_additive,0.75,True
+full,uci_breast_cancer,area2,non_additive,additive,0.4,False
+full,uci_breast_cancer,smoothness2,non_additive,non_additive,0.714,True
+full,uci_breast_cancer,compactness2,non_additive,non_additive,0.714,True
+full,uci_breast_cancer,concavity2,non_additive,non_additive,0.714,True
+full,uci_breast_cancer,concave_points2,non_additive,non_additive,0.714,True
+full,uci_breast_cancer,symmetry2,non_additive,non_additive,0.714,True
+full,uci_breast_cancer,fractal_dimension2,non_additive,non_additive,0.714,True
+full,uci_breast_cancer,radius3,non_additive,non_additive,0.75,True
+full,uci_breast_cancer,texture3,non_additive,additive,0.4,False
+full,uci_breast_cancer,perimeter3,non_additive,non_additive,0.75,True
+full,uci_breast_cancer,area3,non_additive,additive,0.4,False
+full,uci_breast_cancer,smoothness3,non_additive,non_additive,0.714,True
+full,uci_breast_cancer,compactness3,non_additive,additive,0.4,False
+full,uci_breast_cancer,concavity3,non_additive,additive,0.4,False
+full,uci_breast_cancer,concave_points3,non_additive,non_additive,0.714,True
+full,uci_breast_cancer,symmetry3,non_additive,non_additive,0.714,True
+full,uci_breast_cancer,fractal_dimension3,non_additive,non_additive,0.714,True
 full,uci_credit_default,ID,identifier,identifier,0.857,True
-full,uci_credit_default,X2,non_additive,non_additive,0.625,True
-full,uci_credit_default,X3,non_additive,non_additive,0.625,True
-full,uci_credit_default,X4,non_additive,non_additive,0.625,True
-full,uci_credit_default,X5,non_additive,additive,0.333,False
-full,uci_credit_default,X6,non_additive,non_additive,0.625,True
-full,uci_credit_default,X7,non_additive,non_additive,0.625,True
-full,uci_credit_default,X8,non_additive,non_additive,0.625,True
-full,uci_credit_default,X9,non_additive,non_additive,0.625,True
-full,uci_credit_default,X10,non_additive,non_additive,0.625,True
-full,uci_credit_default,X11,non_additive,non_additive,0.625,True
-full,uci_credit_default,X12,additive,additive,0.333,False
-full,uci_credit_default,X13,additive,additive,0.333,False
-full,uci_credit_default,X14,additive,additive,0.333,False
-full,uci_credit_default,X15,additive,additive,0.333,False
-full,uci_credit_default,X16,additive,additive,0.333,False
-full,uci_credit_default,X17,additive,additive,0.333,False
-full,uci_credit_default,X18,additive,additive,0.333,False
-full,uci_credit_default,X19,additive,additive,0.333,False
-full,uci_credit_default,X20,additive,additive,0.333,False
-full,uci_credit_default,X21,additive,additive,0.333,False
-full,uci_credit_default,X22,additive,additive,0.333,False
-full,uci_credit_default,X23,additive,additive,0.333,False
+full,uci_credit_default,X2,non_additive,non_additive,0.714,True
+full,uci_credit_default,X3,non_additive,non_additive,0.714,True
+full,uci_credit_default,X4,non_additive,non_additive,0.714,True
+full,uci_credit_default,X5,non_additive,additive,0.4,False
+full,uci_credit_default,X6,non_additive,non_additive,0.714,True
+full,uci_credit_default,X7,non_additive,non_additive,0.714,True
+full,uci_credit_default,X8,non_additive,non_additive,0.714,True
+full,uci_credit_default,X9,non_additive,non_additive,0.714,True
+full,uci_credit_default,X10,non_additive,non_additive,0.714,True
+full,uci_credit_default,X11,non_additive,non_additive,0.714,True
+full,uci_credit_default,X12,additive,additive,0.4,False
+full,uci_credit_default,X13,additive,additive,0.4,False
+full,uci_credit_default,X14,additive,additive,0.4,False
+full,uci_credit_default,X15,additive,additive,0.4,False
+full,uci_credit_default,X16,additive,additive,0.4,False
+full,uci_credit_default,X17,additive,additive,0.4,False
+full,uci_credit_default,X18,additive,additive,0.4,False
+full,uci_credit_default,X19,additive,additive,0.4,False
+full,uci_credit_default,X20,additive,additive,0.4,False
+full,uci_credit_default,X21,additive,additive,0.4,False
+full,uci_credit_default,X22,additive,additive,0.4,False
+full,uci_credit_default,X23,additive,additive,0.4,False
 full,uci_diabetes_hospitals,encounter_id,identifier,identifier,0.857,True
-full,uci_diabetes_hospitals,patient_nbr,identifier,identifier,0.667,True
+full,uci_diabetes_hospitals,patient_nbr,identifier,identifier,0.75,True
 full,uci_diabetes_hospitals,admission_type_id,identifier,identifier,0.462,False
-full,uci_diabetes_hospitals,discharge_disposition_id,identifier,identifier,0.667,True
-full,uci_diabetes_hospitals,admission_source_id,identifier,identifier,0.667,True
-full,uci_diabetes_hospitals,num_lab_procedures,additive,additive,0.6,False
-full,uci_diabetes_hospitals,num_procedures,additive,additive,0.6,False
-full,uci_diabetes_hospitals,num_medications,additive,additive,0.6,False
-full,uci_diabetes_hospitals,number_outpatient,additive,additive,0.6,False
-full,uci_diabetes_hospitals,number_emergency,additive,additive,0.6,False
-full,uci_diabetes_hospitals,number_inpatient,additive,additive,0.6,False
-full,uci_diabetes_hospitals,number_diagnoses,additive,additive,0.6,False
-full,uci_garment_employees,team,identifier,non_additive,0.625,True
-full,uci_garment_employees,targeted_productivity,non_additive,non_additive,0.625,True
-full,uci_garment_employees,smv,non_additive,additive,0.333,False
-full,uci_garment_employees,over_time,additive,additive,0.333,False
-full,uci_garment_employees,incentive,additive,additive,0.333,False
-full,uci_garment_employees,idle_time,additive,additive,0.333,False
-full,uci_garment_employees,no_of_style_change,additive,non_additive,0.625,True
-full,uci_garment_employees,no_of_workers,semi_additive,additive,0.333,False
-full,uci_garment_employees,actual_productivity,non_additive,additive,0.333,False
-full,uci_german_credit,Attribute5,additive,additive,0.333,False
-full,uci_german_credit,Attribute8,non_additive,non_additive,0.625,True
-full,uci_german_credit,Attribute11,non_additive,non_additive,0.625,True
-full,uci_german_credit,Attribute13,non_additive,additive,0.333,False
-full,uci_german_credit,class,non_additive,non_additive,0.786,True
+full,uci_diabetes_hospitals,discharge_disposition_id,identifier,identifier,0.75,True
+full,uci_diabetes_hospitals,admission_source_id,identifier,identifier,0.75,True
+full,uci_diabetes_hospitals,num_lab_procedures,additive,additive,0.5,False
+full,uci_diabetes_hospitals,num_procedures,additive,additive,0.5,False
+full,uci_diabetes_hospitals,num_medications,additive,additive,0.5,False
+full,uci_diabetes_hospitals,number_outpatient,additive,additive,0.5,False
+full,uci_diabetes_hospitals,number_emergency,additive,additive,0.5,False
+full,uci_diabetes_hospitals,number_inpatient,additive,additive,0.5,False
+full,uci_diabetes_hospitals,number_diagnoses,additive,additive,0.5,False
+full,uci_garment_employees,team,identifier,non_additive,0.714,True
+full,uci_garment_employees,targeted_productivity,non_additive,non_additive,0.714,True
+full,uci_garment_employees,smv,non_additive,additive,0.4,False
+full,uci_garment_employees,over_time,additive,additive,0.4,False
+full,uci_garment_employees,incentive,additive,additive,0.4,False
+full,uci_garment_employees,idle_time,additive,additive,0.4,False
+full,uci_garment_employees,no_of_style_change,additive,non_additive,0.714,True
+full,uci_garment_employees,no_of_workers,semi_additive,additive,0.4,False
+full,uci_garment_employees,actual_productivity,non_additive,additive,0.4,False
+full,uci_german_credit,Attribute5,additive,additive,0.4,False
+full,uci_german_credit,Attribute8,non_additive,non_additive,0.714,True
+full,uci_german_credit,Attribute11,non_additive,non_additive,0.714,True
+full,uci_german_credit,Attribute13,non_additive,additive,0.4,False
+full,uci_german_credit,class,non_additive,non_additive,0.846,True
 full,uci_hcv,ID,identifier,identifier,0.857,True
-full,uci_hcv,Age,non_additive,non_additive,0.667,True
-full,uci_hcv,ALB,non_additive,additive,0.333,False
-full,uci_hcv,ALP,non_additive,additive,0.333,False
-full,uci_hcv,ALT,non_additive,additive,0.333,False
-full,uci_hcv,AST,non_additive,additive,0.333,False
-full,uci_hcv,BIL,non_additive,additive,0.333,False
-full,uci_hcv,CHE,non_additive,additive,0.333,False
-full,uci_hcv,CHOL,non_additive,additive,0.333,False
-full,uci_hcv,CREA,non_additive,additive,0.333,False
-full,uci_hcv,CGT,non_additive,additive,0.333,False
-full,uci_hcv,PROT,non_additive,additive,0.333,False
-full,uci_heart_disease,age,non_additive,non_additive,0.667,True
-full,uci_heart_disease,cp,non_additive,non_additive,0.625,True
-full,uci_heart_disease,trestbps,non_additive,additive,0.333,False
-full,uci_heart_disease,chol,non_additive,additive,0.333,False
-full,uci_heart_disease,restecg,non_additive,non_additive,0.625,True
-full,uci_heart_disease,thalach,non_additive,additive,0.333,False
-full,uci_heart_disease,oldpeak,non_additive,additive,0.333,False
-full,uci_heart_disease,slope,non_additive,non_additive,0.625,True
-full,uci_heart_disease,ca,non_additive,non_additive,0.625,True
-full,uci_heart_disease,thal,non_additive,non_additive,0.625,True
-full,uci_heart_disease,num,non_additive,additive,0.6,False
-full,uci_heart_failure,age,non_additive,non_additive,0.667,True
-full,uci_heart_failure,creatinine_phosphokinase,non_additive,additive,0.333,False
-full,uci_heart_failure,ejection_fraction,non_additive,additive,0.333,False
-full,uci_heart_failure,platelets,non_additive,additive,0.333,False
-full,uci_heart_failure,serum_creatinine,non_additive,additive,0.333,False
-full,uci_heart_failure,serum_sodium,non_additive,additive,0.333,False
-full,uci_metro_traffic,temp,non_additive,non_additive,0.667,True
-full,uci_metro_traffic,clouds_all,non_additive,additive,0.333,False
+full,uci_hcv,Age,non_additive,non_additive,0.75,True
+full,uci_hcv,ALB,non_additive,additive,0.4,False
+full,uci_hcv,ALP,non_additive,additive,0.4,False
+full,uci_hcv,ALT,non_additive,additive,0.4,False
+full,uci_hcv,AST,non_additive,additive,0.4,False
+full,uci_hcv,BIL,non_additive,additive,0.4,False
+full,uci_hcv,CHE,non_additive,additive,0.4,False
+full,uci_hcv,CHOL,non_additive,additive,0.4,False
+full,uci_hcv,CREA,non_additive,additive,0.4,False
+full,uci_hcv,CGT,non_additive,additive,0.4,False
+full,uci_hcv,PROT,non_additive,additive,0.4,False
+full,uci_heart_disease,age,non_additive,non_additive,0.75,True
+full,uci_heart_disease,cp,non_additive,non_additive,0.714,True
+full,uci_heart_disease,trestbps,non_additive,additive,0.4,False
+full,uci_heart_disease,chol,non_additive,additive,0.4,False
+full,uci_heart_disease,restecg,non_additive,non_additive,0.714,True
+full,uci_heart_disease,thalach,non_additive,additive,0.4,False
+full,uci_heart_disease,oldpeak,non_additive,additive,0.4,False
+full,uci_heart_disease,slope,non_additive,non_additive,0.714,True
+full,uci_heart_disease,ca,non_additive,non_additive,0.714,True
+full,uci_heart_disease,thal,non_additive,non_additive,0.714,True
+full,uci_heart_disease,num,non_additive,additive,0.5,False
+full,uci_heart_failure,age,non_additive,non_additive,0.75,True
+full,uci_heart_failure,creatinine_phosphokinase,non_additive,additive,0.4,False
+full,uci_heart_failure,ejection_fraction,non_additive,additive,0.4,False
+full,uci_heart_failure,platelets,non_additive,additive,0.4,False
+full,uci_heart_failure,serum_creatinine,non_additive,additive,0.4,False
+full,uci_heart_failure,serum_sodium,non_additive,additive,0.4,False
+full,uci_metro_traffic,temp,non_additive,non_additive,0.75,True
+full,uci_metro_traffic,clouds_all,non_additive,additive,0.4,False
 full,uci_metro_traffic,traffic_volume,additive,additive,0.333,False
 full,uci_online_retail,Quantity,additive,additive,0.778,False
-full,uci_online_retail,UnitPrice,non_additive,non_additive,0.667,True
-full,uci_online_retail,CustomerID,identifier,identifier,0.667,True
-full,uci_online_shoppers,Administrative,additive,additive,0.333,False
-full,uci_online_shoppers,Administrative_Duration,additive,additive,0.333,False
-full,uci_online_shoppers,Informational,additive,additive,0.333,False
-full,uci_online_shoppers,Informational_Duration,additive,additive,0.333,False
-full,uci_online_shoppers,ProductRelated,additive,additive,0.333,False
-full,uci_online_shoppers,ProductRelated_Duration,additive,additive,0.333,False
-full,uci_online_shoppers,BounceRates,non_additive,non_additive,0.625,True
-full,uci_online_shoppers,ExitRates,non_additive,non_additive,0.625,True
-full,uci_online_shoppers,PageValues,non_additive,additive,0.333,False
-full,uci_online_shoppers,SpecialDay,non_additive,non_additive,0.786,True
-full,uci_online_shoppers,OperatingSystems,identifier,non_additive,0.625,True
-full,uci_online_shoppers,Browser,identifier,additive,0.333,False
-full,uci_online_shoppers,Region,identifier,non_additive,0.625,True
-full,uci_online_shoppers,TrafficType,identifier,additive,0.333,False
-full,uci_power_tetouan,Temperature,non_additive,non_additive,0.667,True
-full,uci_power_tetouan,Humidity,non_additive,non_additive,0.667,True
-full,uci_power_tetouan,Wind Speed,non_additive,non_additive,0.667,True
-full,uci_power_tetouan,general diffuse flows,non_additive,additive,0.333,False
-full,uci_power_tetouan,diffuse flows,non_additive,additive,0.333,False
-full,uci_power_tetouan,Zone 1 Power Consumption,additive,additive,0.333,False
-full,uci_power_tetouan,Zone 2  Power Consumption,additive,additive,0.333,False
-full,uci_power_tetouan,Zone 3  Power Consumption,additive,additive,0.333,False
+full,uci_online_retail,UnitPrice,non_additive,non_additive,0.75,True
+full,uci_online_retail,CustomerID,identifier,identifier,0.75,True
+full,uci_online_shoppers,Administrative,additive,additive,0.4,False
+full,uci_online_shoppers,Administrative_Duration,additive,additive,0.4,False
+full,uci_online_shoppers,Informational,additive,additive,0.4,False
+full,uci_online_shoppers,Informational_Duration,additive,additive,0.4,False
+full,uci_online_shoppers,ProductRelated,additive,additive,0.4,False
+full,uci_online_shoppers,ProductRelated_Duration,additive,additive,0.4,False
+full,uci_online_shoppers,BounceRates,non_additive,non_additive,0.714,True
+full,uci_online_shoppers,ExitRates,non_additive,non_additive,0.714,True
+full,uci_online_shoppers,PageValues,non_additive,additive,0.4,False
+full,uci_online_shoppers,SpecialDay,non_additive,non_additive,0.846,True
+full,uci_online_shoppers,OperatingSystems,identifier,non_additive,0.714,True
+full,uci_online_shoppers,Browser,identifier,additive,0.4,False
+full,uci_online_shoppers,Region,identifier,non_additive,0.714,True
+full,uci_online_shoppers,TrafficType,identifier,additive,0.4,False
+full,uci_power_tetouan,Temperature,non_additive,non_additive,0.75,True
+full,uci_power_tetouan,Humidity,non_additive,non_additive,0.75,True
+full,uci_power_tetouan,Wind Speed,non_additive,non_additive,0.75,True
+full,uci_power_tetouan,general diffuse flows,non_additive,additive,0.4,False
+full,uci_power_tetouan,diffuse flows,non_additive,additive,0.4,False
+full,uci_power_tetouan,Zone 1 Power Consumption,additive,additive,0.4,False
+full,uci_power_tetouan,Zone 2  Power Consumption,additive,additive,0.4,False
+full,uci_power_tetouan,Zone 3  Power Consumption,additive,additive,0.4,False
 full,uci_predictive_maintenance,UID,identifier,identifier,0.75,True
-full,uci_predictive_maintenance,Air temperature,non_additive,non_additive,0.667,True
-full,uci_predictive_maintenance,Process temperature,non_additive,non_additive,0.667,True
-full,uci_predictive_maintenance,Rotational speed,non_additive,non_additive,0.667,True
-full,uci_predictive_maintenance,Torque,non_additive,additive,0.333,False
+full,uci_predictive_maintenance,Air temperature,non_additive,non_additive,0.75,True
+full,uci_predictive_maintenance,Process temperature,non_additive,non_additive,0.75,True
+full,uci_predictive_maintenance,Rotational speed,non_additive,non_additive,0.75,True
+full,uci_predictive_maintenance,Torque,non_additive,additive,0.4,False
 full,uci_real_estate,No,identifier,identifier,0.75,True
-full,uci_real_estate,X1 transaction date,non_additive,additive,0.333,False
-full,uci_real_estate,X2 house age,non_additive,non_additive,0.667,True
-full,uci_real_estate,X3 distance to the nearest MRT station,non_additive,additive,0.333,False
-full,uci_real_estate,X5 latitude,non_additive,additive,0.333,False
-full,uci_real_estate,X6 longitude,non_additive,additive,0.333,False
-full,uci_real_estate,Y house price of unit area,non_additive,non_additive,0.667,True
-full,uci_sales_weekly,W0,additive,additive,0.333,False
-full,uci_sales_weekly,W1,additive,additive,0.333,False
-full,uci_sales_weekly,W2,additive,additive,0.333,False
-full,uci_sales_weekly,W3,additive,additive,0.333,False
-full,uci_sales_weekly,W4,additive,additive,0.333,False
-full,uci_sales_weekly,W5,additive,additive,0.333,False
-full,uci_sales_weekly,W6,additive,additive,0.333,False
-full,uci_sales_weekly,W7,additive,additive,0.333,False
-full,uci_sales_weekly,W8,additive,additive,0.333,False
-full,uci_sales_weekly,W9,additive,additive,0.333,False
-full,uci_sales_weekly,W10,additive,additive,0.333,False
-full,uci_sales_weekly,W11,additive,additive,0.333,False
-full,uci_sales_weekly,W12,additive,additive,0.333,False
-full,uci_sales_weekly,W13,additive,additive,0.333,False
-full,uci_sales_weekly,W14,additive,additive,0.333,False
-full,uci_sales_weekly,W15,additive,additive,0.333,False
-full,uci_sales_weekly,W16,additive,additive,0.333,False
-full,uci_sales_weekly,W17,additive,additive,0.333,False
-full,uci_sales_weekly,W18,additive,additive,0.333,False
-full,uci_sales_weekly,W19,additive,additive,0.333,False
-full,uci_sales_weekly,W20,additive,additive,0.333,False
-full,uci_sales_weekly,W21,additive,additive,0.333,False
-full,uci_sales_weekly,W22,additive,additive,0.333,False
-full,uci_sales_weekly,W23,additive,additive,0.333,False
-full,uci_sales_weekly,W24,additive,additive,0.333,False
-full,uci_sales_weekly,W25,additive,additive,0.333,False
-full,uci_sales_weekly,W26,additive,additive,0.333,False
-full,uci_sales_weekly,W27,additive,additive,0.333,False
-full,uci_sales_weekly,W28,additive,additive,0.333,False
-full,uci_sales_weekly,W29,additive,additive,0.333,False
-full,uci_sales_weekly,W30,additive,additive,0.333,False
-full,uci_sales_weekly,W31,additive,additive,0.333,False
-full,uci_sales_weekly,W32,additive,additive,0.333,False
-full,uci_sales_weekly,W33,additive,additive,0.333,False
-full,uci_sales_weekly,W34,additive,additive,0.333,False
-full,uci_sales_weekly,W35,additive,additive,0.333,False
-full,uci_sales_weekly,W36,additive,additive,0.333,False
-full,uci_sales_weekly,W37,additive,additive,0.333,False
-full,uci_sales_weekly,W38,additive,additive,0.333,False
-full,uci_sales_weekly,W39,additive,additive,0.333,False
-full,uci_sales_weekly,W40,additive,additive,0.333,False
-full,uci_sales_weekly,W41,additive,additive,0.333,False
-full,uci_sales_weekly,W42,additive,additive,0.333,False
-full,uci_sales_weekly,W43,additive,additive,0.333,False
-full,uci_sales_weekly,W44,additive,additive,0.333,False
-full,uci_sales_weekly,W45,additive,additive,0.333,False
-full,uci_sales_weekly,W46,additive,additive,0.333,False
-full,uci_sales_weekly,W47,additive,additive,0.333,False
-full,uci_sales_weekly,W48,additive,additive,0.333,False
-full,uci_sales_weekly,W49,additive,additive,0.333,False
-full,uci_sales_weekly,W50,additive,additive,0.333,False
-full,uci_sales_weekly,W51,additive,additive,0.333,False
-full,uci_sales_weekly,MIN,non_additive,additive,0.333,False
-full,uci_sales_weekly,MAX,non_additive,additive,0.333,False
-full,uci_sales_weekly,Normalized 0,non_additive,non_additive,0.625,True
-full,uci_sales_weekly,Normalized 1,non_additive,non_additive,0.625,True
-full,uci_sales_weekly,Normalized 2,non_additive,non_additive,0.625,True
-full,uci_sales_weekly,Normalized 3,non_additive,non_additive,0.625,True
-full,uci_sales_weekly,Normalized 4,non_additive,non_additive,0.625,True
-full,uci_sales_weekly,Normalized 5,non_additive,non_additive,0.625,True
-full,uci_sales_weekly,Normalized 6,non_additive,non_additive,0.625,True
-full,uci_sales_weekly,Normalized 7,non_additive,non_additive,0.625,True
-full,uci_sales_weekly,Normalized 8,non_additive,non_additive,0.625,True
-full,uci_sales_weekly,Normalized 9,non_additive,non_additive,0.625,True
-full,uci_sales_weekly,Normalized 10,non_additive,non_additive,0.625,True
-full,uci_sales_weekly,Normalized 11,non_additive,non_additive,0.625,True
-full,uci_sales_weekly,Normalized 12,non_additive,non_additive,0.625,True
-full,uci_sales_weekly,Normalized 13,non_additive,non_additive,0.625,True
-full,uci_sales_weekly,Normalized 14,non_additive,non_additive,0.625,True
-full,uci_sales_weekly,Normalized 15,non_additive,non_additive,0.625,True
-full,uci_sales_weekly,Normalized 16,non_additive,non_additive,0.625,True
-full,uci_sales_weekly,Normalized 17,non_additive,non_additive,0.625,True
-full,uci_sales_weekly,Normalized 18,non_additive,non_additive,0.625,True
-full,uci_sales_weekly,Normalized 19,non_additive,non_additive,0.625,True
-full,uci_sales_weekly,Normalized 20,non_additive,non_additive,0.625,True
-full,uci_sales_weekly,Normalized 21,non_additive,non_additive,0.625,True
-full,uci_sales_weekly,Normalized 22,non_additive,non_additive,0.625,True
-full,uci_sales_weekly,Normalized 23,non_additive,non_additive,0.625,True
-full,uci_sales_weekly,Normalized 24,non_additive,non_additive,0.625,True
-full,uci_sales_weekly,Normalized 25,non_additive,non_additive,0.625,True
-full,uci_sales_weekly,Normalized 26,non_additive,non_additive,0.625,True
-full,uci_sales_weekly,Normalized 27,non_additive,non_additive,0.625,True
-full,uci_sales_weekly,Normalized 28,non_additive,non_additive,0.625,True
-full,uci_sales_weekly,Normalized 29,non_additive,non_additive,0.625,True
-full,uci_sales_weekly,Normalized 30,non_additive,non_additive,0.625,True
-full,uci_sales_weekly,Normalized 31,non_additive,non_additive,0.625,True
-full,uci_sales_weekly,Normalized 32,non_additive,non_additive,0.625,True
-full,uci_sales_weekly,Normalized 33,non_additive,non_additive,0.625,True
-full,uci_sales_weekly,Normalized 34,non_additive,non_additive,0.625,True
-full,uci_sales_weekly,Normalized 35,non_additive,non_additive,0.625,True
-full,uci_sales_weekly,Normalized 36,non_additive,non_additive,0.625,True
-full,uci_sales_weekly,Normalized 37,non_additive,non_additive,0.625,True
-full,uci_sales_weekly,Normalized 38,non_additive,non_additive,0.625,True
-full,uci_sales_weekly,Normalized 39,non_additive,non_additive,0.625,True
-full,uci_sales_weekly,Normalized 40,non_additive,non_additive,0.625,True
-full,uci_sales_weekly,Normalized 41,non_additive,non_additive,0.625,True
-full,uci_sales_weekly,Normalized 42,non_additive,non_additive,0.625,True
-full,uci_sales_weekly,Normalized 43,non_additive,non_additive,0.625,True
-full,uci_sales_weekly,Normalized 44,non_additive,non_additive,0.625,True
-full,uci_sales_weekly,Normalized 45,non_additive,non_additive,0.625,True
-full,uci_sales_weekly,Normalized 46,non_additive,non_additive,0.625,True
-full,uci_sales_weekly,Normalized 47,non_additive,non_additive,0.625,True
-full,uci_sales_weekly,Normalized 48,non_additive,non_additive,0.625,True
-full,uci_sales_weekly,Normalized 49,non_additive,non_additive,0.625,True
-full,uci_sales_weekly,Normalized 50,non_additive,non_additive,0.625,True
-full,uci_sales_weekly,Normalized 51,non_additive,non_additive,0.625,True
+full,uci_real_estate,X1 transaction date,non_additive,additive,0.4,False
+full,uci_real_estate,X2 house age,non_additive,non_additive,0.75,True
+full,uci_real_estate,X3 distance to the nearest MRT station,non_additive,additive,0.4,False
+full,uci_real_estate,X5 latitude,non_additive,additive,0.4,False
+full,uci_real_estate,X6 longitude,non_additive,additive,0.4,False
+full,uci_real_estate,Y house price of unit area,non_additive,non_additive,0.75,True
+full,uci_sales_weekly,W0,additive,additive,0.4,False
+full,uci_sales_weekly,W1,additive,additive,0.4,False
+full,uci_sales_weekly,W2,additive,additive,0.4,False
+full,uci_sales_weekly,W3,additive,additive,0.4,False
+full,uci_sales_weekly,W4,additive,additive,0.4,False
+full,uci_sales_weekly,W5,additive,additive,0.4,False
+full,uci_sales_weekly,W6,additive,additive,0.4,False
+full,uci_sales_weekly,W7,additive,additive,0.4,False
+full,uci_sales_weekly,W8,additive,additive,0.4,False
+full,uci_sales_weekly,W9,additive,additive,0.4,False
+full,uci_sales_weekly,W10,additive,additive,0.4,False
+full,uci_sales_weekly,W11,additive,additive,0.4,False
+full,uci_sales_weekly,W12,additive,additive,0.4,False
+full,uci_sales_weekly,W13,additive,additive,0.4,False
+full,uci_sales_weekly,W14,additive,additive,0.4,False
+full,uci_sales_weekly,W15,additive,additive,0.4,False
+full,uci_sales_weekly,W16,additive,additive,0.4,False
+full,uci_sales_weekly,W17,additive,additive,0.4,False
+full,uci_sales_weekly,W18,additive,additive,0.4,False
+full,uci_sales_weekly,W19,additive,additive,0.4,False
+full,uci_sales_weekly,W20,additive,additive,0.4,False
+full,uci_sales_weekly,W21,additive,additive,0.4,False
+full,uci_sales_weekly,W22,additive,additive,0.4,False
+full,uci_sales_weekly,W23,additive,additive,0.4,False
+full,uci_sales_weekly,W24,additive,additive,0.4,False
+full,uci_sales_weekly,W25,additive,additive,0.4,False
+full,uci_sales_weekly,W26,additive,additive,0.4,False
+full,uci_sales_weekly,W27,additive,additive,0.4,False
+full,uci_sales_weekly,W28,additive,additive,0.4,False
+full,uci_sales_weekly,W29,additive,additive,0.4,False
+full,uci_sales_weekly,W30,additive,additive,0.4,False
+full,uci_sales_weekly,W31,additive,additive,0.4,False
+full,uci_sales_weekly,W32,additive,additive,0.4,False
+full,uci_sales_weekly,W33,additive,additive,0.4,False
+full,uci_sales_weekly,W34,additive,additive,0.4,False
+full,uci_sales_weekly,W35,additive,additive,0.4,False
+full,uci_sales_weekly,W36,additive,additive,0.4,False
+full,uci_sales_weekly,W37,additive,additive,0.4,False
+full,uci_sales_weekly,W38,additive,additive,0.4,False
+full,uci_sales_weekly,W39,additive,additive,0.4,False
+full,uci_sales_weekly,W40,additive,additive,0.4,False
+full,uci_sales_weekly,W41,additive,additive,0.4,False
+full,uci_sales_weekly,W42,additive,additive,0.4,False
+full,uci_sales_weekly,W43,additive,additive,0.4,False
+full,uci_sales_weekly,W44,additive,additive,0.4,False
+full,uci_sales_weekly,W45,additive,additive,0.4,False
+full,uci_sales_weekly,W46,additive,additive,0.4,False
+full,uci_sales_weekly,W47,additive,additive,0.4,False
+full,uci_sales_weekly,W48,additive,additive,0.4,False
+full,uci_sales_weekly,W49,additive,additive,0.4,False
+full,uci_sales_weekly,W50,additive,additive,0.4,False
+full,uci_sales_weekly,W51,additive,additive,0.4,False
+full,uci_sales_weekly,MIN,non_additive,additive,0.4,False
+full,uci_sales_weekly,MAX,non_additive,additive,0.4,False
+full,uci_sales_weekly,Normalized 0,non_additive,non_additive,0.714,True
+full,uci_sales_weekly,Normalized 1,non_additive,non_additive,0.714,True
+full,uci_sales_weekly,Normalized 2,non_additive,non_additive,0.714,True
+full,uci_sales_weekly,Normalized 3,non_additive,non_additive,0.714,True
+full,uci_sales_weekly,Normalized 4,non_additive,non_additive,0.714,True
+full,uci_sales_weekly,Normalized 5,non_additive,non_additive,0.714,True
+full,uci_sales_weekly,Normalized 6,non_additive,non_additive,0.714,True
+full,uci_sales_weekly,Normalized 7,non_additive,non_additive,0.714,True
+full,uci_sales_weekly,Normalized 8,non_additive,non_additive,0.714,True
+full,uci_sales_weekly,Normalized 9,non_additive,non_additive,0.714,True
+full,uci_sales_weekly,Normalized 10,non_additive,non_additive,0.714,True
+full,uci_sales_weekly,Normalized 11,non_additive,non_additive,0.714,True
+full,uci_sales_weekly,Normalized 12,non_additive,non_additive,0.714,True
+full,uci_sales_weekly,Normalized 13,non_additive,non_additive,0.714,True
+full,uci_sales_weekly,Normalized 14,non_additive,non_additive,0.714,True
+full,uci_sales_weekly,Normalized 15,non_additive,non_additive,0.714,True
+full,uci_sales_weekly,Normalized 16,non_additive,non_additive,0.714,True
+full,uci_sales_weekly,Normalized 17,non_additive,non_additive,0.714,True
+full,uci_sales_weekly,Normalized 18,non_additive,non_additive,0.714,True
+full,uci_sales_weekly,Normalized 19,non_additive,non_additive,0.714,True
+full,uci_sales_weekly,Normalized 20,non_additive,non_additive,0.714,True
+full,uci_sales_weekly,Normalized 21,non_additive,non_additive,0.714,True
+full,uci_sales_weekly,Normalized 22,non_additive,non_additive,0.714,True
+full,uci_sales_weekly,Normalized 23,non_additive,non_additive,0.714,True
+full,uci_sales_weekly,Normalized 24,non_additive,non_additive,0.714,True
+full,uci_sales_weekly,Normalized 25,non_additive,non_additive,0.714,True
+full,uci_sales_weekly,Normalized 26,non_additive,non_additive,0.714,True
+full,uci_sales_weekly,Normalized 27,non_additive,non_additive,0.714,True
+full,uci_sales_weekly,Normalized 28,non_additive,non_additive,0.714,True
+full,uci_sales_weekly,Normalized 29,non_additive,non_additive,0.714,True
+full,uci_sales_weekly,Normalized 30,non_additive,non_additive,0.714,True
+full,uci_sales_weekly,Normalized 31,non_additive,non_additive,0.714,True
+full,uci_sales_weekly,Normalized 32,non_additive,non_additive,0.714,True
+full,uci_sales_weekly,Normalized 33,non_additive,non_additive,0.714,True
+full,uci_sales_weekly,Normalized 34,non_additive,non_additive,0.714,True
+full,uci_sales_weekly,Normalized 35,non_additive,non_additive,0.714,True
+full,uci_sales_weekly,Normalized 36,non_additive,non_additive,0.714,True
+full,uci_sales_weekly,Normalized 37,non_additive,non_additive,0.714,True
+full,uci_sales_weekly,Normalized 38,non_additive,non_additive,0.714,True
+full,uci_sales_weekly,Normalized 39,non_additive,non_additive,0.714,True
+full,uci_sales_weekly,Normalized 40,non_additive,non_additive,0.714,True
+full,uci_sales_weekly,Normalized 41,non_additive,non_additive,0.714,True
+full,uci_sales_weekly,Normalized 42,non_additive,non_additive,0.714,True
+full,uci_sales_weekly,Normalized 43,non_additive,non_additive,0.714,True
+full,uci_sales_weekly,Normalized 44,non_additive,non_additive,0.714,True
+full,uci_sales_weekly,Normalized 45,non_additive,non_additive,0.714,True
+full,uci_sales_weekly,Normalized 46,non_additive,non_additive,0.714,True
+full,uci_sales_weekly,Normalized 47,non_additive,non_additive,0.714,True
+full,uci_sales_weekly,Normalized 48,non_additive,non_additive,0.714,True
+full,uci_sales_weekly,Normalized 49,non_additive,non_additive,0.714,True
+full,uci_sales_weekly,Normalized 50,non_additive,non_additive,0.714,True
+full,uci_sales_weekly,Normalized 51,non_additive,non_additive,0.714,True
 full,uci_seoul_bike,Rented Bike Count,additive,additive,0.6,False
-full,uci_seoul_bike,Hour,non_additive,non_additive,0.667,True
-full,uci_seoul_bike,Temperature,non_additive,non_additive,0.667,True
-full,uci_seoul_bike,Humidity,non_additive,non_additive,0.667,True
-full,uci_seoul_bike,Wind speed,non_additive,non_additive,0.667,True
-full,uci_seoul_bike,Visibility,non_additive,additive,0.333,False
-full,uci_seoul_bike,Dew point temperature,non_additive,non_additive,0.667,True
-full,uci_seoul_bike,Solar Radiation,non_additive,additive,0.333,False
-full,uci_wholesale,Channel,identifier,non_additive,0.625,True
-full,uci_wholesale,Region,identifier,non_additive,0.625,True
-full,uci_wholesale,Fresh,additive,identifier,0.625,True
-full,uci_wholesale,Milk,additive,additive,0.333,False
-full,uci_wholesale,Grocery,additive,additive,0.333,False
-full,uci_wholesale,Frozen,additive,additive,0.333,False
-full,uci_wholesale,Detergents_Paper,additive,additive,0.333,False
-full,uci_wholesale,Delicassen,additive,additive,0.333,False
+full,uci_seoul_bike,Hour,non_additive,non_additive,0.75,True
+full,uci_seoul_bike,Temperature,non_additive,non_additive,0.75,True
+full,uci_seoul_bike,Humidity,non_additive,non_additive,0.75,True
+full,uci_seoul_bike,Wind speed,non_additive,non_additive,0.75,True
+full,uci_seoul_bike,Visibility,non_additive,additive,0.4,False
+full,uci_seoul_bike,Dew point temperature,non_additive,non_additive,0.75,True
+full,uci_seoul_bike,Solar Radiation,non_additive,additive,0.4,False
+full,uci_wholesale,Channel,identifier,non_additive,0.714,True
+full,uci_wholesale,Region,identifier,non_additive,0.714,True
+full,uci_wholesale,Fresh,additive,identifier,0.714,True
+full,uci_wholesale,Milk,additive,additive,0.4,False
+full,uci_wholesale,Grocery,additive,additive,0.4,False
+full,uci_wholesale,Frozen,additive,additive,0.4,False
+full,uci_wholesale,Detergents_Paper,additive,additive,0.4,False
+full,uci_wholesale,Delicassen,additive,additive,0.4,False
 full,adversarial_shop,invoice_no,identifier,identifier,0.857,True
 full,adversarial_shop,qty,additive,additive,0.818,False
-full,adversarial_shop,unit_price,non_additive,non_additive,0.85,True
+full,adversarial_shop,unit_price,non_additive,non_additive,0.895,True
 full,adversarial_shop,amount,additive,additive,0.818,False
-full,adversarial_shop,discount_pct,non_additive,non_additive,0.842,True
-full,adversarial_shop,rating,non_additive,non_additive,0.786,True
-full,adversarial_shop,stock_on_hand,semi_additive,semi_additive,0.727,False
-full,adversarial_shop,phone,identifier,identifier,0.842,True
+full,adversarial_shop,discount_pct,non_additive,non_additive,0.889,True
+full,adversarial_shop,rating,non_additive,non_additive,0.846,True
+full,adversarial_shop,stock_on_hand,semi_additive,semi_additive,0.8,False
+full,adversarial_shop,phone,identifier,identifier,0.889,True
 full,adversarial_shop,pincode,identifier,identifier,0.611,True
 full,adversarial_shop_unknown_domain,invoice_no,identifier,identifier,0.857,True
 full,adversarial_shop_unknown_domain,qty,additive,additive,0.818,False
-full,adversarial_shop_unknown_domain,unit_price,non_additive,non_additive,0.85,True
+full,adversarial_shop_unknown_domain,unit_price,non_additive,non_additive,0.895,True
 full,adversarial_shop_unknown_domain,amount,additive,additive,0.818,False
-full,adversarial_shop_unknown_domain,discount_pct,non_additive,non_additive,0.842,True
-full,adversarial_shop_unknown_domain,rating,non_additive,non_additive,0.786,True
-full,adversarial_shop_unknown_domain,stock_on_hand,semi_additive,semi_additive,0.727,False
-full,adversarial_shop_unknown_domain,phone,identifier,identifier,0.842,True
+full,adversarial_shop_unknown_domain,discount_pct,non_additive,non_additive,0.889,True
+full,adversarial_shop_unknown_domain,rating,non_additive,non_additive,0.846,True
+full,adversarial_shop_unknown_domain,stock_on_hand,semi_additive,semi_additive,0.8,False
+full,adversarial_shop_unknown_domain,phone,identifier,identifier,0.889,True
 full,adversarial_shop_unknown_domain,pincode,identifier,identifier,0.611,True

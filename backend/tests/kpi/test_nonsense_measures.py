@@ -88,15 +88,15 @@ def test_the_resolver_names_every_refused_column_with_its_reason() -> None:
         assert refused[column] == "skip.not_summable", column
 
 
-def test_the_detector_alone_would_have_called_unit_price_revenue() -> None:
-    """Why the resolver needs the additivity class: the entity detector tags any positive number as revenue."""
+def test_the_detector_no_longer_calls_a_price_a_rating_or_a_discount_revenue() -> None:
+    """It used to: any positive number scored 0.5 as revenue, and "price" was a revenue word. The additivity class stays as the safety net."""
     from app.intelligence.entity_detector import EntityDetector
     from app.intelligence.schema.schema_analyzer import SchemaAnalyzer
 
     df = nonsense_frame()
     profile = SchemaAnalyzer().analyze(df, dataset_name="shop.csv")
-    kinds = {e.column_name: e.entity_type for e in EntityDetector().detect(profile, df)}
-    assert str(kinds.get("unit_price")) == "revenue" or str(kinds.get("rating")) == "revenue" or str(kinds.get("discount_pct")) == "revenue"
+    kinds = {e.column_name: str(e.entity_type) for e in EntityDetector().detect(profile, df)}
+    assert [c for c, k in kinds.items() if k == "revenue"] == ["amount"]
 
 
 # --- found by the benchmark: a "date" of month names is not a time axis ------------------------------------------------------

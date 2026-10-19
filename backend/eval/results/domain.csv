@@ -19,7 +19,7 @@ full,uci_breast_cancer,healthcare,unknown,0.0,False,high,
 raw_llm,uci_breast_cancer,,,,,,not_run
 full,uci_credit_default,finance,unknown,0.0,False,high,
 raw_llm,uci_credit_default,,,,,,not_run
-full,uci_diabetes_hospitals,healthcare,unknown,0.0,False,high,
+full,uci_diabetes_hospitals,healthcare,healthcare,0.5333,True,high,
 raw_llm,uci_diabetes_hospitals,,,,,,not_run
 full,uci_garment_employees,hr,unknown,0.0,False,medium,
 raw_llm,uci_garment_employees,,,,,,not_run
@@ -33,7 +33,7 @@ full,uci_heart_failure,healthcare,unknown,0.0,False,high,
 raw_llm,uci_heart_failure,,,,,,not_run
 full,uci_metro_traffic,logistics,unknown,0.0,False,medium,
 raw_llm,uci_metro_traffic,,,,,,not_run
-full,uci_online_retail,retail,retail,0.55,True,high,
+full,uci_online_retail,retail,unknown,0.0,False,high,
 raw_llm,uci_online_retail,,,,,,not_run
 full,uci_online_shoppers,marketing,unknown,0.0,False,medium,
 raw_llm,uci_online_shoppers,,,,,,not_run

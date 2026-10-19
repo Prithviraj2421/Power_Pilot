@@ -104,8 +104,9 @@ def test_genuine_domains_still_classify(
 def test_threshold_is_configurable(students_df: pd.DataFrame) -> None:
     profile = _profile(students_df, "students_ai_usage.csv")
 
-    # The old 0.20 threshold is what let a 0.325 guess through as fact.
-    DomainClassifier(min_confidence=0.20).classify(profile)
+    # A permissive threshold lets even a weak guess through as fact. (It used to be 0.325, from "hours_per_week" being read as revenue;
+    # with that false evidence gone the best guess is 0.12, so the permissive threshold sits below that.)
+    DomainClassifier(min_confidence=0.05).classify(profile)
     assert profile.detected_domain != DatasetDomain.UNKNOWN
 
     DomainClassifier(min_confidence=0.50).classify(profile)

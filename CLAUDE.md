@@ -89,3 +89,5 @@ CI (`.github/workflows/ci.yml`): backend on Python 3.12 and 3.13, frontend, and 
     and a level over time (stock, balance) takes its last value. A refusal needs a firm class (`additivity_min_confidence`); a shaky one only warns.
 14. Explanations come from the recorded `KPITrace`, never from text written afterwards. A model may only rephrase a card, and every number it writes is
     re-checked against the card's facts (`explain/rephrase.py`); otherwise the plain card is returned.
+15. An entity detector needs evidence in the column's NAME (whole tokens, CamelCase split via `common/keyword_match.split_camel_case`); being numeric or positive is
+    never evidence. Say "unknown" instead of guessing: a wrong guess became 330 false "revenue" columns (2.7% right) and a wrong KPI or confirm question each.

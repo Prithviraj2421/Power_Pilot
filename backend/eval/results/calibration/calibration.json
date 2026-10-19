@@ -1,20 +1,20 @@
 {
   "Column semantic types": {
     "n": 496,
-    "accuracy": 0.32661290322580644,
-    "ece": 0.33681732646244733,
-    "mean_confidence": 0.6448818425914796,
-    "ambiguous": 327,
-    "accuracy_when_ambiguous": 0.01834862385321101,
-    "accuracy_when_not_ambiguous": 0.9230769230769231
+    "accuracy": 0.8064516129032258,
+    "ece": 0.16403506839793117,
+    "mean_confidence": 0.9519382942043828,
+    "ambiguous": 21,
+    "accuracy_when_ambiguous": 0.19047619047619047,
+    "accuracy_when_not_ambiguous": 0.8336842105263158
   },
   "Dataset domain": {
     "n": 25,
     "accuracy": 0.28,
-    "ece": 0.09999999999999999,
-    "mean_confidence": 0.18,
-    "ambiguous": 14,
-    "accuracy_when_ambiguous": 0.14285714285714285,
-    "accuracy_when_not_ambiguous": 0.45454545454545453
+    "ece": 0.100668,
+    "mean_confidence": 0.179332,
+    "ambiguous": 13,
+    "accuracy_when_ambiguous": 0.15384615384615385,
+    "accuracy_when_not_ambiguous": 0.4166666666666667
   }
 }
