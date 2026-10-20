@@ -228,6 +228,11 @@ _T: dict[str, dict[str, str]] = {
         "hi": "'{column}' शायद {klass} हो, पर PowerPilot मना करने जितना पक्का ({confidence:.0%}) नहीं है",
         "mr": "'{column}' कदाचित {klass} असेल, पण नकार देण्याइतके PowerPilot ला खात्री ({confidence:.0%}) नाही",
     },
+    "fallback.generic": {
+        "en": "added because the {domain} KPIs found only {found}: a generic KPI for one numeric column",
+        "hi": "जोड़ा गया क्योंकि {domain} के KPI सिर्फ़ {found} मिले: एक संख्यात्मक कॉलम का सामान्य KPI",
+        "mr": "जोडले कारण {domain} चे KPI फक्त {found} सापडले: एका संख्यात्मक स्तंभाचा सामान्य KPI",
+    },
     "proposal.replaced": {
         "en": "replaced '{old}' with '{new}': {why}",
         "hi": "'{old}' की जगह '{new}' रखा गया: {why}",

@@ -24,6 +24,8 @@ export interface KPIRecommendation {
   usefulness_score?: number | null;
   useful?: boolean;
   usefulness_reasons?: string[];
+  /** Added because the domain's own KPIs were few: one generic KPI for a numeric column, listed after the domain's. */
+  generic?: boolean;
 }
 
 export interface KPIReport {

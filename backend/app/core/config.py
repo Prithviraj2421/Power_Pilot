@@ -110,6 +110,9 @@ class Settings(BaseSettings):
     max_confirmation_questions: int = Field(5, ge=1, le=20)
     # A column is refused for SUM only when PowerPilot is at least this sure it must not be added up.
     additivity_min_confidence: float = Field(0.6, ge=0, le=1)
+    # A domain plugin that stands behind fewer KPIs than this is topped up with generic per-column KPIs (never more than max_generic_kpis).
+    min_domain_kpis: int = Field(3, ge=1, le=20)
+    max_generic_kpis: int = Field(8, ge=0, le=50)
     # A KPI whose value (as a share of its average) varies less than this across groups or months is not informative.
     usefulness_min_cv: float = Field(0.05, ge=0, le=1)
 

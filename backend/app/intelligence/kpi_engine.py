@@ -97,12 +97,24 @@ class KPIEngine:
 
         run = _Run(self, dataset_profile, entities, df, additivity, kpi_fixes or {}, basis)
         verified, rejected = run.verify_all(candidates)
+        settings = get_settings()
         if not verified and plugin is not self._fallback:
             # The domain plugin found nothing it could stand behind; say something true instead.
             more_verified, more_rejected = run.verify_all(list(self._fallback.recommend(*args)))
             verified, rejected = more_verified, rejected + more_rejected
+        elif plugin is not self._fallback and len(verified) < settings.min_domain_kpis:
+            # It stood behind a few. Top up with generic per-column KPIs (not repeating one already shown), listed after the domain's own.
+            domain_count = len(verified)
+            shown, shown_keys = {k.expression for k in verified}, {kpi_key(k.name) for k in verified}
+            # filter before verifying: a duplicate must not cost a verification (or a live engine check) it will not use
+            wanted = [c for c in self._fallback.recommend(*args) if c.expression not in shown and kpi_key(c.name) not in shown_keys]
+            extra, extra_rejected = run.verify_all(wanted)
+            note = reason("fallback.generic", domain=domain.value, found=domain_count)
+            extra = [_as_generic(k, note) for k in extra]
+            verified, rejected = verified + extra, rejected + extra_rejected
 
         verified = run.score_and_rank(verified)
+        verified = _cap_generic(verified, settings.max_generic_kpis)
 
         return KPIReport(
             primary_kpis=tuple(verified[:3]),
@@ -131,6 +143,23 @@ class KPIEngine:
         if candidate.example_target:
             return f"Example target (not derived from your data): {candidate.example_target}"
         return _NO_BASELINE
+
+
+def _as_generic(kpi: KPIRecommendation, note: Reason) -> KPIRecommendation:
+    trace = kpi.trace.with_(notes=(*kpi.trace.notes, note)) if kpi.trace else None
+    return replace(kpi, generic=True, trace=trace)
+
+
+def _cap_generic(ranked: list[KPIRecommendation], limit: int) -> list[KPIRecommendation]:
+    """Keep every domain KPI and the first ``limit`` generic ones (already ranked, so the most useful generic ones)."""
+    kept, generic = [], 0
+    for kpi in ranked:
+        if kpi.generic:
+            generic += 1
+            if generic > limit:
+                continue
+        kept.append(kpi)
+    return kept
 
 
 def _proposal_name(name: str, before: Any, after: Any) -> str:
@@ -340,6 +369,7 @@ class _Run:
         scored.sort(
             key=lambda k: (
                 not k.useful,
+                k.generic,
                 -((k.usefulness_score or 0.0) + _PRIORITY_WEIGHT * _PRIORITY_BONUS.get(k.priority, 0.33)),
                 -k.confidence,
             )

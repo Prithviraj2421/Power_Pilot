@@ -9,9 +9,12 @@ assembles the result (the docstring says "12 stages"; the 12th is the assembly).
 1. DQPE: assess quality, then clean (`app/data_quality/`)
 2. SchemaAnalyzer: physical type per column
 3. EntityDetector: semantic types (revenue, customer, date...) written onto each column profile
-4. DomainClassifier: retail/finance/hr/healthcare/marketing/logistics, else `unknown` below `min_domain_confidence`
+4. DomainClassifier: retail/finance/hr/healthcare/marketing/logistics, else `unknown` below `min_domain_confidence`. Each plugin only declares
+   its entity types and words; scoring is shared (`domain/scoring.py`): a noisy-or of domain WORDS in column names (shared words count half)
+   and entity types weighted by how specific they are (a date or id is in every domain, so it is worth little)
 5. KPIEngine: IR -> DAX + pandas, verified against the data; unverified KPIs go to `rejected_kpis` (runs before 6 so
-   everything downstream only ever sees verified KPIs)
+   everything downstream only ever sees verified KPIs). A domain plugin that stands behind fewer than `min_domain_kpis` is topped up with
+   generic per-column KPIs (`generic=True`, listed after its own, at most `max_generic_kpis`)
 6. BusinessProfiler: measure/dimension taxonomy and briefing (its KPI lists are replaced by the verified ones)
 7. DataIntelligenceEngine: trends, correlations, outliers, business-rule anomalies
 8. InsightEngine: ranked insights and executive summary

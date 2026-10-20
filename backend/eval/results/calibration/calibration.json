@@ -10,11 +10,11 @@
   },
   "Dataset domain": {
     "n": 25,
-    "accuracy": 0.28,
-    "ece": 0.100668,
-    "mean_confidence": 0.179332,
-    "ambiguous": 13,
-    "accuracy_when_ambiguous": 0.15384615384615385,
-    "accuracy_when_not_ambiguous": 0.4166666666666667
+    "accuracy": 0.36,
+    "ece": 0.10953199999999998,
+    "mean_confidence": 0.250468,
+    "ambiguous": 15,
+    "accuracy_when_ambiguous": 0.13333333333333333,
+    "accuracy_when_not_ambiguous": 0.7
   }
 }

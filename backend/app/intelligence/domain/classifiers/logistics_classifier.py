@@ -1,107 +1,29 @@
 """
-Logistics Domain Classifier Plugin.
+LOGISTICS: shipments, couriers, fleets, warehouses, procurement.
 """
 
-from typing import Set, Any, List
-
-from app.intelligence.domain.base_domain_classifier import BaseDomainClassifier
-from app.models.domain_detection_result import DomainDetectionResult
 from app.common.enums import DatasetDomain, SemanticType
-from app.common.keyword_match import contains_keyword
+from app.intelligence.domain.vocabulary_classifier import VocabularyDomainClassifier
 
 
-class LogisticsClassifier(BaseDomainClassifier):
-    """
-    Domain Classifier for detecting Logistics datasets.
-    """
+class LogisticsClassifier(VocabularyDomainClassifier):
+    """Domain classifier for the LOGISTICS domain: it only declares what the domain looks like; scoring is shared (``domain/scoring.py``)."""
 
-    @property
-    def domain(self) -> DatasetDomain:
-        """The target dataset domain."""
-        return DatasetDomain.LOGISTICS
+    domain = DatasetDomain.LOGISTICS
 
-    @property
-    def primary_entities(self) -> Set[SemanticType]:
-        """Primary semantic types expected in logistics datasets."""
-        return {
-            SemanticType.PRODUCT,
-            SemanticType.QUANTITY,
-            SemanticType.REGION,
-            SemanticType.DATE,
-        }
+    primary_entities = {SemanticType.DATE, SemanticType.PRODUCT, SemanticType.QUANTITY, SemanticType.REGION}
+    secondary_entities = {SemanticType.COST, SemanticType.IDENTIFIER}
 
-    @property
-    def secondary_entities(self) -> Set[SemanticType]:
-        """Secondary semantic types common in logistics datasets."""
-        return {
-            SemanticType.COST,
-            SemanticType.IDENTIFIER,
-        }
+    # Whole-token words in column names (CamelCase split, plurals accepted). Generic words that appear in every domain
+    # ("source", "medium", "segment", "provider", "position") are deliberately left out.
+    keywords = {
+        "awb", "bin", "cargo", "carrier", "consignment", "courier", "delivered", "delivery", "destination", "dispatch", "driver",
+        "eta", "fleet", "freight", "fuel", "hub", "inbound", "inventory", "load", "logistics", "origin", "outbound", "pallet",
+        "procurement", "rider", "route", "shipment", "shipping", "supplier", "toll", "tracking", "transit", "transport", "trip",
+        "vehicle", "warehouse"
+    }
 
-    @property
-    def keywords(self) -> Set[str]:
-        """Keywords commonly found in logistics dataset column names."""
-        return {
-            "shipment", "carrier", "tracking", "warehouse", "delivery",
-            "freight", "origin", "destination", "vehicle", "inventory",
-            "route", "dispatch", "supplier", "logistics", "shipping"
-        }
-
-    def classify(self, profile: Any) -> DomainDetectionResult:
-        """
-        Analyzes a dataset profile and evaluates if it belongs to the Logistics domain.
-
-        Args:
-            profile: The dataset profile containing column metadata.
-
-        Returns:
-            DomainDetectionResult: The classification outcome with confidence and evidence.
-        """
-        matched_entities_set: Set[SemanticType] = set()
-        matched_keywords: Set[str] = set()
-        
-        if hasattr(profile, "columns") and profile.columns:
-            for col in profile.columns:
-                if hasattr(col, "semantic_type") and col.semantic_type:
-                    matched_entities_set.add(col.semantic_type)
-                
-                if hasattr(col, "name") and col.name:
-                    col_name = str(col.name).lower()
-                    for kw in self.keywords:
-                        if contains_keyword(col_name, kw):
-                            matched_keywords.add(kw)
-
-        found_primary = self.primary_entities.intersection(matched_entities_set)
-        found_secondary = self.secondary_entities.intersection(matched_entities_set)
-        
-        missing_entities = self.primary_entities - found_primary
-        matched_entities = found_primary.union(found_secondary)
-        
-        primary_ratio = len(found_primary) / len(self.primary_entities) if self.primary_entities else 0.0
-        secondary_ratio = len(found_secondary) / len(self.secondary_entities) if self.secondary_entities else 0.0
-        keyword_score = min(1.0, len(matched_keywords) / 3.0)
-
-        confidence = (primary_ratio * 0.5) + (secondary_ratio * 0.2) + (keyword_score * 0.3)
-        confidence = round(float(confidence), 4)
-
-        evidence: List[str] = []
-        if found_primary:
-            evidence.append(f"Found {len(found_primary)} out of {len(self.primary_entities)} primary expected entities.")
-        if found_secondary:
-            evidence.append(f"Found {len(found_secondary)} out of {len(self.secondary_entities)} secondary expected entities.")
-        if matched_keywords:
-            evidence.append(f"Matched {len(matched_keywords)} relevant column name keywords (e.g., {', '.join(list(matched_keywords)[:3])}).")
-
-        reasoning = (
-            f"Dataset yields a {confidence:.4f} confidence score for LOGISTICS domain based on "
-            f"{primary_ratio * 100:.1f}% primary entity overlap and {len(matched_keywords)} keyword matches."
-        )
-
-        return DomainDetectionResult(
-            domain=self.domain,
-            confidence=confidence,
-            matched_entities=tuple(matched_entities),
-            missing_entities=tuple(missing_entities),
-            evidence=tuple(evidence),
-            reasoning=reasoning
-        )
+    # Words other domains use too, or generic nouns: each counts for half a hit (a lone "balance" or "transaction" proves little).
+    weak_keywords = {
+        "bin", "destination", "hub", "inventory", "load", "origin", "procurement", "route", "supplier", "transport", "trip"
+    }

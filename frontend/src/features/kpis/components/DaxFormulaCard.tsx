@@ -42,6 +42,11 @@ export const DaxFormulaCard: React.FC<DaxFormulaCardProps> = ({ kpi }) => {
                 </Badge>
               </span>
             )}
+            {kpi.generic && (
+              <span title="Added because only a few KPIs were found for this kind of data: one generic KPI for a numeric column.">
+                <Badge variant="info">Generic</Badge>
+              </span>
+            )}
             <Badge variant="purple">{kpi.priority}</Badge>
           </div>
         </div>

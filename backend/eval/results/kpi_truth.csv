@@ -147,17 +147,17 @@ no_sensibility_gate,uci_credit_default,Average credit limit,False,167955.484
 no_sensibility_gate,uci_credit_default,Total credit limit,True,3359109680.0
 no_sensibility_gate,uci_credit_default,Average age,False,35.4578
 full,uci_diabetes_hospitals,Average time in hospital,False,4.40435
-full,uci_diabetes_hospitals,Total medications,False,321571.0
+full,uci_diabetes_hospitals,Total medications,True,321571.0
 full,uci_diabetes_hospitals,Average lab procedures,False,43.05725
 full,uci_diabetes_hospitals,Distinct patients,False,17988.0
 full,uci_diabetes_hospitals,Readmission rate,False,0.46505
 no_kpi_verifier,uci_diabetes_hospitals,Average time in hospital,False,4.40435
-no_kpi_verifier,uci_diabetes_hospitals,Total medications,False,321571.0
+no_kpi_verifier,uci_diabetes_hospitals,Total medications,True,321571.0
 no_kpi_verifier,uci_diabetes_hospitals,Average lab procedures,False,43.05725
 no_kpi_verifier,uci_diabetes_hospitals,Distinct patients,False,17988.0
 no_kpi_verifier,uci_diabetes_hospitals,Readmission rate,False,0.46505
 no_sensibility_gate,uci_diabetes_hospitals,Average time in hospital,False,4.40435
-no_sensibility_gate,uci_diabetes_hospitals,Total medications,False,321571.0
+no_sensibility_gate,uci_diabetes_hospitals,Total medications,True,321571.0
 no_sensibility_gate,uci_diabetes_hospitals,Average lab procedures,False,43.05725
 no_sensibility_gate,uci_diabetes_hospitals,Distinct patients,False,17988.0
 no_sensibility_gate,uci_diabetes_hospitals,Readmission rate,False,0.46505

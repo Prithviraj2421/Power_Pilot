@@ -37,3 +37,5 @@ class KPIRecommendation:
     usefulness_reasons: tuple[str, ...] = ()
     # What the engine actually did while building it (a ``KPITrace``), recorded, never written afterwards.
     trace: Any = None
+    # Added because the domain plugin found only a few KPIs: one per numeric column, listed after the domain's own.
+    generic: bool = False

@@ -67,3 +67,14 @@ describe('KpiStudioView rejected KPIs', () => {
     expect(screen.queryByTestId('rejected-kpis')).not.toBeInTheDocument();
   });
 });
+
+describe('the Generic badge', () => {
+  it('marks a KPI that was added because the domain found only a few, and nothing else', () => {
+    const { rerender } = render(<DaxFormulaCard kpi={{ ...verified, generic: true }} />);
+    expect(screen.getByText('Generic')).toBeInTheDocument();
+    expect(screen.getByTitle(/only a few KPIs were found/)).toBeInTheDocument();
+
+    rerender(<DaxFormulaCard kpi={verified} />);
+    expect(screen.queryByText('Generic')).not.toBeInTheDocument();
+  });
+});

@@ -5,9 +5,8 @@ Column semantic types,0.6,0.7,2,0.6,1.0
 Column semantic types,0.7,0.8,16,0.7,0.9375
 Column semantic types,0.8,0.9,10,0.8,0.7
 Column semantic types,0.9,1.0,443,0.9933665777096475,0.835214446952596
-Dataset domain,0.0,0.1,19,0.0,0.05263157894736842
-Dataset domain,0.5,0.6,1,0.5333,1.0
-Dataset domain,0.6,0.7,1,0.6333,1.0
-Dataset domain,0.7,0.8,1,0.7667,1.0
-Dataset domain,0.8,0.9,2,0.8,1.0
-Dataset domain,0.9,1.0,1,0.95,1.0
+Dataset domain,0.0,0.1,17,0.0,0.058823529411764705
+Dataset domain,0.5,0.6,2,0.5428,1.0
+Dataset domain,0.7,0.8,1,0.792,1.0
+Dataset domain,0.8,0.9,3,0.8512000000000001,1.0
+Dataset domain,0.9,1.0,2,0.91525,1.0
