@@ -29,7 +29,7 @@ export const Tabs: React.FC<TabsProps> = ({ tabs, activeTab, onChange, className
             className={cn(
               'flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-xl transition-all duration-200 whitespace-nowrap cursor-pointer',
               isActive
-                ? 'bg-primary text-on-primary shadow-glow border border-primary/40 font-bold'
+                ? 'bg-primary text-on-primary border border-primary/40 font-bold'
                 : 'text-fg-muted hover:text-fg hover:bg-fg/5 border border-transparent'
             )}
           >

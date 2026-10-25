@@ -18,7 +18,7 @@ export const Card: React.FC<CardProps> = ({
       className={cn(
         'bg-card/75 backdrop-blur-xl border border-border rounded-2xl p-6 shadow-card transition-all duration-300 relative overflow-hidden group',
         glass && 'glass-panel',
-        hoverable && 'hover:border-primary/40 hover:shadow-glow hover:-translate-y-0.5 cursor-pointer',
+        hoverable && 'hover:border-primary/40 cursor-pointer',
         className
       )}
       {...props}

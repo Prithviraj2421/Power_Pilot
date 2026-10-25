@@ -58,6 +58,11 @@ assembles the result (the docstring says "12 stages"; the 12th is the assembly).
   recorded while the engine works (resolver decisions, gates, rows used/skipped); `explain/card.py` renders the card from it only, in en/hi/mr via
   structured reasons (`reasons.py`). `GET|POST /datasets/{id}/kpis/{kpi_id}/explain|rows|spot-check|fix`; fixes and answers live in the registry
   (`feedback_json`) and are re-applied on re-analysis, so the Power BI apply flow picks a fixed KPI up by id unchanged.
+- `frontend/`: design tokens in `src/theme/tokens.css` (dark default, `[data-theme='light']`; reasoning in `design-system/powerpilot/MASTER.md`; contrast is a test).
+  Every structured number goes through `components/ui/VerifiedNumber.tsx` (status glyph + provenance from the recorded trace; unit from the server's `value_kind`,
+  currency from `dataset_profile.metadata.currency`, never assumed). The landing's numbers and stage names are generated into `src/data/siteStats.json` by
+  `backend/scripts/export_site_stats.py` (a test fails if it is edited or stale). 3D lives only in `src/three/`, lazy, behind `qualityTier()`; dashboard charts draw
+  no values until the backend computes a series (they used to draw invented ones).
 - `export_center/` (xlsx/pdf/docx/html), `services/powerbi_export_service.py` with `common/powerbi_names.py`
   (one table-name and DAX-escaping rule for measures, model and M script), `intelligence/llm/` (fact sheet with a
   stable id and meaning per number + citation verifier: every number the model writes must carry its fact id and match that fact's

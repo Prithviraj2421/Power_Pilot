@@ -68,7 +68,7 @@ export const DashboardTabsView: React.FC<DashboardTabsViewProps> = ({
                 title={tab.description}
                 className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all ${
                   isActive
-                    ? 'bg-primary text-on-primary border-primary/50 shadow-glow'
+                    ? 'bg-primary text-on-primary border-primary/50'
                     : 'bg-surface text-fg-2 border-border/50 hover:text-fg hover:border-primary/40'
                 }`}
               >

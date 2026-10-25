@@ -24,7 +24,7 @@ export const Button: React.FC<ButtonProps> = React.memo(({
     'inline-flex items-center justify-center font-semibold rounded-xl transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:ring-offset-2 focus:ring-offset-background active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed';
 
   const variants = {
-    primary: 'bg-primary text-on-primary hover:bg-primary-hover shadow-glow border border-primary/40',
+    primary: 'bg-primary text-on-primary hover:bg-primary-hover border border-primary/40',
     secondary: 'bg-surface text-fg hover:bg-surface-hover border border-border shadow-sm',
     outline: 'border border-border text-fg-2 hover:bg-fg/5 hover:text-fg hover:border-fg/30',
     danger: 'bg-danger text-on-primary hover:bg-danger/90 shadow-sm border border-danger/40',
