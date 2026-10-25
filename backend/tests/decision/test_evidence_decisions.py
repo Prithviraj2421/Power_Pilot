@@ -122,9 +122,18 @@ def test_every_plugin_gives_the_same_numbers_and_differs_only_in_who_should_look
     assert len({repr(v) for v in by_owner.values()}) == 1 and len(by_owner) == len(DECISION_ENGINE_REGISTRY)
 
 
-def test_a_correlation_is_not_a_decision_but_a_trend_can_be(run) -> None:
+def test_a_correlation_is_not_a_decision(run) -> None:
     """"Look into: Strong Positive Driver: Sales & Profit" says what moves together, not what to do."""
     _, result, _ = run
     titles = [d.action_title for d in result.decision_report.primary_decisions]
     assert not any("Positive Driver" in t or "Negative Driver" in t for t in titles), titles
-    assert any(i.category == "CORRELATION" for i in result.insight_report.insights)  # the finding itself is still reported as an insight
+
+
+def test_a_correlation_stays_an_insight_but_never_becomes_an_action() -> None:
+    rng = np.random.default_rng(9)
+    n = 200
+    x = rng.normal(50, 10, n)
+    df = pd.DataFrame({"visit": [f"V{i}" for i in range(n)], "date": pd.date_range("2024-01-01", periods=n).strftime("%Y-%m-%d"), "bill": x * 20 + rng.normal(0, 5, n), "qty": x})
+    result = PowerPilotIntelligencePipeline().execute(df, "c.csv", domain_override="retail").result
+    assert any(i.category == "CORRELATION" for i in result.insight_report.insights)
+    assert not any("Driver" in d.action_title for d in result.decision_report.primary_decisions)
