@@ -14,11 +14,14 @@ export const API_ENDPOINTS = {
 
   DATASETS: {
     REGISTER: '/api/v1/datasets',
+    REGISTER_STREAM: '/api/v1/datasets/stream',
     LIST: '/api/v1/datasets',
     CACHE_STATS: '/api/v1/datasets/stats/cache',
     DETAIL: (datasetId: string) => `/api/v1/datasets/${datasetId}`,
     RESULT: (datasetId: string) => `/api/v1/datasets/${datasetId}/result`,
     CONFIRM: (datasetId: string) => `/api/v1/datasets/${datasetId}/confirm`,
+    CONFIRM_STREAM: (datasetId: string) => `/api/v1/datasets/${datasetId}/confirm/stream`,
+    WIDGET_SERIES: (datasetId: string, widgetId: string) => `/api/v1/datasets/${datasetId}/widgets/${widgetId}/series`,
     KPI_EXPLAIN: (datasetId: string, kpiKey: string) => `/api/v1/datasets/${datasetId}/kpis/${kpiKey}/explain`,
     KPI_SPOT_CHECK: (datasetId: string, kpiKey: string) => `/api/v1/datasets/${datasetId}/kpis/${kpiKey}/spot-check`,
     KPI_FIX: (datasetId: string, kpiKey: string) => `/api/v1/datasets/${datasetId}/kpis/${kpiKey}/fix`,

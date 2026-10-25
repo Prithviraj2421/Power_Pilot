@@ -4,6 +4,7 @@ import type { Group } from 'three';
 import { SITE_STATS } from '../../data/siteStats';
 import { usePreferencesStore } from '../../store/usePreferencesStore';
 import type { QualityTier } from '../qualityTier';
+import { Pacer } from '../Pacer';
 import { Particles } from './Particles';
 import { Rings } from './Rings';
 import { END_X, TUNNEL_LENGTH } from './layout';
@@ -16,20 +17,7 @@ const Effects = lazy(() => import('./Effects'));
 const PARTICLES = { standard: 900, high: 1600 } as const;
 const FOV = 40;
 
-/** Draws a frame only while the scenes are on screen and the tab is visible; the canvas runs in demand mode and this asks for each frame. */
-function Pacer() {
-  const invalidate = useThree((s) => s.invalidate);
-  useEffect(() => {
-    let frame = 0;
-    const tick = () => {
-      if (engineState.active && !document.hidden) invalidate();
-      frame = requestAnimationFrame(tick);
-    };
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
-  }, [invalidate]);
-  return null;
-}
+const sceneIsOn = () => engineState.active;
 
 /** Fits the tunnel to the width of the screen, shifts it right on wide screens so it sits beside the headline, and leans it a little with the pointer. */
 function Rig({ children }: { children: React.ReactNode }) {
@@ -95,7 +83,7 @@ export default function ProofEngineCanvas({ tier }: ProofEngineCanvasProps) {
         camera={{ fov: FOV, near: 0.1, far: 60, position: [0, 0, 14] }}
         gl={{ alpha: true, antialias: tier === 'high', powerPreference: 'high-performance' }}
       >
-        <Pacer />
+        <Pacer isActive={sceneIsOn} />
         <Rig>
           <Rings colors={colors} />
           <Particles colors={colors} count={PARTICLES[tier]} redShare={SITE_STATS.redShare} />

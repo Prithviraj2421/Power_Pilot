@@ -1,17 +1,12 @@
 import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { SITE_STATS } from '../../data/siteStats';
 import { VerifiedNumber } from '../../components/ui/VerifiedNumber';
-import { detectTier, type QualityTier } from '../../three/qualityTier';
+import type { QualityTier } from '../../three/qualityTier';
+export { useQualityTier } from '../../three/useQualityTier';
 
 // Everything three.js and GSAP lives behind these two imports: the page's text and upload work before they arrive, and the static tier never loads them.
 const ProofEngineCanvas = lazy(() => import('../../three/ProofEngine/ProofEngineCanvas'));
 const ScrollDriver = lazy(() => import('../../three/ProofEngine/ScrollDriver'));
-
-/** Decides the tier once for this visit. */
-export function useQualityTier(): QualityTier {
-  const [tier] = useState<QualityTier>(() => detectTier());
-  return tier;
-}
 
 const Legend: React.FC = () => (
   <div className="pointer-events-none fixed bottom-3 right-3 z-20 max-w-[18rem] rounded-xl border border-border bg-card/90 p-2 sm:p-3 text-xs text-fg-2" data-testid="engine-legend">

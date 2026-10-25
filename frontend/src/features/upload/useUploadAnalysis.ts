@@ -2,23 +2,24 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useUploadStore } from '../../store/useUploadStore';
 import { useAnalysisStore } from '../../store/useAnalysisStore';
-import { AnalysisService } from '../../services/analysisService';
+import { usePipelineStream } from '../../hooks/usePipelineStream';
+import { captureDatasetChip } from '../pipeline/datasetChipFlip';
 
-const LAST_STAGE = 11;
+/** How long the finished pipeline view stays up: the camera flight through the rings takes about this long. Nothing to wait for when no stage ran. */
+const FLIGHT_MS = 1400;
+const REUSED_MS = 500;
 
 /**
- * Uploading a file and analysing it, unchanged from when it lived inside LandingPage.
- *
- * `stageIndex` is a timer (one stage every 450 ms), not an event from the backend: it shows the pipeline's real stages but not its real
- * progress. Live stage events arrive with the streaming update; until then the upload view says so.
+ * Uploading a file and analysing it. The analysis is streamed: `stages` is what the server reports as each pipeline stage starts and finishes,
+ * not a timer. When it is done the result goes into the store and the app moves on to the workspace.
  */
 export function useUploadAnalysis() {
   const navigate = useNavigate();
   const { file, setFile } = useUploadStore();
   const { setAnalysisResult, setStatus, setError } = useAnalysisStore();
+  const { state, runUpload } = usePipelineStream();
 
   const [isProcessing, setIsProcessing] = useState(false);
-  const [stageIndex, setStageIndex] = useState(0);
   const [uploadError, setUploadError] = useState<string | null>(null);
 
   const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -27,41 +28,41 @@ export function useUploadAnalysis() {
 
     setFile(selectedFile);
     setIsProcessing(true);
-    setStageIndex(0);
     setStatus('analyzing');
     setUploadError(null);
 
-    const stageTimer = setInterval(() => {
-      setStageIndex((prev) => {
-        if (prev >= LAST_STAGE) {
-          clearInterval(stageTimer);
-          return LAST_STAGE;
-        }
-        return prev + 1;
-      });
-    }, 450);
+    // The backend registers the analysis and returns a dataset_id. Everything downstream (exports, Power BI assets, copilot) uses that id, so the
+    // file is uploaded and analysed exactly once.
+    const outcome = await runUpload(selectedFile);
 
-    try {
-      // The backend registers the analysis and returns a dataset_id. Everything
-      // downstream (exports, Power BI assets, copilot) uses that id, so the CSV
-      // is uploaded and analyzed exactly once.
-      const response = await AnalysisService.analyzeCsv(selectedFile);
-      setAnalysisResult(response.dataset?.filename ?? selectedFile.name, response.result, response.dataset_id, response.dataset);
-
-      clearInterval(stageTimer);
-      setStageIndex(LAST_STAGE);
-      setTimeout(() => {
-        setIsProcessing(false);
-        navigate('/workspace');
-      }, 1200);
-    } catch (err) {
-      const message = err instanceof Error ? err.message : 'Analysis failed. Please check the CSV and try again.';
-      clearInterval(stageTimer);
-      setUploadError(message);
-      setError(message);
+    if (outcome.kind !== 'done') {
       setIsProcessing(false);
+      if (outcome.kind === 'error') {
+        setUploadError(outcome.message);
+        setError(outcome.message);
+      }
+      return;
     }
+    const { done } = outcome;
+    setAnalysisResult(done.dataset?.filename ?? selectedFile.name, done.result, done.dataset.dataset_id, done.dataset);
+    setTimeout(
+      () => {
+        void captureDatasetChip().finally(() => {
+          setIsProcessing(false);
+          navigate('/workspace');
+        });
+      },
+      done.reused ? REUSED_MS : FLIGHT_MS
+    );
   };
 
-  return { fileName: file?.name ?? 'Dataset', isProcessing, stageIndex, uploadError, handleFileChange };
+  return {
+    fileName: file?.name ?? 'Dataset',
+    isProcessing,
+    phase: state.phase === 'idle' ? ('running' as const) : state.phase,
+    stages: state.stages,
+    reused: state.done?.reused ?? false,
+    uploadError,
+    handleFileChange,
+  };
 }

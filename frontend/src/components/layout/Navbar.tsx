@@ -1,15 +1,21 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Sparkles, CheckCircle2, AlertCircle, Command, Search, Moon, Sun } from 'lucide-react';
 import { useAnalysisStore } from '../../store/useAnalysisStore';
 import { Badge } from '../ui/Badge';
 import { VerifiedNumber } from '../ui/VerifiedNumber';
 import { useCommandPaletteStore } from '../../store/useCommandPaletteStore';
 import { usePreferencesStore } from '../../store/usePreferencesStore';
+import { DATASET_CHIP_FLIP_ID, playDatasetChip } from '../../features/pipeline/datasetChipFlip';
 
 export const Navbar: React.FC = () => {
   const { currentDatasetName, intelligenceResult, status } = useAnalysisStore();
   const openPalette = useCommandPaletteStore((s) => s.open);
   const { theme, toggleTheme } = usePreferencesStore();
+
+  // when the pipeline view hands over to the workspace, the dataset chip travels here from where it was
+  useEffect(() => {
+    void playDatasetChip();
+  }, []);
 
   const domain = intelligenceResult?.dataset_profile?.detected_domain || 'Unclassified';
   const confidence = intelligenceResult?.dataset_profile?.domain_confidence || 0;
@@ -19,7 +25,7 @@ export const Navbar: React.FC = () => {
     <header className="h-16 bg-card/80 backdrop-blur-md border-b border-border px-6 flex items-center justify-between sticky top-0 z-20">
         {/* Left Dataset Status Indicator */}
         <div className="flex items-center gap-3">
-          <div className="flex items-center gap-2 px-3 py-1.5 bg-surface/80 border border-border rounded-xl">
+          <div data-flip-id={DATASET_CHIP_FLIP_ID} className="flex items-center gap-2 px-3 py-1.5 bg-surface/80 border border-border rounded-xl">
             <span aria-hidden="true" className="w-2 h-2 rounded-full bg-primary" />
             <span className="text-xs font-semibold text-fg-2">Dataset:</span>
             <span className="text-xs font-bold text-fg max-w-[200px] truncate">

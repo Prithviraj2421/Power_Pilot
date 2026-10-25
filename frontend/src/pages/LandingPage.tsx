@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Upload, Zap, FileSpreadsheet, AlertCircle, Moon, Sun, Search } from 'lucide-react';
 import { Button } from '../components/ui/Button';
-import { PipelineUploadExperience } from '../features/upload/components/PipelineUploadExperience';
+import { PipelineTheatre } from '../features/pipeline/PipelineTheatre';
 import { useUploadAnalysis } from '../features/upload/useUploadAnalysis';
 import { EngineBackdrop, useQualityTier } from '../features/landing/EngineBackdrop';
 import { StaticEngineDiagram } from '../features/landing/StaticEngineDiagram';
@@ -14,7 +14,7 @@ import { useCommandPaletteStore } from '../store/useCommandPaletteStore';
 
 export const LandingPage: React.FC = () => {
   const navigate = useNavigate();
-  const { fileName, isProcessing, stageIndex, uploadError, handleFileChange } = useUploadAnalysis();
+  const { fileName, isProcessing, phase, stages, reused, uploadError, handleFileChange } = useUploadAnalysis();
   const tier = useQualityTier();
   const { theme, toggleTheme } = usePreferencesStore();
   const openPalette = useCommandPaletteStore((s) => s.open);
@@ -64,7 +64,7 @@ export const LandingPage: React.FC = () => {
         {isProcessing ? (
           <div className="max-w-7xl mx-auto px-6 pt-16 pb-24">
             <motion.div initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }}>
-              <PipelineUploadExperience currentStageIndex={stageIndex} datasetName={fileName} />
+              <PipelineTheatre stages={stages} phase={phase} datasetName={fileName} reused={reused} />
             </motion.div>
           </div>
         ) : (

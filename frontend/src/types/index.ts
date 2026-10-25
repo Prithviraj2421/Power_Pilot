@@ -13,3 +13,4 @@ export * from './quality';
 export * from './live';
 export * from './reverse';
 export * from './explain';
+export * from './stream';

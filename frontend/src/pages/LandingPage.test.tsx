@@ -5,10 +5,21 @@ import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { LandingPage } from './LandingPage';
 import { SITE_STATS } from '../data/siteStats';
 import { PIPELINE_STAGES, GATE_STAGE_INDEX } from '../data/pipelineStages';
-import { AnalysisService } from '../services/analysisService';
+import { AnalysisStream } from '../services/analysisStream';
+import type { StreamFrame } from '../types';
 import { useAnalysisStore } from '../store/useAnalysisStore';
 
-vi.mock('../services/analysisService', () => ({ AnalysisService: { analyzeCsv: vi.fn() } }));
+vi.mock('../services/analysisStream', () => ({ AnalysisStream: { upload: vi.fn(), confirm: vi.fn() } }));
+
+async function* frames(list: StreamFrame[], gate?: Promise<void>): AsyncGenerator<StreamFrame> {
+  for (const frame of list) {
+    if (gate) await gate;
+    yield frame;
+  }
+}
+
+const stage = (n: number, status: 'running' | 'done', extra: Record<string, unknown> = {}): StreamFrame =>
+  ({ event: 'stage', data: { stage: n, label: `x${n}`, status, summary: `summary ${n}`, facts: [], extra: {}, duration_ms: status === 'done' ? 120 : null, ...extra } }) as StreamFrame;
 
 const renderLanding = () =>
   render(
@@ -88,26 +99,48 @@ describe('landing page', () => {
   });
 
   describe('uploading a file', () => {
-    it('analyses it once, stores the result and goes to the workspace', async () => {
-      vi.mocked(AnalysisService.analyzeCsv).mockResolvedValue({
-        dataset_id: 'abc',
-        dataset: { filename: 'shop.csv' },
-        result: { dataset_profile: { dataset_name: 'shop.csv' } },
-      } as never);
+    const doneFrame = { event: 'done', data: { status: 'success', dataset: { dataset_id: 'abc', filename: 'shop.csv' }, result: { dataset_profile: { dataset_name: 'shop.csv' } }, reused: false } } as unknown as StreamFrame;
+
+    it('shows the stages as the server reports them, stores the result and goes to the workspace', async () => {
+      let release: () => void = () => {};
+      const gate = new Promise<void>((resolve) => (release = resolve));
+      vi.mocked(AnalysisStream.upload).mockImplementation(() =>
+        frames(
+          [
+            stage(1, 'running'),
+            stage(1, 'done', { summary: 'Quality grade A: 0 issues found, 0 rows removed.', facts: [{ label: 'Issues found', value: 4, unit: 'count' }] }),
+            doneFrame,
+          ],
+          gate
+        )
+      );
       renderLanding();
       const file = new File(['a,b\n1,2'], 'shop.csv', { type: 'text/csv' });
       fireEvent.change(screen.getByLabelText(/Upload a dataset/), { target: { files: [file] } });
 
-      await waitFor(() => expect(AnalysisService.analyzeCsv).toHaveBeenCalledTimes(1));
-      expect(AnalysisService.analyzeCsv).toHaveBeenCalledWith(file);
       expect(await screen.findByText(/Running the PowerPilot pipeline/)).toBeInTheDocument();
-      expect(screen.getByText(/timer, not on live progress/)).toBeInTheDocument();
-      await waitFor(() => expect(screen.getByText('workspace page')).toBeInTheDocument(), { timeout: 3000 });
+      expect(AnalysisStream.upload).toHaveBeenCalledWith(file, expect.anything());
+      // nothing has been reported yet: every stage is waiting, none is shown as done
+      const stepper = screen.getByTestId('pipeline-stepper');
+      expect(within(stepper).getAllByRole('listitem').every((li) => li.getAttribute('data-status') === 'pending')).toBe(true);
+
+      release();
+      await waitFor(() => expect(within(stepper).getAllByRole('listitem')[0]).toHaveAttribute('data-status', 'done'));
+      expect(within(stepper).getAllByRole('listitem')[0]).toHaveTextContent(/issues found/i);
+      expect(within(stepper).getAllByRole('listitem')[1]).toHaveAttribute('data-status', 'pending');
+      await waitFor(() => expect(screen.getByText('workspace page')).toBeInTheDocument(), { timeout: 4000 });
       expect(useAnalysisStore.getState().datasetId).toBe('abc');
     });
 
+    it('says so when the file was analysed before and no stage ran', async () => {
+      vi.mocked(AnalysisStream.upload).mockImplementation(() => frames([{ ...doneFrame, data: { ...(doneFrame as { data: object }).data, reused: true } } as StreamFrame]));
+      renderLanding();
+      fireEvent.change(screen.getByLabelText(/Upload a dataset/), { target: { files: [new File(['a'], 'shop.csv')] } });
+      expect(await screen.findByText(/analysed before/)).toBeInTheDocument();
+    });
+
     it('shows the error and stays on the page when the analysis fails', async () => {
-      vi.mocked(AnalysisService.analyzeCsv).mockRejectedValue(new Error('The file is empty'));
+      vi.mocked(AnalysisStream.upload).mockImplementation(() => frames([{ event: 'error', data: { message: 'The file is empty' } }]));
       renderLanding();
       fireEvent.change(screen.getByLabelText(/Upload a dataset/), { target: { files: [new File([''], 'x.csv')] } });
       expect(await screen.findByRole('alert')).toHaveTextContent('The file is empty');

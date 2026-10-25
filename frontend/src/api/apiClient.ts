@@ -3,7 +3,7 @@ import axios, { AxiosInstance, AxiosError, InternalAxiosRequestConfig } from 'ax
 // Development talks to the backend on :8000. A production build is served by the backend itself (as when
 // PowerPilot runs from Power BI Desktop's External Tools ribbon, on a port chosen at launch), so it must use
 // its own origin. An explicitly empty VITE_API_BASE_URL also means same-origin.
-const BASE_URL = import.meta.env.VITE_API_BASE_URL ?? (import.meta.env.DEV ? 'http://localhost:8000' : '');
+export const BASE_URL = import.meta.env.VITE_API_BASE_URL ?? (import.meta.env.DEV ? 'http://localhost:8000' : '');
 
 export const apiClient: AxiosInstance = axios.create({
   baseURL: BASE_URL,
