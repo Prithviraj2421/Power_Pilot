@@ -10,12 +10,16 @@ from __future__ import annotations
 from typing import Optional
 
 from fastapi import APIRouter, Depends, File, Query, UploadFile
+from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, ConfigDict, Field
 
 from app.common.logger import get_logger
 from app.datasets.service import DatasetService, get_dataset_service
+from app.datasets.streaming import stream_job
 
 router = APIRouter(prefix="/api/v1/datasets", tags=["Dataset Registry"])
+
+_SSE_HEADERS = {"Cache-Control": "no-cache", "X-Accel-Buffering": "no"}
 logger = get_logger("DatasetsRoute")
 
 
@@ -49,6 +53,26 @@ def register_dataset(
         "dataset": analysis.record.to_dict(),
         "result": analysis.result,
     }
+
+
+@router.post("/stream")
+def register_dataset_stream(
+    file: UploadFile = File(...),
+    service: DatasetService = Depends(get_dataset_service),
+):
+    """The same as ``POST /datasets``, but the response is a server-sent event stream: one ``stage`` event as each pipeline stage starts and finishes,
+    then ``done`` with exactly what the plain endpoint returns (or ``error``). Identical content that is already registered gives a single ``done``
+    with ``reused: true``. A file that cannot be read fails here, before the stream starts, with the usual 4xx.
+    """
+    payload = file.file.read()
+    filename = file.filename or "dataset.csv"
+    parsed = service.read_source_csv(payload, filename)
+
+    def job(on_stage):
+        analysis = service.register(payload, filename, on_stage=on_stage, parsed=parsed)
+        return {"status": "success", "dataset": analysis.record.to_dict(), "result": analysis.result}
+
+    return StreamingResponse(stream_job(job), media_type="text/event-stream", headers=_SSE_HEADERS)
 
 
 @router.get("")
@@ -129,6 +153,22 @@ def confirm_dataset(
         "dataset": analysis.record.to_dict(),
         "result": analysis.result,
     }
+
+
+@router.post("/{dataset_id}/confirm/stream")
+def confirm_dataset_stream(
+    dataset_id: str,
+    request: ConfirmRequest,
+    service: DatasetService = Depends(get_dataset_service),
+):
+    """``POST /confirm`` as a server-sent event stream. Stage 1 (cleaning) is kept from the first run and reported as ``skipped``; stages 2-12 re-run."""
+    service.get_record(dataset_id)  # a missing dataset is a 404 now, not an error frame
+
+    def job(on_stage):
+        analysis = service.confirm(dataset_id, request.column_overrides, request.domain_override, on_stage=on_stage, keep_cleaning=True)
+        return {"status": "success", "dataset": analysis.record.to_dict(), "result": analysis.result}
+
+    return StreamingResponse(stream_job(job), media_type="text/event-stream", headers=_SSE_HEADERS)
 
 
 @router.delete("/{dataset_id}")

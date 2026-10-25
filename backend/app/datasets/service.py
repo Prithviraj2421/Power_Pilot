@@ -21,7 +21,7 @@ from __future__ import annotations
 import io
 from dataclasses import dataclass
 from functools import lru_cache
-from typing import Optional
+from typing import Any, Optional
 
 import pandas as pd
 
@@ -40,6 +40,7 @@ from app.datasets.models import DatasetRecord
 from app.datasets.store import DatasetStore, sha256_of
 from app.models.master_intelligence_result import MasterIntelligenceResult
 from app.pipeline.intelligence_pipeline import PipelineExecution, PowerPilotIntelligencePipeline
+from app.pipeline.stage_events import Callback
 
 logger = get_logger("DatasetService")
 
@@ -146,15 +147,24 @@ class DatasetService:
     # -- registration -------------------------------------------------------
 
     def register(
-        self, payload: bytes, filename: str, *, reuse_identical: bool = True
+        self,
+        payload: bytes,
+        filename: str,
+        *,
+        reuse_identical: bool = True,
+        on_stage: Optional[Callback] = None,
+        parsed: Optional[DatasetReadResult] = None,
     ) -> DatasetAnalysis:
         """Validate, analyze and durably register an uploaded CSV.
 
         When ``reuse_identical`` is set and byte-identical content is already
         registered, the existing dataset is returned instead of paying for a
         duplicate pipeline run and a second copy on disk.
+
+        ``on_stage`` receives the pipeline's progress events. ``parsed`` is the result of an earlier
+        ``read_source_csv`` of the same bytes (the streaming endpoint validates before it starts streaming).
         """
-        parsed = self.read_source_csv(payload, filename)
+        parsed = parsed if parsed is not None else self.read_source_csv(payload, filename)
         df = parsed.dataframe
 
         if reuse_identical:
@@ -166,7 +176,7 @@ class DatasetService:
                 )
                 return self.get_analysis(existing.dataset_id)
 
-        execution = self._pipeline.execute(df, dataset_name=filename)
+        execution = self._pipeline.execute(df, dataset_name=filename, on_stage=on_stage)
         result = execution.result
         profile = result.dataset_profile
         quality = result.quality_report
@@ -282,8 +292,14 @@ class DatasetService:
             cleaned_dataframe=execution.cleaned_dataframe,
         )
 
-    def _recompute(self, record: DatasetRecord) -> PipelineExecution:
-        """Re-run the pipeline from the stored CSV after a cache miss."""
+    def _recompute(
+        self,
+        record: DatasetRecord,
+        *,
+        on_stage: Optional[Callback] = None,
+        reuse_cleaning: Optional[tuple[Any, Any, pd.DataFrame]] = None,
+    ) -> PipelineExecution:
+        """Re-run the pipeline from the stored CSV after a cache miss (or a confirmation)."""
         payload = self._store.read_source(record.dataset_id)
         if payload is None:
             raise DatasetNotFoundError(
@@ -304,6 +320,8 @@ class DatasetService:
             column_overrides=record.column_overrides,
             domain_override=record.domain_override,
             kpi_fixes=record.kpi_fixes,
+            on_stage=on_stage,
+            reuse_cleaning=reuse_cleaning,
         )
 
     def confirm(
@@ -311,8 +329,14 @@ class DatasetService:
         dataset_id: str,
         column_overrides: Optional[dict[str, str]] = None,
         domain_override: Optional[str] = None,
+        *,
+        on_stage: Optional[Callback] = None,
+        keep_cleaning: bool = False,
     ) -> DatasetAnalysis:
         """Apply a person's answers about what columns (and the dataset) are, and re-run the analysis with them.
+
+        ``keep_cleaning`` re-uses the first run's Stage 1 (data quality and cleaning), which a person's answers cannot change; ``on_stage`` reports
+        progress. Both are for the streaming endpoint; the plain call re-runs everything as before.
 
         Answers are merged into any given earlier (a new answer for the same column replaces the old one), stored in the
         registry so they survive a restart, and the cached analysis is dropped so nothing computed without them is served.
@@ -331,7 +355,15 @@ class DatasetService:
         merged_domain = domain if domain is not None else record.domain_override
         self._store.set_overrides(dataset_id, merged_columns, merged_domain)
         self._cache.invalidate(dataset_id)
-        return self.get_analysis(dataset_id)
+        if on_stage is None and not keep_cleaning:
+            return self.get_analysis(dataset_id)
+
+        reuse = (analysis.result.quality_report, analysis.result.preparation_report, analysis.cleaned_dataframe) if keep_cleaning else None
+        updated = self.get_record(dataset_id)
+        execution = self._recompute(updated, on_stage=on_stage, reuse_cleaning=reuse)
+        self._cache.put(dataset_id, execution)
+        self._store.touch(dataset_id)
+        return DatasetAnalysis(record=updated, result=execution.result, cleaned_dataframe=execution.cleaned_dataframe)
 
     def set_feedback(self, dataset_id: str, feedback: dict) -> DatasetAnalysis:
         """Store what a person said about KPIs and re-run the analysis with it (the cached one is dropped)."""
