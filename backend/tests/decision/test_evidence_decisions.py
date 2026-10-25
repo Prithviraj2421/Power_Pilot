@@ -120,3 +120,11 @@ def test_every_plugin_gives_the_same_numbers_and_differs_only_in_who_should_look
         report = cls().decide(result.dataset_profile, kpi_report=result.kpi_report, insight_report=None, df=cleaned)
         by_owner[cls.owner] = [(d.action_title, d.description) for d in report.primary_decisions]
     assert len({repr(v) for v in by_owner.values()}) == 1 and len(by_owner) == len(DECISION_ENGINE_REGISTRY)
+
+
+def test_a_correlation_is_not_a_decision_but_a_trend_can_be(run) -> None:
+    """"Look into: Strong Positive Driver: Sales & Profit" says what moves together, not what to do."""
+    _, result, _ = run
+    titles = [d.action_title for d in result.decision_report.primary_decisions]
+    assert not any("Positive Driver" in t or "Negative Driver" in t for t in titles), titles
+    assert any(i.category == "CORRELATION" for i in result.insight_report.insights)  # the finding itself is still reported as an insight

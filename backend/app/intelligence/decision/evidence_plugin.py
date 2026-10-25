@@ -5,7 +5,8 @@ that nothing computed. PowerPilot does not forecast, so it does not state what a
 
 * a KPI that moved by at least ``decision_min_change_pct`` between the latest complete month and the one before;
 * a concentration: the top 20% of a dimension bringing at least ``decision_min_concentration`` of a total;
-* a trend or correlation that already survived the false-discovery correction (an insight), restated with its own statistics.
+* a trend that already survived the false-discovery correction (an insight), restated with its own statistics. A correlation is not a decision:
+  it says what moves together, not what to do.
 
 Urgency and risk are rules on the size of the number, written in each decision's reasoning. With nothing to act on the report says so.
 """
@@ -156,7 +157,7 @@ class EvidenceDecisionPlugin(BaseDecisionPlugin):
         if insight_report is None:
             return []
         rank = {"CRITICAL": 0, "HIGH": 1, "MEDIUM": 2, "LOW": 3}
-        pool = [i for i in getattr(insight_report, "insights", ()) if i.category in ("TREND", "CORRELATION")]
+        pool = [i for i in getattr(insight_report, "insights", ()) if i.category == "TREND"]  # a correlation says what moves together, not what to do
         pool.sort(key=lambda i: rank.get(i.severity, 3))
         return [
             DecisionAction(

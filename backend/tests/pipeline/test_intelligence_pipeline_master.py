@@ -35,7 +35,8 @@ def test_powerpilot_master_intelligence_pipeline_retail() -> None:
     assert result.dashboard_report is not None
     assert len(result.dashboard_report.tabs) >= 2
     assert result.decision_report is not None
-    assert len(result.decision_report.primary_decisions) >= 1
+    # five rows give no month-on-month movement, no concentration and no surviving trend, so there is honestly nothing to decide
+    assert len(result.decision_report.primary_decisions) == 0 and "does not invent" in result.decision_report.executive_decision_summary
     assert all(d.expected_roi == "" and d.confidence is None for d in result.decision_report.primary_decisions)  # nothing invented
 
 
