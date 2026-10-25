@@ -1,5 +1,7 @@
 from typing import Optional
 
+import pandas as pd
+
 from app.common.enums import DatasetDomain
 from app.intelligence.decision.base_decision_plugin import BaseDecisionPlugin
 from app.intelligence.decision.plugins import DECISION_ENGINE_REGISTRY, FallbackDecisionPlugin
@@ -40,6 +42,7 @@ class DecisionEngine:
         relationship_report: Optional[RelationshipReport] = None,
         kpi_report: Optional[KPIReport] = None,
         dashboard_report: Optional[DashboardRecommendationReport] = None,
+        df: Optional[pd.DataFrame] = None,
     ) -> DecisionReport:
         """
         Generate executive decision actions and scenario analysis for a dataset.
@@ -71,9 +74,9 @@ class DecisionEngine:
 
         try:
             return plugin.decide(
-                dataset_profile, business_profile, intelligence_report, insight_report, relationship_report, kpi_report, dashboard_report
+                dataset_profile, business_profile, intelligence_report, insight_report, relationship_report, kpi_report, dashboard_report, df
             )
         except Exception:
             return self._fallback.decide(
-                dataset_profile, business_profile, intelligence_report, insight_report, relationship_report, kpi_report, dashboard_report
+                dataset_profile, business_profile, intelligence_report, insight_report, relationship_report, kpi_report, dashboard_report, df
             )

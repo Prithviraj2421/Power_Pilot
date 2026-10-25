@@ -8,7 +8,8 @@ export interface ScenarioOptionCardProps {
 }
 
 export const ScenarioOptionCard: React.FC<ScenarioOptionCardProps> = ({ scenario }) => {
-  const probPercent = (scenario.probability_of_success * 100).toFixed(0);
+  const hasOdds = scenario.probability_of_success !== null && scenario.probability_of_success !== undefined;
+  const probPercent = hasOdds ? ((scenario.probability_of_success as number) * 100).toFixed(0) : '';
 
   return (
     <Card className="p-5 border-border">
@@ -17,26 +18,26 @@ export const ScenarioOptionCard: React.FC<ScenarioOptionCardProps> = ({ scenario
           <GitBranch className="w-5 h-5 text-purple-400" />
           <h4 className="text-base font-bold text-white">{scenario.scenario_name}</h4>
         </div>
-        <span className="text-xs font-bold text-purple-400 bg-purple-900/30 px-2.5 py-1 rounded-full border border-purple-800/30">
-          {probPercent}% Probability
-        </span>
+        {hasOdds && (
+          <span className="text-xs font-bold text-purple-400 bg-purple-900/30 px-2.5 py-1 rounded-full border border-purple-800/30">
+            {probPercent}% Probability
+          </span>
+        )}
       </div>
 
       <p className="text-xs text-gray-300 mb-4">{scenario.description}</p>
 
-      {/* Probability Progress Bar */}
-      <div className="mb-4">
-        <div className="flex justify-between text-xs text-gray-400 mb-1">
-          <span>Probability of Success</span>
-          <span className="font-semibold text-white">{probPercent}%</span>
+      {hasOdds && (
+        <div className="mb-4">
+          <div className="flex justify-between text-xs text-gray-400 mb-1">
+            <span>Probability of Success</span>
+            <span className="font-semibold text-white">{probPercent}%</span>
+          </div>
+          <div className="w-full bg-surface rounded-full h-2 overflow-hidden">
+            <div className="bg-purple-500 h-full rounded-full transition-all duration-500" style={{ width: `${probPercent}%` }} />
+          </div>
         </div>
-        <div className="w-full bg-surface rounded-full h-2 overflow-hidden">
-          <div
-            className="bg-purple-500 h-full rounded-full transition-all duration-500"
-            style={{ width: `${probPercent}%` }}
-          />
-        </div>
-      </div>
+      )}
 
       <div className="p-3 bg-surface rounded-lg border border-border text-xs mb-3">
         <span className="font-semibold text-gray-400 uppercase tracking-wider block mb-1">

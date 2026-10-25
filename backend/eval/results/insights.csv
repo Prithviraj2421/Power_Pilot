@@ -4,12 +4,12 @@ full,synthetic_finance,2,0,0,0,6,False
 full,synthetic_healthcare,0,0,0,0,6,False
 full,synthetic_hr,1,0,0,0,7,False
 full,synthetic_retail,2,0,0,0,9,False
-full,uci_absenteeism,3,0,0,0,14,False
+full,uci_absenteeism,2,0,0,0,14,False
 full,uci_bank_marketing,1,0,0,0,34,False
 full,uci_bike_sharing,8,0,0,0,10,False
-full,uci_breast_cancer,145,0,0,0,33,False
+full,uci_breast_cancer,145,0,0,0,32,False
 full,uci_credit_default,29,0,0,0,25,False
-full,uci_diabetes_hospitals,0,0,0,0,432,False
+full,uci_diabetes_hospitals,0,0,0,0,425,False
 full,uci_garment_employees,5,0,0,0,13,False
 full,uci_german_credit,1,0,0,0,38,False
 full,uci_hcv,1,0,0,0,26,False
@@ -23,4 +23,4 @@ full,uci_predictive_maintenance,5,0,0,0,11,False
 full,uci_real_estate,7,0,0,0,7,False
 full,uci_sales_weekly,1866,0,0,0,62,False
 full,uci_seoul_bike,7,0,0,0,24,False
-full,uci_wholesale,5,0,0,0,9,False
+full,uci_wholesale,5,0,0,0,8,False

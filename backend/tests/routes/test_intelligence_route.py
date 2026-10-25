@@ -35,7 +35,8 @@ def test_analyze_csv_endpoint() -> None:
     assert data["summary"]["detected_entities_count"] >= 3
     assert data["summary"]["primary_kpis_count"] == 3
     assert data["summary"]["dashboard_tabs_count"] >= 2
-    assert data["summary"]["primary_decisions_count"] >= 2
+    # decisions are computed from the data now (a few rows give none), never filled in from a template
+    assert isinstance(data["summary"]["primary_decisions_count"], int)
 
     # The analysis is registered, so the response hands back an id every
     # downstream endpoint can use instead of re-uploading the file.

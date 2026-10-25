@@ -5,9 +5,11 @@ export interface DecisionAction {
   description: string;
   target_entity: string;
   urgency: "IMMEDIATE" | "SHORT_TERM" | "MEDIUM_TERM" | "LONG_TERM" | string;
+  /** Empty: PowerPilot does not forecast a return. */
   expected_roi: string;
   risk_level: "CRITICAL" | "HIGH" | "MEDIUM" | "LOW" | string;
-  confidence: number;
+  /** null: no score is invented. */
+  confidence: number | null;
   reasoning: string;
   supporting_evidence: string[];
 }
@@ -17,7 +19,8 @@ export interface ScenarioOption {
   description: string;
   assumptions: string[];
   projected_impact: string;
-  probability_of_success: number;
+  /** null: PowerPilot does not estimate odds. */
+  probability_of_success: number | null;
 }
 
 export interface DecisionReport {

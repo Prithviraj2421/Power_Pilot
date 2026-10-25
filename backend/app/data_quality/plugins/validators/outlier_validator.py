@@ -1,5 +1,7 @@
 import numpy as np
 import pandas as pd
+
+from app.intelligence.kpi.additivity import name_says_identifier
 from app.models.data_quality_models import IssueSeverity, QualityIssue
 
 
@@ -13,6 +15,8 @@ class OutlierValidator:
         numeric_cols = df.select_dtypes(include=[np.number]).columns
 
         for col in numeric_cols:
+            if name_says_identifier(str(col)):
+                continue  # an outlier among postal codes or invoice numbers means nothing
             series = df[col].dropna()
             if len(series) < 5:
                 continue

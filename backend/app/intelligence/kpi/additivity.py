@@ -133,6 +133,15 @@ def is_calendar_date(series: pd.Series) -> bool:
     return len(present) > 0 and bool(present.str.contains(_YEAR).mean() >= 0.9)
 
 
+def name_says_identifier(name: str) -> bool:
+    """Whether a column's NAME says it is a label (id, key, code, pincode, phone, invoice no.), by whole words, CamelCase split.
+
+    For the layers that run before the additivity class is known (data quality). "paid_amount" and "width" are not identifiers:
+    ``id`` is matched as a word, never as letters inside another word.
+    """
+    return any(item.klass is Additivity.IDENTIFIER for item in _name_evidence(name))
+
+
 def _has_additive_name(name: str) -> bool:
     """A word in the name that says "an amount": then a handful of whole numbers is a small quantity, not a code."""
     return bool(_tokens_in(name, _ADDITIVE_TOKENS) or _tokens_in(name, _COUNT_WORDS) or _tokens_in(name, _SEMI_ADDITIVE_TOKENS))

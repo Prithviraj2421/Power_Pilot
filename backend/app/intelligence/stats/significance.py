@@ -98,4 +98,11 @@ def testable_columns(names: Sequence[str], profile: object) -> list[str]:
         for c in getattr(profile, "columns", [])
         if c.identifier or str(getattr(c.semantic_type, "value", c.semantic_type)).upper() == "IDENTIFIER"
     }
+    from app.core.config import get_settings
+
+    floor = get_settings().additivity_min_confidence
+    for c in getattr(profile, "columns", []):
+        info = getattr(c, "additivity", None)
+        if info is not None and getattr(info.klass, "value", info.klass) == "identifier" and info.confidence >= floor:
+            flagged.add(c.name)  # a pincode or a phone number: stored as a number, but a label
     return [n for n in names if str(n) not in flagged and not SmartMetricFilter.is_identifier_column(str(n))]

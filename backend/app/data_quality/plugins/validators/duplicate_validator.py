@@ -1,5 +1,10 @@
 import pandas as pd
+
+from app.intelligence.kpi.additivity import name_says_identifier
 from app.models.data_quality_models import IssueSeverity, QualityIssue
+
+# A column that should be a key is nearly unique. One that repeats on most rows (a pincode, a category code) is not a key, so its repeats are not collisions.
+MIN_UNIQUE_SHARE_OF_A_KEY = 0.9
 
 
 class DuplicateValidator:
@@ -32,8 +37,10 @@ class DuplicateValidator:
 
         # Check column-level ID collisions
         for col in df.columns:
-            if "id" in col.lower() or "key" in col.lower() or "code" in col.lower():
+            if name_says_identifier(str(col)):
                 non_null = df[col].dropna()
+                if len(non_null) == 0 or non_null.nunique() / len(non_null) < MIN_UNIQUE_SHARE_OF_A_KEY:
+                    continue
                 dups_in_id = non_null.duplicated().sum()
                 if dups_in_id > 0:
                     pct = (dups_in_id / len(non_null)) * 100

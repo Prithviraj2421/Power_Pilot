@@ -320,7 +320,7 @@ class CopilotEngine:
         )
 
         detailed = tuple(
-            f"{d.action_title} (urgency: {_enum_value(d.urgency)}, expected ROI: {d.expected_roi})"
+            f"{d.action_title} (urgency: {_enum_value(d.urgency)}, risk: {_enum_value(d.risk_level)})"
             for d in decisions
         )
 

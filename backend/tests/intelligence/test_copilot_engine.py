@@ -47,7 +47,8 @@ def test_copilot_engine_management_actions() -> None:
 
     assert isinstance(resp, CopilotResponse)
     assert resp.intent == "MANAGEMENT_ACTION"
-    assert len(resp.recommended_actions) > 0
+    # three rows with no month-on-month movement and no concentration: nothing to act on, and it says so instead of inventing actions
+    assert resp.recommended_actions == () and "produced no strategic actions" in resp.answer
 
 
 def test_copilot_engine_general_qa() -> None:

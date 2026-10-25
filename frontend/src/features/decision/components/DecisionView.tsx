@@ -35,17 +35,23 @@ export const DecisionView: React.FC<DecisionViewProps> = ({ report }) => {
       {/* Decision Actions */}
       <div>
         <h3 className="text-lg font-bold text-white mb-3">Recommended Decision Actions</h3>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {report.primary_decisions.map((dec, idx) => (
-            <DecisionActionCard key={idx} decision={dec} />
-          ))}
-        </div>
+        {report.primary_decisions.length === 0 ? (
+          <p className="text-sm text-gray-400" data-testid="no-decisions">
+            Nothing in this data calls for a decision yet. Decisions here are only ever worked out from your own numbers.
+          </p>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {report.primary_decisions.map((dec, idx) => (
+              <DecisionActionCard key={idx} decision={dec} />
+            ))}
+          </div>
+        )}
       </div>
 
       {/* Scenario Options */}
       {report.scenario_options.length > 0 && (
         <div>
-          <h3 className="text-lg font-bold text-white mb-3">Strategic Scenario Analysis</h3>
+          <h3 className="text-lg font-bold text-white mb-3">What-if (arithmetic on your own numbers, not a forecast)</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {report.scenario_options.map((sc, idx) => (
               <ScenarioOptionCard key={idx} scenario={sc} />

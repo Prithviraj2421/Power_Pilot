@@ -20,7 +20,8 @@ assembles the result (the docstring says "12 stages"; the 12th is the assembly).
 8. InsightEngine: ranked insights and executive summary
 9. RelationshipEngine: keys, hierarchies, semantic links
 10. DashboardEngine: tabs and widgets
-11. DecisionEngine: recommended actions
+11. DecisionEngine: recommended actions, each computed from the data (`decision/evidence.py`: month-on-month KPI movement, concentration of the top 20%, insights
+    that survived the correction); no return, probability, confidence or forecast is ever stated
 12. Assemble `MasterIntelligenceResult` (plus the cleaned DataFrame, used by exports)
 
 ## Engine pattern (`backend/app/intelligence/`)
@@ -94,3 +95,6 @@ CI (`.github/workflows/ci.yml`): backend on Python 3.12 and 3.13, frontend, and 
     re-checked against the card's facts (`explain/rephrase.py`); otherwise the plain card is returned.
 15. An entity detector needs evidence in the column's NAME (whole tokens, CamelCase split via `common/keyword_match.split_camel_case`); being numeric or positive is
     never evidence. Say "unknown" instead of guessing: a wrong guess became 330 false "revenue" columns (2.7% right) and a wrong KPI or confirm question each.
+16. A decision, scenario or recommendation states only numbers computed from the user's data (movement, share, arithmetic what-if); never an ROI, a probability of
+    success, a confidence score or a benchmark that nothing computed. With nothing to act on it says so. Layers that run before the additivity class exists (data quality)
+    recognise labels by `additivity.name_says_identifier` (whole words), never by `"id" in name`.

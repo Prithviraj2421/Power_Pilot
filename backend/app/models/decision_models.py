@@ -14,9 +14,9 @@ class DecisionAction:
     description: str
     target_entity: str
     urgency: str  # 'IMMEDIATE', 'SHORT_TERM', 'MEDIUM_TERM', 'LONG_TERM'
-    expected_roi: str
+    expected_roi: str  # empty: PowerPilot does not forecast a return
     risk_level: str  # 'CRITICAL', 'HIGH', 'MEDIUM', 'LOW'
-    confidence: float
+    confidence: Optional[float]  # None: no score is invented
     reasoning: str
     supporting_evidence: tuple[str, ...] = field(default_factory=tuple)
 
@@ -31,7 +31,7 @@ class ScenarioOption:
     description: str
     assumptions: tuple[str, ...] = field(default_factory=tuple)
     projected_impact: str = ""
-    probability_of_success: float = 0.0
+    probability_of_success: Optional[float] = None  # None: PowerPilot does not estimate odds
 
 
 @dataclass(slots=True, frozen=True)

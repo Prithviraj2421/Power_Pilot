@@ -58,10 +58,10 @@ class HtmlExportBuilder:
         decisions_html = "".join(
             f"""
             <div class="card">
-                <div class="badge badge-success">Confidence: {getattr(d, 'confidence', 0.85) * 100:.0f}%</div>
+                <div class="badge badge-success">Risk: {getattr(d, 'risk_level', '')} &middot; {getattr(d, 'urgency', '')}</div>
                 <h3>{getattr(d, 'action_title', getattr(d, 'title', 'Decision Action'))}</h3>
                 <p>{d.description}</p>
-                <p><strong>Expected ROI:</strong> {getattr(d, 'expected_roi', 'High Impact')}</p>
+                <p><em>{getattr(d, 'reasoning', '')}</em></p>
             </div>
             """
             for d in decisions_list[:4]

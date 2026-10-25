@@ -612,8 +612,7 @@ class PdfExportBuilder:
                     [
                         Paragraph(
                             f"&bull; <b>{dec.action_title}</b> "
-                            f"<font color='#9CA3AF' size='8'>(urgency: {dec.urgency}, "
-                            f"confidence: {dec.confidence * 100:.0f}%, ROI: {dec.expected_roi})</font>",
+                            f"<font color='#9CA3AF' size='8'>(urgency: {dec.urgency}, risk: {dec.risk_level})</font>",
                             st["callout"],
                         ),
                         Paragraph(dec.description, st["body"]),
@@ -626,8 +625,7 @@ class PdfExportBuilder:
             for s in report.scenario_options:
                 story.append(
                     Paragraph(
-                        f"&bull; <b>{s.scenario_name}</b> "
-                        f"(probability of success: {s.probability_of_success * 100:.0f}%): "
+                        f"&bull; <b>{s.scenario_name}</b>: "
                         f"{s.description} — {s.projected_impact}",
                         st["bullet"],
                     )

@@ -266,8 +266,7 @@ def build_facts(result: MasterIntelligenceResult, dataset_name: Optional[str] = 
         decisions = []
         for d in decision_report.primary_decisions[:MAX_ITEMS_PER_SECTION]:
             slug = f"decision.{_slug(d.action_title)}"
-            text = (f"{d.action_title} (urgency {_value(d.urgency)}, expected ROI {d.expected_roi}, "
-                    f"risk {_value(d.risk_level)}): {d.description}")
+            text = (f"{d.action_title} (urgency {_value(d.urgency)}, risk {_value(d.risk_level)}): {d.description}")
             decisions.append(f.tag(text, slug, f"Recommended decision: {d.action_title}"))
         parts.append(_section("RECOMMENDED DECISIONS", decisions))
 

@@ -32,6 +32,7 @@ class BaseDecisionPlugin(ABC):
         relationship_report: Optional[RelationshipReport] = None,
         kpi_report: Optional[KPIReport] = None,
         dashboard_report: Optional[DashboardRecommendationReport] = None,
+        df: Optional[Any] = None,
     ) -> DecisionReport:
         """
         Generate executive decision report for a domain.
@@ -52,6 +53,8 @@ class BaseDecisionPlugin(ABC):
             The KPI report.
         dashboard_report : Optional[DashboardRecommendationReport]
             The dashboard recommendation report.
+        df : Optional[pandas.DataFrame]
+            The cleaned data. Decisions are computed from it; without it there is nothing to compute from.
 
         Returns
         -------

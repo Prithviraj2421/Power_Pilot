@@ -32,13 +32,15 @@ export const DecisionActionCard: React.FC<DecisionActionCardProps> = ({ decision
         <p className="text-sm text-gray-300 mb-4">{decision.description}</p>
 
         <div className="grid grid-cols-2 gap-3 mb-4 text-xs">
-          <div className="p-3 bg-surface rounded-lg border border-border">
-            <span className="text-gray-400 font-medium block mb-1">Expected ROI</span>
-            <span className="text-sm font-bold text-success flex items-center gap-1">
-              <TrendingUp className="w-4 h-4" />
-              {decision.expected_roi}
-            </span>
-          </div>
+          {decision.expected_roi && (
+            <div className="p-3 bg-surface rounded-lg border border-border">
+              <span className="text-gray-400 font-medium block mb-1">Expected ROI</span>
+              <span className="text-sm font-bold text-success flex items-center gap-1">
+                <TrendingUp className="w-4 h-4" />
+                {decision.expected_roi}
+              </span>
+            </div>
+          )}
 
           <div className="p-3 bg-surface rounded-lg border border-border">
             <span className="text-gray-400 font-medium block mb-1">Risk Level</span>
@@ -57,9 +59,21 @@ export const DecisionActionCard: React.FC<DecisionActionCardProps> = ({ decision
         </div>
       </div>
 
-      <div className="pt-3 border-t border-border flex items-center justify-between text-xs text-gray-400">
-        <span>Confidence Score:</span>
-        <span className="font-semibold text-white">{(decision.confidence * 100).toFixed(0)}%</span>
+      <div className="pt-3 border-t border-border space-y-2 text-xs text-gray-400" data-testid="decision-basis">
+        {decision.reasoning && <p>{decision.reasoning}</p>}
+        {decision.supporting_evidence.length > 0 && (
+          <ul className="list-disc pl-4 text-gray-300">
+            {decision.supporting_evidence.map((line) => (
+              <li key={line}>{line}</li>
+            ))}
+          </ul>
+        )}
+        {decision.confidence !== null && decision.confidence !== undefined && (
+          <div className="flex items-center justify-between">
+            <span>Confidence Score:</span>
+            <span className="font-semibold text-white">{(decision.confidence * 100).toFixed(0)}%</span>
+          </div>
+        )}
       </div>
     </Card>
   );

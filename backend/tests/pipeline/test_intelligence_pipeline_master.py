@@ -35,7 +35,8 @@ def test_powerpilot_master_intelligence_pipeline_retail() -> None:
     assert result.dashboard_report is not None
     assert len(result.dashboard_report.tabs) >= 2
     assert result.decision_report is not None
-    assert len(result.decision_report.primary_decisions) >= 2
+    assert len(result.decision_report.primary_decisions) >= 1
+    assert all(d.expected_roi == "" and d.confidence is None for d in result.decision_report.primary_decisions)  # nothing invented
 
 
 def test_powerpilot_master_intelligence_pipeline_finance() -> None:

@@ -56,7 +56,7 @@ A claim is a CORRELATION or TREND insight. On a shuffled copy every such claim i
 
 | datasets | mean relationship claims, real data | mean claims, null data | share of datasets with any false claim |
 |---|---|---|---|
-| 25 | 84.160 | 0.000 | 0.0% |
+| 25 | 84.120 | 0.000 | 0.0% |
 
 ## Copilot grounding
 
@@ -83,9 +83,9 @@ Pooled over cells. A planted mistake is detected when its cell is reported NOT_R
 
 | system | runs | mean | median | max |
 |---|---|---|---|---|
-| pipeline:full | 25 | 2.67 | 1.77 | 12.33 |
-| pipeline:no_kpi_verifier | 25 | 2.56 | 1.79 | 12.38 |
-| pipeline:no_sensibility_gate | 25 | 1.58 | 0.53 | 11.92 |
-| reverse:full | 24 | 0.32 | 0.13 | 2.05 |
-| reverse:no_reverse_consistency | 24 | 0.31 | 0.13 | 2.07 |
-| reverse:no_reverse_gate | 24 | 0.27 | 0.09 | 1.87 |
+| pipeline:full | 25 | 4.02 | 2.31 | 18.59 |
+| pipeline:no_kpi_verifier | 25 | 3.82 | 1.99 | 20.59 |
+| pipeline:no_sensibility_gate | 25 | 2.21 | 0.97 | 16.69 |
+| reverse:full | 24 | 0.57 | 0.31 | 3.52 |
+| reverse:no_reverse_consistency | 24 | 0.51 | 0.28 | 3.17 |
+| reverse:no_reverse_gate | 24 | 0.45 | 0.17 | 3.21 |

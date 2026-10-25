@@ -175,6 +175,7 @@ class PowerPilotIntelligencePipeline:
             relationship_report=relationship_report,
             kpi_report=kpi_report,
             dashboard_report=dashboard_report,
+            df=cleaned_df,
         )
 
         logger.info(f"Successfully completed master pipeline execution for '{dataset_name}'")

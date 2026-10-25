@@ -27,7 +27,9 @@ class OutliersPlugin(BaseDataIntelligencePlugin):
         """
         reports = []
 
-        numeric_cols = df.select_dtypes(include=["number"]).columns
+        from app.intelligence.stats.significance import testable_columns
+
+        numeric_cols = testable_columns(df.select_dtypes(include=["number"]).columns.tolist(), dataset_profile)
 
         for col in numeric_cols:
             series = df[col].dropna()
