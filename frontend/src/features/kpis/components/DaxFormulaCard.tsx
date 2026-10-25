@@ -5,7 +5,7 @@ import { Badge } from '../../../components/ui/Badge';
 import { Copy, Check, Code, ShieldCheck, MessageCircleQuestion } from 'lucide-react';
 import { KpiValue } from './KpiValue';
 import { useAnalysisStore } from '../../../store/useAnalysisStore';
-import { ExplainPanel } from './ExplainPanel';
+import { useExplainStore } from '../../../store/useExplainStore';
 
 export interface DaxFormulaCardProps {
   kpi: KPIRecommendation;
@@ -13,7 +13,7 @@ export interface DaxFormulaCardProps {
 
 export const DaxFormulaCard: React.FC<DaxFormulaCardProps> = ({ kpi }) => {
   const [copied, setCopied] = useState(false);
-  const [explaining, setExplaining] = useState(false);
+  const openExplain = useExplainStore((state) => state.open);
   const datasetId = useAnalysisStore((state) => state.datasetId);
   const hasValue = typeof kpi.computed_value === 'number' && Number.isFinite(kpi.computed_value);
 
@@ -80,17 +80,15 @@ export const DaxFormulaCard: React.FC<DaxFormulaCardProps> = ({ kpi }) => {
       </div>
 
       {datasetId && kpi.verified && (
-        <div className="pt-3 space-y-3">
+        <div className="pt-3">
           <button
             type="button"
-            onClick={() => setExplaining((open) => !open)}
-            aria-expanded={explaining}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:underline"
+            onClick={() => openExplain(kpi.name)}
+            className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-primary hover:underline"
           >
             <MessageCircleQuestion className="w-3.5 h-3.5" aria-hidden />
-            {explaining ? 'Hide explanation' : 'Explain'}
+            Explain
           </button>
-          {explaining && <ExplainPanel datasetId={datasetId} kpiName={kpi.name} />}
         </div>
       )}
     </Card>

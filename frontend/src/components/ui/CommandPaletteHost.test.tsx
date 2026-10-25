@@ -52,8 +52,17 @@ describe('command palette', () => {
   it('moves with the arrow keys', async () => {
     setup('/');
     await userEvent.keyboard('{Control>}k{/Control}');
-    await userEvent.keyboard('{ArrowDown}{ArrowDown}{Enter}');
+    await userEvent.keyboard('{ArrowDown}{ArrowDown}{ArrowDown}{Enter}');
     expect(useAppStore.getState().activeTab).toBe('insights');
+  });
+
+  it('opens the copilot tab from the command menu', async () => {
+    setup('/');
+    await userEvent.keyboard('{Control>}k{/Control}');
+    await userEvent.keyboard('ask');
+    await userEvent.keyboard('{Enter}');
+    expect(screen.getByTestId('where')).toHaveTextContent('/workspace');
+    expect(useAppStore.getState().activeTab).toBe('copilot');
   });
 
   it('can switch the theme', async () => {

@@ -172,8 +172,8 @@ describe('CopilotView', () => {
     loadDataset();
     render(<CopilotView />);
 
-    expect(screen.getByText('A · 91.7%')).toBeInTheDocument();
-    expect(screen.getByText('60 × 11')).toBeInTheDocument();
+    expect(screen.getByText('91.7%').closest('span.inline-flex')?.parentElement).toHaveTextContent('A · 91.7%');
+    expect(screen.getByText('Shape:').parentElement).toHaveTextContent(/60\s*×\s*11/);
     // The old sidebar fell back to literal '95.8' and 'RETAIL' when data was absent.
     expect(screen.queryByText('95.8%')).not.toBeInTheDocument();
   });
@@ -186,6 +186,23 @@ describe('CopilotView', () => {
     await userEvent.click(screen.getByRole('button', { name: /Send/ }));
 
     expect(await screen.findByText(/every figure verified against it/)).toBeInTheDocument();
+    expect(screen.getByTestId('answer-source')).toHaveTextContent('answered by: AI (verified)');
+  });
+
+  it('badges a rules answer as such', async () => {
+    vi.mocked(CopilotService.askCopilot).mockResolvedValue({ ...answer, source: 'rules' as const, fallback_reason: null });
+    loadDataset();
+    render(<CopilotView />);
+
+    await userEvent.click(screen.getByRole('button', { name: 'What are my key KPIs?' }));
+
+    expect(await screen.findByTestId('answer-source')).toHaveTextContent('answered by: rules');
+  });
+
+  it('puts the cursor in the question box, so opening this tab from the command menu is ready to type', () => {
+    loadDataset();
+    render(<CopilotView />);
+    expect(screen.getByLabelText('Ask the copilot')).toHaveFocus();
   });
 
   it('surfaces why the language model was skipped', async () => {

@@ -21,6 +21,7 @@ from app.common.date_parse import parse_dates_robust
 from app.common.enums import PhysicalType
 from app.intelligence.kpi.additivity import Additivity, is_calendar_date
 from app.intelligence.kpi.column_resolver import ColumnResolver
+from app.intelligence.kpi.value_kind import is_money_column
 from app.models.dashboard_models import WidgetConfig
 from app.models.dataset_profile import DatasetProfile
 
@@ -110,6 +111,8 @@ def build_series(widget: WidgetConfig, profile: DatasetProfile, df: pd.DataFrame
         "metric": metric,
         "dimension": dimension,
         "aggregate": aggregate,
+        # how the values are written: a count of different things, money (sum, average or latest of an amount), or a plain number
+        "value_kind": "count" if distinct else ("money" if is_money_column([e.to_dict() for e in info.evidence]) else "number"),
         "aggregate_text": f"{verb} {metric} by {dimension}" if distinct else f"{verb} of {metric} by {dimension}" + (" (by month)" if grain == "month" else ""),
         "grain": grain,
         "points": points,

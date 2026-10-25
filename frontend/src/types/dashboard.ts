@@ -29,3 +29,25 @@ export interface DashboardRecommendationReport {
   global_filters: string[];
   time_intelligence_dimensions: string[];
 }
+
+/** The values behind a recommended chart, computed by the server from the cleaned data. A refused or unavailable series has a reason and no points. */
+export interface WidgetSeries {
+  status: 'ok' | 'refused' | 'unavailable' | 'unsupported';
+  widget_id: string;
+  title: string;
+  reason?: string;
+  chart_type?: string;
+  metric?: string;
+  dimension?: string;
+  /** sum | mean | last | distinct */
+  aggregate?: string;
+  /** "Sum of Sales by Category": what the chart shows, in words. */
+  aggregate_text?: string;
+  value_kind?: 'money' | 'count' | 'number';
+  grain?: 'month' | 'category';
+  points?: { label: string; value: number; rows: number }[];
+  rows_used?: number;
+  rows_total?: number;
+  groups_total?: number;
+  groups_shown?: number;
+}

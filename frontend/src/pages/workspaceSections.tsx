@@ -1,5 +1,5 @@
 import React from 'react';
-import { LayoutDashboard, Lightbulb, Code, Network, Target, Monitor, Sparkles, ShieldCheck, Download, FileSearch } from 'lucide-react';
+import { LayoutGrid, LayoutDashboard, Lightbulb, Code, Network, Target, Monitor, Sparkles, ShieldCheck, Download, FileSearch } from 'lucide-react';
 
 export interface WorkspaceSection {
   id: string;
@@ -9,6 +9,7 @@ export interface WorkspaceSection {
 
 /** The workspace's tabs, in order. One list, used by the tab bar and by the command palette so they cannot drift apart. */
 export const WORKSPACE_SECTIONS: readonly WorkspaceSection[] = [
+  { id: 'overview', label: 'Overview', icon: <LayoutGrid /> },
   { id: 'quality', label: 'Data Quality', icon: <ShieldCheck /> },
   { id: 'dashboard', label: 'Executive Dashboard', icon: <LayoutDashboard /> },
   { id: 'insights', label: 'Executive Insights', icon: <Lightbulb /> },

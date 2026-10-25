@@ -36,7 +36,7 @@ export const TabDashboardView: React.FC<TabDashboardViewProps> = ({ tab, primary
 
         <div className="flex items-center gap-2 text-xs text-derived font-semibold bg-derived/10 px-3 py-1.5 rounded-xl border border-derived/30">
           <Sparkles className="w-3.5 h-3.5" />
-          <span>Chosen from your columns</span>
+          <span>Computed from your cleaned data</span>
         </div>
       </div>
 

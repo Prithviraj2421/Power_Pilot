@@ -1,6 +1,6 @@
 import { apiClient } from '../api/apiClient';
 import { API_ENDPOINTS } from '../api/endpoints';
-import type { ExplainCard, ExplainLanguage, FixResponse, SpotCheckAnswer, SpotCheckResponse } from '../types';
+import type { KpiRowsPage, ExplainCard, ExplainLanguage, FixResponse, SpotCheckAnswer, SpotCheckResponse } from '../types';
 
 /** What the server calls a KPI inside one dataset: a slug of its name (the same one its Power BI id is made from). */
 export const kpiKey = (name: string): string => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
@@ -12,6 +12,12 @@ export class KpiExplainService {
       params: { lang },
     });
     return response.data.card;
+  }
+
+  /** A page of the owner's own rows that went into the KPI. */
+  public static async rows(datasetId: string, kpiName: string, offset = 0, limit = 25): Promise<KpiRowsPage> {
+    const response = await apiClient.get<KpiRowsPage>(API_ENDPOINTS.DATASETS.KPI_ROWS(datasetId, kpiKey(kpiName)), { params: { offset, limit } });
+    return response.data;
   }
 
   /** The owner's verdict on the check-it-yourself fact. On "no" the server lists the columns each role could use instead. */

@@ -47,6 +47,12 @@ export function formatNumber(value: number | null | undefined, options: FormatOp
   return `${sign}${text}`;
 }
 
+/** A short form for chart axes: 12K, 3.4M (or 12K, 3.4L, 2.1Cr when the currency is INR). Exact values are always shown in tooltips and tables. */
+export function formatCompact(value: number, currency?: string | null): string {
+  if (!Number.isFinite(value)) return '';
+  return new Intl.NumberFormat(localeFor(currency), { notation: 'compact', maximumFractionDigits: 1 }).format(value);
+}
+
 /** Maps the server's `value_kind` to a unit. */
 export function unitForKind(kind: string | undefined | null): NumberUnit {
   if (kind === 'money') return 'currency';

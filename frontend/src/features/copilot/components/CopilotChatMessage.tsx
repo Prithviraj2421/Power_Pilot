@@ -1,6 +1,8 @@
-import React from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Sparkles, User, CheckCircle2, AlertCircle, ShieldCheck } from 'lucide-react';
 import { Badge } from '../../../components/ui/Badge';
+import { VerifiedNumber } from '../../../components/ui/VerifiedNumber';
+import { useReducedMotion } from '../../../hooks/useReducedMotion';
 import { cn } from '../../../utils/cn';
 import type { CopilotCitation } from '../../../services/copilotService';
 import { formatFactValue, segmentAnswer } from './citations';
@@ -19,7 +21,71 @@ export interface ChatMessage {
   fallbackReason?: string | null;
   /** Cited figures in `content`, for hover provenance. */
   citations?: CopilotCitation[];
+  /** Reveal the answer word by word. It is only ever the already-verified answer: the server checks every number before anything is shown. */
+  reveal?: boolean;
 }
+
+type Part = ReturnType<typeof segmentAnswer>[number];
+
+/** The words of the answer, in order, with each cited figure as one piece, so a reveal never cuts a number in half. */
+function pieces(parts: Part[]): Part[] {
+  return parts.flatMap((part): Part[] => ('citation' in part ? [part] : part.text.split(/(\s+)/).filter(Boolean).map((text) => ({ text }))));
+}
+
+/** How many pieces to show: all of them at once (or under reduced motion), else one step at a time until done. */
+function useRevealed(total: number, enabled: boolean): number {
+  const reduced = useReducedMotion();
+  const instant = !enabled || reduced;
+  const [shown, setShown] = useState(instant ? total : 0);
+  useEffect(() => {
+    if (instant) {
+      setShown(total);
+      return;
+    }
+    const step = Math.max(1, Math.ceil(total / 70));
+    const timer = setInterval(() => setShown((n) => (n + step >= total ? (clearInterval(timer), total) : n + step)), 28);
+    return () => clearInterval(timer);
+  }, [instant, total]);
+  return shown;
+}
+
+const Citation: React.FC<{ part: Part & { citation: CopilotCitation } }> = ({ part }) => (
+  <span data-testid="citation" data-fact-id={part.citation.fact_id}>
+    <VerifiedNumber
+      text={part.text}
+      value={part.citation.value}
+      status="verified"
+      size="inline"
+      animate={false}
+      label={part.citation.label}
+      provenance={{
+        question: part.citation.label,
+        notes: [`Recorded value: ${formatFactValue(part.citation)}`, 'The number was written by the AI, then checked by the server against this recorded fact: its value, unit and meaning.'],
+      }}
+    />
+  </span>
+);
+
+/** The answer text. While it is being revealed the moving text is hidden from assistive tech and the whole answer is read instead. */
+const Answer: React.FC<{ content: string; citations?: CopilotCitation[]; reveal: boolean }> = ({ content, citations, reveal }) => {
+  const parts = useMemo(() => segmentAnswer(content, citations), [content, citations]);
+  const all = useMemo(() => pieces(parts), [parts]);
+  const shown = useRevealed(all.length, reveal);
+  const revealing = reveal && shown < all.length;
+
+  const render = (list: Part[], plainCitations: boolean) =>
+    list.map((part, index) =>
+      'citation' in part && !plainCitations ? <Citation key={index} part={part as Part & { citation: CopilotCitation }} /> : <React.Fragment key={index}>{part.text}</React.Fragment>
+    );
+
+  if (!revealing) return <>{render(parts, false)}</>;
+  return (
+    <>
+      <span aria-hidden="true">{render(all.slice(0, shown), true)}</span>
+      <span className="sr-only">{content}</span>
+    </>
+  );
+};
 
 export const CopilotChatMessage: React.FC<{
   message: ChatMessage;
@@ -51,36 +117,15 @@ export const CopilotChatMessage: React.FC<{
         </div>
 
         <p className="text-sm text-fg leading-relaxed">
-          {segmentAnswer(message.content, isUser ? [] : message.citations).map((part, index) =>
-            'citation' in part ? (
-              <span
-                key={index}
-                tabIndex={0}
-                data-testid="citation"
-                data-fact-id={part.citation.fact_id}
-                aria-label={`${part.text}: ${part.citation.label} = ${formatFactValue(part.citation)}`}
-                className="group relative cursor-help underline decoration-dotted decoration-primary underline-offset-4 focus:outline-none focus:ring-1 focus:ring-primary rounded-sm"
-              >
-                {part.text}
-                <span
-                  role="tooltip"
-                  className="pointer-events-none absolute left-0 top-full z-20 mt-1 hidden w-max max-w-xs rounded-lg border border-border bg-surface px-3 py-2 text-left text-[11px] leading-snug text-fg shadow-glass group-hover:block group-focus:block"
-                >
-                  <span className="block font-semibold text-fg">{part.citation.label}</span>
-                  <span className="block font-mono">{formatFactValue(part.citation)}</span>
-                </span>
-              </span>
-            ) : (
-              <React.Fragment key={index}>{part.text}</React.Fragment>
-            )
-          )}
+          <Answer content={message.content} citations={isUser ? [] : message.citations} reveal={!isUser && !!message.reveal} />
         </p>
 
-        {/* Provenance. A reader should never have to guess whether an answer was
-            generated or composed from the analysis directly. */}
+        {/* Who answered. A reader should never have to guess whether an answer was generated or composed from the analysis directly. */}
         {!isUser && message.source && (
-          <div className="flex items-start gap-2 text-[11px] text-fg-subtle">
-            <ShieldCheck className="w-3.5 h-3.5 mt-px shrink-0 text-fg-subtle" />
+          <div className="flex flex-wrap items-center gap-2 text-[11px] text-fg-subtle" data-testid="answer-source">
+            <Badge variant={message.source === 'llm' ? 'primary' : 'derived'} showDot={false}>
+              {message.source === 'llm' ? 'answered by: AI (verified)' : 'answered by: rules'}
+            </Badge>
             <span>
               {message.source === 'llm'
                 ? 'Generated from this dataset’s analysis; every figure verified against it.'
@@ -127,7 +172,7 @@ export const CopilotChatMessage: React.FC<{
               <button
                 key={idx}
                 onClick={() => onFollowupClick && onFollowupClick(fup)}
-                className="text-xs text-primary hover:underline bg-primary-muted px-2.5 py-1 rounded-full border border-primary/20"
+                className="text-xs text-primary hover:underline bg-primary-muted px-2.5 py-1 rounded-full border border-primary/20 cursor-pointer"
               >
                 {fup}
               </button>

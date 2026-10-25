@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AlertCircle, Bot, Database, Send, Sparkles } from 'lucide-react';
 import { Card } from '../../../components/ui/Card';
+import { VerifiedNumber } from '../../../components/ui/VerifiedNumber';
 import { Button } from '../../../components/ui/Button';
 import { Badge } from '../../../components/ui/Badge';
 import { EmptyState } from '../../../components/ui/EmptyState';
@@ -108,6 +109,7 @@ export const CopilotView: React.FC = () => {
           content: response.answer,
           intent: response.intent,
           source: response.source,
+          reveal: true,
           fallbackReason: response.fallback_reason,
           citations: response.citations ?? [],
           evidence: response.evidence,
@@ -143,7 +145,7 @@ export const CopilotView: React.FC = () => {
     <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 max-w-7xl mx-auto">
       {/* Conversation */}
       <div className="lg:col-span-3 space-y-4">
-        <Card glass className="p-6 min-h-[500px] flex flex-col justify-between">
+        <Card className="p-6 min-h-[500px] flex flex-col justify-between">
           <div className="overflow-y-auto max-h-[560px] pr-2">
             {visibleMessages.map((message) => (
               <CopilotChatMessage
@@ -198,6 +200,8 @@ export const CopilotView: React.FC = () => {
                 value={inputQuery}
                 onChange={(event) => setInputQuery(event.target.value)}
                 disabled={isAsking}
+                autoFocus
+                aria-label="Ask the copilot"
                 placeholder="Ask about data quality, KPIs, relationships, or recommended actions…"
                 className="flex-1 bg-surface border border-border rounded-xl px-4 py-3 text-sm text-fg focus:outline-none focus:ring-2 focus:ring-primary/50 disabled:opacity-60"
               />
@@ -216,7 +220,7 @@ export const CopilotView: React.FC = () => {
 
       {/* Grounding panel — real values only, no placeholder fallbacks */}
       <div className="space-y-4">
-        <Card glass className="p-5">
+        <Card className="p-5">
           <h4 className="text-xs font-bold text-fg-muted uppercase tracking-wider mb-3 flex items-center gap-2">
             <Database className="w-4 h-4 text-primary" />
             <span>Grounded In</span>
@@ -240,8 +244,8 @@ export const CopilotView: React.FC = () => {
             {quality && (
               <div className="flex items-center justify-between text-fg-2">
                 <span>Quality:</span>
-                <Badge variant="success" size="sm">
-                  {quality.grade} · {quality.overall_score.toFixed(1)}%
+                <Badge variant="derived" size="sm" showDot={false}>
+                  {quality.grade} · <VerifiedNumber value={quality.overall_score} unit="percent" decimals={1} size="sm" animate={false} status="derived" label="Data quality score" />
                 </Badge>
               </div>
             )}
@@ -249,13 +253,13 @@ export const CopilotView: React.FC = () => {
             <div className="flex items-center justify-between text-fg-2">
               <span>Shape:</span>
               <span className="font-mono text-fg">
-                {profile.total_rows} × {profile.total_columns}
+                <VerifiedNumber value={profile.total_rows} unit="count" size="sm" animate={false} status="derived" label="Rows" /> × <VerifiedNumber value={profile.total_columns} unit="count" size="sm" animate={false} status="derived" label="Columns" />
               </span>
             </div>
           </div>
         </Card>
 
-        <Card glass className="p-5">
+        <Card className="p-5">
           <h4 className="text-xs font-bold text-fg-muted uppercase tracking-wider mb-2 flex items-center gap-2">
             <Sparkles className="w-4 h-4 text-primary" />
             <span>How this works</span>

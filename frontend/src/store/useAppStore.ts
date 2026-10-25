@@ -25,7 +25,7 @@ export const useAppStore = create<AppState>((set) => ({
   toggleSidebar: () => set((state) => ({ sidebarCollapsed: !state.sidebarCollapsed })),
   setSidebarCollapsed: (collapsed) => set({ sidebarCollapsed: collapsed }),
 
-  activeTab: 'dashboard',
+  activeTab: 'overview',
   setActiveTab: (tab) => set({ activeTab: tab }),
 
   toasts: [],

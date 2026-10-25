@@ -63,6 +63,11 @@ assembles the result (the docstring says "12 stages"; the 12th is the assembly).
   currency from `dataset_profile.metadata.currency`, never assumed). The landing's numbers and stage names are generated into `src/data/siteStats.json` by
   `backend/scripts/export_site_stats.py` (a test fails if it is edited or stale). 3D lives only in `src/three/`, lazy, behind `qualityTier()`; dashboard charts draw
   no values until the backend computes a series (they used to draw invented ones).
+  Live progress: `execute(on_stage=...)` emits `StageEvent`s (`pipeline/stage_events.py`: summaries and facts computed from each stage's own output) and
+  `POST /datasets/stream` / `POST /datasets/{id}/confirm/stream` stream them as SSE (the stream is the response; `datasets/streaming.py`); the confirm re-run keeps
+  Stage 1 (`reuse_cleaning`). The pipeline view, the confirm step and the upload hook read them with `services/analysisStream.ts` + `hooks/usePipelineStream.ts`.
+  Chart values come from `GET /datasets/{id}/widgets/{widget_id}/series` (`intelligence/dashboard/series.py`: sum / average / latest value / distinct count by additivity).
+  The KPI explanation is one slide-over (`useExplainStore` + `ExplainSlideOver`) opened from KPI cards and overview tiles.
 - `export_center/` (xlsx/pdf/docx/html), `services/powerbi_export_service.py` with `common/powerbi_names.py`
   (one table-name and DAX-escaping rule for measures, model and M script), `intelligence/llm/` (fact sheet with a
   stable id and meaning per number + citation verifier: every number the model writes must carry its fact id and match that fact's

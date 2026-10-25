@@ -19,12 +19,15 @@ def value_kind(expr: Expr, trace_additivity: tuple[dict, ...]) -> str:
     info = {a["column"]: a for a in trace_additivity}
     columns = [m.column for m in measures if m.column]
     for column in columns:
-        evidence = info.get(column, {}).get("evidence", [])
-        if any(
-            (e["kind"] == "entity" and str(e["params"].get("entity")) in _MONEY_ENTITIES)
-            or (e["kind"] in ("name_additive", "name_non_additive") and _MONEY_WORDS & set(e["params"].get("words", ())))
-            for e in evidence
-        ):
-            continue
-        return "number"
+        if not is_money_column(info.get(column, {}).get("evidence", [])):
+            return "number"
     return "money" if columns else "number"
+
+
+def is_money_column(evidence: list[dict]) -> bool:
+    """Whether a column's additivity evidence says it holds money: detected as revenue, cost or profit, or named like it."""
+    return any(
+        (e["kind"] == "entity" and str(e["params"].get("entity")) in _MONEY_ENTITIES)
+        or (e["kind"] in ("name_additive", "name_non_additive") and _MONEY_WORDS & set(e["params"].get("words", ())))
+        for e in evidence
+    )

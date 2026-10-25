@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
-import { render, screen, within } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { act, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { CopilotChatMessage, type ChatMessage } from './CopilotChatMessage';
 import { formatFactValue, segmentAnswer } from './citations';
@@ -17,13 +17,16 @@ describe('CopilotChatMessage citations', () => {
 
     const figures = screen.getAllByTestId('citation');
     expect(figures.map((f) => f.getAttribute('data-fact-id'))).toEqual(['F2', 'F3']);
-    expect(figures[0]).toHaveClass('underline');
+    expect(within(figures[0]).getByText('$2.30M')).toHaveClass('underline');
 
-    await userEvent.hover(figures[0]);
+    await userEvent.hover(within(figures[0]).getByText('$2.30M'));
     const tip = within(figures[0]).getByRole('tooltip');
     expect(tip).toHaveTextContent('Total Sales Revenue (KPI value)');
     expect(tip).toHaveTextContent('$2,297,200.86');
-    expect(figures[1]).toHaveAccessibleName('91.7%: Overall data quality score = 91.66%');
+    expect(tip).toHaveTextContent(/checked by the server against this recorded fact/);
+    expect(within(figures[1]).getByLabelText('Overall data quality score: 91.7%, verified')).toBeInTheDocument();
+    // the figure is shown as the answer wrote it, not re-formatted
+    expect(figures[0]).toHaveTextContent('$2.30M');
   });
 
   it('keeps the sentence readable around the figures', () => {
@@ -70,5 +73,46 @@ describe('segmentAnswer and formatFactValue', () => {
     expect(formatFactValue({ value: 9994, unit: 'count' })).toBe('9,994');
     expect(formatFactValue({ value: -0.81, unit: 'coefficient' })).toBe('-0.81');
     expect(formatFactValue({ value: 1234.5, unit: 'currency' })).toBe('$1,234.50');
+  });
+});
+
+describe('the reveal', () => {
+  beforeEach(() => vi.useFakeTimers());
+  afterEach(() => vi.useRealTimers());
+
+  it('shows the answer word by word, never cuts a cited figure, and ends on the whole verified answer', () => {
+    render(<CopilotChatMessage message={assistant({ citations: [revenue, quality], reveal: true })} />);
+
+    expect(screen.queryByTestId('citation')).not.toBeInTheDocument(); // nothing shown yet
+    expect(screen.getByText(content, { selector: '.sr-only' })).toBeInTheDocument(); // a screen reader gets the whole answer at once
+
+    act(() => {
+      vi.advanceTimersByTime(28 * 3);
+    });
+    const partial = document.querySelector('p span[aria-hidden="true"]')?.textContent ?? '';
+    expect(partial.length).toBeGreaterThan(0);
+    expect(content.startsWith(partial)).toBe(true);
+    expect(partial).not.toBe(content);
+
+    act(() => {
+      vi.advanceTimersByTime(28 * 40);
+    });
+    expect(screen.getAllByTestId('citation')).toHaveLength(2);
+    expect(document.querySelector('p span[aria-hidden="true"]')).toBeNull();
+  });
+
+  it('shows everything at once when it is not asked to reveal, and under reduced motion', () => {
+    const { unmount } = render(<CopilotChatMessage message={assistant({ citations: [revenue], reveal: false })} />);
+    expect(screen.getAllByTestId('citation')).toHaveLength(1);
+    unmount();
+
+    const original = window.matchMedia;
+    window.matchMedia = ((query: string) => ({ matches: query.includes('reduce'), media: query, addEventListener: () => {}, removeEventListener: () => {} })) as unknown as typeof window.matchMedia;
+    try {
+      render(<CopilotChatMessage message={assistant({ citations: [revenue], reveal: true })} />);
+      expect(screen.getAllByTestId('citation')).toHaveLength(1);
+    } finally {
+      window.matchMedia = original;
+    }
   });
 });

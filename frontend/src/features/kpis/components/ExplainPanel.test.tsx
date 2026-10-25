@@ -1,15 +1,17 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { render, screen, waitFor, within } from '@testing-library/react';
+import { act, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { ExplainPanel } from './ExplainPanel';
 import { DaxFormulaCard } from './DaxFormulaCard';
+import { ExplainSlideOver } from './ExplainSlideOver';
+import { useExplainStore } from '../../../store/useExplainStore';
 import { KpiExplainService, kpiKey } from '../../../services/kpiExplainService';
 import { useAnalysisStore } from '../../../store/useAnalysisStore';
 import type { ExplainCard, KPIRecommendation, MasterIntelligenceResult } from '../../../types';
 
 vi.mock('../../../services/kpiExplainService', async (importOriginal) => {
   const original = await importOriginal<typeof import('../../../services/kpiExplainService')>();
-  return { ...original, KpiExplainService: { explain: vi.fn(), spotCheck: vi.fn(), fix: vi.fn() } };
+  return { ...original, KpiExplainService: { explain: vi.fn(), spotCheck: vi.fn(), fix: vi.fn(), rows: vi.fn() } };
 });
 const service = vi.mocked(KpiExplainService);
 
@@ -53,6 +55,7 @@ const fixedResult = { dataset_profile: { dataset_name: 'shop.csv', columns: [] }
 beforeEach(() => {
   vi.clearAllMocks();
   service.explain.mockResolvedValue(card);
+  useExplainStore.setState({ kpiName: null });
   useAnalysisStore.setState({ status: 'success', datasetId: 'd1', currentDatasetName: 'shop.csv', intelligenceResult: null, datasetRecord: null, errorMessage: null });
 });
 
@@ -70,7 +73,7 @@ describe('ExplainPanel', () => {
     expect(screen.getByText('Nothing was left out: every row counted.')).toBeInTheDocument();
     expect(screen.getByText(/Does ₹3,48,106 sound right/)).toBeInTheDocument();
     expect(screen.getByText('High')).toBeInTheDocument();
-    expect(within(screen.getByTestId('explain-technical')).getByText("SUM('shop'[amount])")).toBeInTheDocument();
+    expect(screen.getByTestId('explain-technical')).toHaveTextContent("SUM('shop'[amount])");
     expect(service.explain).toHaveBeenCalledWith('d1', 'Total Sales Revenue', 'en');
   });
 
@@ -183,16 +186,19 @@ describe('the Explain button on the KPI card', () => {
     formula: "SUM('shop'[amount])", computed_value: 10, verified: true, verification_note: 'ok',
   };
 
-  it('opens and closes the explanation for a verified KPI of the open dataset', async () => {
+  it('opens the explanation for a verified KPI of the open dataset', async () => {
     const user = userEvent.setup();
-    render(<DaxFormulaCard kpi={kpi} />);
+    render(
+      <>
+        <DaxFormulaCard kpi={kpi} />
+        <ExplainSlideOver />
+      </>
+    );
 
     await user.click(screen.getByRole('button', { name: 'Explain' }));
     expect(await screen.findByTestId('explain-panel')).toBeInTheDocument();
+    expect(screen.getByRole('dialog', { name: 'How Total Sales Revenue was worked out' })).toBeInTheDocument();
     expect(service.explain).toHaveBeenCalledWith('d1', 'Total Sales Revenue', 'en');
-
-    await user.click(screen.getByRole('button', { name: 'Hide explanation' }));
-    expect(screen.queryByTestId('explain-panel')).not.toBeInTheDocument();
   });
 
   it('is not offered without an open dataset or for a KPI that is not verified', () => {
@@ -223,16 +229,180 @@ describe('KpiStudioView', () => {
       primary_kpis: names.map(make), secondary_kpis: [], all_kpis: names.map(make), rejected_kpis: [], domain: 'retail', total_kpis_recommended: names.length,
     }) as never;
     const user = userEvent.setup();
-    const { rerender } = render(<KpiStudioView report={report(['Alpha', 'Beta'])} />);
+    const view = (names: string[]) => (
+      <>
+        <KpiStudioView report={report(names)} />
+        <ExplainSlideOver />
+      </>
+    );
+    const { rerender } = render(view(['Alpha', 'Beta']));
 
     await user.click(screen.getAllByRole('button', { name: 'Explain' })[0]); // Alpha's
     await screen.findByTestId('explain-panel');
     expect(service.explain).toHaveBeenLastCalledWith('d1', 'Alpha', 'en');
 
-    rerender(<KpiStudioView report={report(['Beta', 'Alpha'])} />);
+    rerender(view(['Beta', 'Alpha']));
 
-    const panel = screen.getByTestId('explain-panel');
-    expect(panel).toHaveAttribute('aria-label', 'Explanation of Alpha');
+    expect(screen.getByTestId('explain-panel')).toHaveAttribute('aria-label', 'Explanation of Alpha');
     expect(service.explain).not.toHaveBeenCalledWith('d1', 'Beta', 'en');
+  });
+});
+
+describe('the explanation as a first-class screen', () => {
+  const open = async () => {
+    useExplainStore.setState({ kpiName: 'Total Sales Revenue' });
+    render(<ExplainSlideOver />);
+    await screen.findByTestId('explain-value');
+  };
+
+  it('shows the confidence as a traffic light with its one-line reason, and the server notes when the formula was changed', async () => {
+    service.explain.mockResolvedValue({ ...card, confidence: { level: 'medium', text: 'Medium', reasons: ['only 60% of rows had a date', 'second reason'] }, notes: ["We changed 'Sum of unit_price' to 'Average of unit_price': a price cannot be added up."] });
+    await open();
+
+    const light = screen.getByTestId('explain-confidence');
+    expect(light).toHaveAttribute('data-level', 'medium');
+    expect(light).toHaveTextContent('Medium');
+    expect(light).toHaveTextContent('only 60% of rows had a date');
+    expect(screen.getByTestId('explain-notes')).toHaveTextContent(/We changed how this is worked out/);
+    expect(screen.getByTestId('explain-notes')).toHaveTextContent(/Average of unit_price/);
+  });
+
+  it('has no "we changed" badge when nothing was rewritten', async () => {
+    await open();
+    expect(screen.queryByTestId('explain-notes')).not.toBeInTheDocument();
+  });
+
+  it('shows what was considered next to what was chosen, each loser with its reason', async () => {
+    await open();
+    const why = screen.getByTestId('explain-why');
+    expect(why).toHaveTextContent('We used amount');
+    expect(why).toHaveTextContent('We also considered');
+    expect(why).toHaveTextContent('unit_price');
+    expect(why).toHaveTextContent(/adding it up would be meaningless/);
+  });
+
+  it('shows what was left out with its count', async () => {
+    service.explain.mockResolvedValue({ ...card, left_out: [{ reason: 'blank', count: 7, example_rows: [3], text: '7 rows had no amount, so they were left out.' }] });
+    await open();
+    expect(screen.getByText('7 rows had no amount, so they were left out.').parentElement).toHaveTextContent(/^\s*7\s*7 rows/);
+  });
+
+  it('pages through every row that went into the number', async () => {
+    service.explain.mockResolvedValue({ ...card, rows: { ...card.rows, used: 60, total: 60 } });
+    service.rows.mockResolvedValueOnce({ columns: ['amount'], total: 60, offset: 0, limit: 25, rows: [{ row: 0, amount: 11 }] }).mockResolvedValueOnce({ columns: ['amount'], total: 60, offset: 25, limit: 25, rows: [{ row: 25, amount: 99 }] });
+    const user = userEvent.setup();
+    await open();
+
+    await user.click(screen.getByRole('button', { name: 'See all 60 rows' }));
+    expect(service.rows).toHaveBeenLastCalledWith('d1', 'Total Sales Revenue', 0, 25);
+    expect(await within(screen.getByTestId('explain-rows')).findByText('11')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Previous' })).toBeDisabled();
+
+    await user.click(screen.getByRole('button', { name: 'Next' }));
+    expect(service.rows).toHaveBeenLastCalledWith('d1', 'Total Sales Revenue', 25, 25);
+    expect(await within(screen.getByTestId('explain-rows')).findByText('99')).toBeInTheDocument();
+    expect(screen.getByTestId('explain-rows')).toHaveTextContent(/Rows\s*26\s*to\s*50\s*of\s*60/);
+  });
+
+  it('answers the check with big Yes, No and Not sure buttons', async () => {
+    service.spotCheck.mockResolvedValue({ status: 'success', kpi_id: 'k', answer: 'dont_know' });
+    const user = userEvent.setup();
+    await open();
+    await user.click(screen.getByRole('button', { name: 'Not sure' }));
+    expect(service.spotCheck).toHaveBeenCalledWith('d1', 'Total Sales Revenue', 'dont_know');
+    expect(screen.getByRole('button', { name: 'Not sure' })).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  it('after a fix, shows the rebuilt KPI going through its two checks one after the other', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    try {
+      service.spotCheck.mockResolvedValue({ status: 'success', kpi_id: 'k', answer: 'no', alternatives: [{ role: 'revenue', chosen: 'amount', options }] });
+      const rebuilt = {
+        ...fixedResult,
+        kpi_report: {
+          all_kpis: [{ name: 'Total Sales Revenue', trace: { gates: [
+            { name: 'correct', passed: true, reasons: [{ text: 'the formula and the data agree' }] },
+            { name: 'sensible', passed: true, reasons: [{ text: 'it makes sense for these columns' }] },
+            { name: 'useful', passed: true, reasons: [{ text: 'it varies' }] },
+          ] } }],
+        },
+      } as unknown as MasterIntelligenceResult;
+      service.fix.mockResolvedValue({ status: 'success', applied: true, dataset: { dataset_id: 'd1', filename: 'shop.csv' } as never, result: rebuilt });
+      const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+      await open();
+      await user.click(screen.getByRole('button', { name: 'No' }));
+      await user.click(await screen.findByRole('radio', { name: 'qty' }));
+      await user.click(screen.getByRole('button', { name: 'Use this column' }));
+
+      const recheck = await screen.findByTestId('explain-recheck');
+      const items = within(recheck).getAllByRole('listitem');
+      expect(items).toHaveLength(2); // the two checks, not the usefulness score
+      expect(items[0]).toHaveAttribute('data-state', 'checking');
+      expect(items[1]).toHaveAttribute('data-state', 'waiting');
+
+      await act(async () => {
+        vi.advanceTimersByTime(700);
+      });
+      expect(items[0]).toHaveAttribute('data-state', 'passed');
+      expect(items[0]).toHaveTextContent('the formula and the data agree');
+      expect(items[1]).toHaveAttribute('data-state', 'checking');
+
+      await act(async () => {
+        vi.advanceTimersByTime(700);
+      });
+      expect(items[1]).toHaveAttribute('data-state', 'passed');
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+});
+
+describe('ExplainSlideOver', () => {
+  it('is closed until a KPI is chosen, and needs an open dataset', () => {
+    const { container } = render(<ExplainSlideOver />);
+    expect(container).toBeEmptyDOMElement();
+    useExplainStore.setState({ kpiName: 'Total Sales Revenue' });
+    useAnalysisStore.setState({ datasetId: null });
+    const second = render(<ExplainSlideOver />);
+    expect(second.container).toBeEmptyDOMElement();
+  });
+
+  it('closes with Escape, with the close button and by clicking outside, and gives focus back', async () => {
+    const user = userEvent.setup();
+    render(
+      <>
+        <button type="button" onClick={() => useExplainStore.getState().open('Total Sales Revenue')}>
+          opener
+        </button>
+        <ExplainSlideOver />
+      </>
+    );
+    const opener = screen.getByRole('button', { name: 'opener' });
+
+    await user.click(opener);
+    await screen.findByTestId('explain-value');
+    await user.keyboard('{Escape}');
+    expect(screen.queryByTestId('explain-slide-over')).not.toBeInTheDocument();
+    expect(opener).toHaveFocus();
+
+    await user.click(opener);
+    await user.click(await screen.findByRole('button', { name: 'Close the explanation' }));
+    expect(screen.queryByTestId('explain-slide-over')).not.toBeInTheDocument();
+
+    await user.click(opener);
+    await user.click(await screen.findByTestId('explain-slide-over'));
+    expect(screen.queryByTestId('explain-slide-over')).not.toBeInTheDocument();
+  });
+
+  it('keeps Tab inside the panel', async () => {
+    const user = userEvent.setup();
+    useExplainStore.setState({ kpiName: 'Total Sales Revenue' });
+    render(<ExplainSlideOver />);
+    await screen.findByTestId('explain-value');
+    const dialog = screen.getByRole('dialog');
+    for (let i = 0; i < 40; i++) {
+      await user.tab();
+      expect(dialog.contains(document.activeElement)).toBe(true);
+    }
   });
 });

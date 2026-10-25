@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Search, Command, ArrowRight, X, Upload, Settings as SettingsIcon, Moon, Sun } from 'lucide-react';
+import { Search, Command, ArrowRight, X, Upload, Settings as SettingsIcon, Moon, Sun, Sparkles } from 'lucide-react';
 import { WORKSPACE_SECTIONS } from '../../pages/workspaceSections';
 import { useAppStore } from '../../store/useAppStore';
 import { usePreferencesStore } from '../../store/usePreferencesStore';
@@ -51,6 +51,16 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
           navigate('/workspace');
         },
       })),
+      {
+        id: 'ask-copilot',
+        label: 'Ask the copilot a question',
+        category: 'Copilot',
+        icon: <Sparkles className="w-4 h-4 text-primary" />,
+        run: () => {
+          setActiveTab('copilot');
+          navigate('/workspace');
+        },
+      },
       { id: 'upload', label: 'Upload a new dataset (.csv / .xlsx)', category: 'Dataset', icon: <Upload className="w-4 h-4 text-primary" />, run: () => navigate('/') },
       { id: 'settings', label: 'Settings', category: 'App', icon: <SettingsIcon className="w-4 h-4 text-primary" />, run: () => navigate('/settings') },
       {

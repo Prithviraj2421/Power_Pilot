@@ -4,6 +4,8 @@ import { Priority } from './insight';
 /** The parts of a KPI's recorded decision trace the UI reads (the full trace is what the explanation card is built from). */
 export interface KPITraceSummary {
   question?: string;
+  /** The checks the KPI went through: correct, sensible, useful (and engine when Power BI's own engine was asked). */
+  gates?: { name: string; passed: boolean; reasons: { text: string }[] }[];
   roles?: { role: string; chosen: string | null }[];
   rows?: { total: number; used: number; skipped?: { reason: string; count: number }[] } | null;
   basis?: string;

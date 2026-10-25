@@ -48,6 +48,15 @@ export interface ExplainCard {
   feedback?: { spot_check: SpotCheckAnswer | null };
 }
 
+/** One page of the rows that went into a KPI (GET .../kpis/{id}/rows). */
+export interface KpiRowsPage {
+  columns: string[];
+  total: number;
+  offset: number;
+  limit: number;
+  rows: Record<string, string | number | null>[];
+}
+
 export interface FixOption {
   column: string;
   reason: string;

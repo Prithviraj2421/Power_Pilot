@@ -52,6 +52,7 @@ def test_an_additive_measure_is_summed_per_category_and_matches_pandas(run) -> N
     assert [(p["label"], round(p["value"], 6)) for p in series["points"]] == [(k, round(float(v), 6)) for k, v in expected.items()]
     assert series["rows_used"] == len(df) and series["rows_total"] == len(df)
     assert "Sum of amount by product" == series["aggregate_text"]
+    assert series["value_kind"] == "money"
 
 
 def test_a_per_item_measure_is_averaged_never_summed(run) -> None:
@@ -59,6 +60,7 @@ def test_a_per_item_measure_is_averaged_never_summed(run) -> None:
     series = build_series(widget("unit_price", "product"), profile, df)
 
     assert series["status"] == "ok" and series["aggregate"] == "mean"
+    assert series["value_kind"] == "money"  # a price is still an amount of money, just never summed
     expected = df.groupby("product")["unit_price"].mean()
     assert {p["label"]: round(p["value"], 6) for p in series["points"]} == {k: round(float(v), 6) for k, v in expected.items()}
 
@@ -88,7 +90,7 @@ def test_an_identifier_is_counted_never_added_or_averaged(run) -> None:
     series = build_series(widget("customer_id", "product"), profile, df)
 
     assert series["status"] == "ok" and series["aggregate"] == "distinct"
-    assert series["aggregate_text"] == "Number of different customer_id by product"
+    assert series["aggregate_text"] == "Number of different customer_id by product" and series["value_kind"] == "count"
     expected = df.groupby("product")["customer_id"].nunique()
     assert {p["label"]: p["value"] for p in series["points"]} == {k: float(v) for k, v in expected.items()}
 

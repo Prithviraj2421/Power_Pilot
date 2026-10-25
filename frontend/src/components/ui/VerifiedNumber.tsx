@@ -33,7 +33,7 @@ export interface VerifiedNumberProps {
   provenance?: Provenance;
   /** Count up on first view. Off for numbers that update live. Never animates under reduced motion. */
   animate?: boolean;
-  size?: 'sm' | 'md' | 'lg' | 'xl';
+  size?: 'inline' | 'sm' | 'md' | 'lg' | 'xl';
   className?: string;
 }
 
@@ -45,8 +45,8 @@ const STATUS = {
   unavailable: { word: 'Not computed', meaning: 'There is no value for this.', icon: CircleSlash, tone: 'text-derived' },
 } as const;
 
-const SIZES = { sm: 'text-sm', md: 'text-base', lg: 'text-2xl font-bold', xl: 'text-4xl font-bold' } as const;
-const GLYPH = { sm: 'w-3 h-3', md: 'w-3.5 h-3.5', lg: 'w-4 h-4', xl: 'w-5 h-5' } as const;
+const SIZES = { inline: 'text-[0.95em]', sm: 'text-sm', md: 'text-base', lg: 'text-2xl font-bold', xl: 'text-4xl font-bold' } as const;
+const GLYPH = { inline: 'w-3 h-3', sm: 'w-3 h-3', md: 'w-3.5 h-3.5', lg: 'w-4 h-4', xl: 'w-5 h-5' } as const;
 
 /**
  * A number with its claim attached: a status glyph (never colour alone), the exact value for assistive tech from the first paint, and,
