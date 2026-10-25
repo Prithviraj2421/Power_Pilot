@@ -47,7 +47,7 @@ export const DaxFormulaCard: React.FC<DaxFormulaCardProps> = ({ kpi }) => {
                 <Badge variant="info">Generic</Badge>
               </span>
             )}
-            <Badge variant="purple">{kpi.priority}</Badge>
+            <Badge variant="primary">{kpi.priority}</Badge>
           </div>
         </div>
 

@@ -1,24 +1,25 @@
-import React, { useState } from 'react';
-import { Sparkles, CheckCircle2, AlertCircle, Command, Search } from 'lucide-react';
+import React from 'react';
+import { Sparkles, CheckCircle2, AlertCircle, Command, Search, Moon, Sun } from 'lucide-react';
 import { useAnalysisStore } from '../../store/useAnalysisStore';
 import { Badge } from '../ui/Badge';
-import { CommandPalette } from '../ui/CommandPalette';
+import { useCommandPaletteStore } from '../../store/useCommandPaletteStore';
+import { usePreferencesStore } from '../../store/usePreferencesStore';
 
 export const Navbar: React.FC = () => {
   const { currentDatasetName, intelligenceResult, status } = useAnalysisStore();
-  const [isCommandOpen, setIsCommandOpen] = useState(false);
+  const openPalette = useCommandPaletteStore((s) => s.open);
+  const { theme, toggleTheme } = usePreferencesStore();
 
   const domain = intelligenceResult?.dataset_profile?.detected_domain || 'Unclassified';
   const confidence = intelligenceResult?.dataset_profile?.domain_confidence || 0;
-  const grade = intelligenceResult?.quality_report?.grade || 'A';
+  const grade = intelligenceResult?.quality_report?.grade;
 
   return (
-    <>
-      <header className="h-16 bg-card/70 backdrop-blur-xl border-b border-border px-6 flex items-center justify-between sticky top-0 z-20">
+    <header className="h-16 bg-card/80 backdrop-blur-md border-b border-border px-6 flex items-center justify-between sticky top-0 z-20">
         {/* Left Dataset Status Indicator */}
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-2 px-3 py-1.5 bg-surface/80 border border-border rounded-xl">
-            <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
+            <span aria-hidden="true" className="w-2 h-2 rounded-full bg-primary" />
             <span className="text-xs font-semibold text-fg-2">Dataset:</span>
             <span className="text-xs font-bold text-fg max-w-[200px] truncate">
               {currentDatasetName || 'No Dataset Selected'}
@@ -31,8 +32,8 @@ export const Navbar: React.FC = () => {
             </Badge>
           )}
 
-          {intelligenceResult?.quality_report && (
-            <Badge variant="success" size="sm">
+          {grade && (
+            <Badge variant="derived" size="sm">
               GRADE {grade}
             </Badge>
           )}
@@ -42,7 +43,8 @@ export const Navbar: React.FC = () => {
         <div className="flex items-center gap-3">
           {/* Quick Command Trigger Badge (Linear Style) */}
           <button
-            onClick={() => setIsCommandOpen(true)}
+            onClick={openPalette}
+            aria-label="Open command menu"
             className="flex items-center gap-2 px-3 py-1.5 bg-surface/80 hover:bg-surface-hover border border-border rounded-xl text-xs font-medium text-fg-2 hover:text-fg transition-all cursor-pointer group"
           >
             <Search className="w-3.5 h-3.5 text-fg-muted group-hover:text-primary transition-colors" />
@@ -54,28 +56,33 @@ export const Navbar: React.FC = () => {
 
           {/* Status Indicators */}
           {status === 'analyzing' && (
-            <div className="flex items-center gap-2 text-xs text-primary font-semibold bg-primary-muted px-3 py-1.5 rounded-xl border border-primary/30 animate-pulse">
-              <Sparkles className="w-3.5 h-3.5 animate-spin" />
-              <span>Analyzing Intelligence...</span>
+            <div role="status" className="flex items-center gap-2 text-xs text-primary font-semibold bg-primary-muted px-3 py-1.5 rounded-xl border border-primary/30">
+              <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Analyzing...</span>
             </div>
           )}
           {status === 'success' && (
-            <div className="flex items-center gap-1.5 text-xs text-success font-semibold bg-success/10 px-3 py-1.5 rounded-xl border border-success/30">
-              <CheckCircle2 className="w-3.5 h-3.5" />
-              <span>Pipeline Stage Verified</span>
+            <div className="flex items-center gap-1.5 text-xs text-derived font-semibold bg-derived/10 px-3 py-1.5 rounded-xl border border-derived/30">
+              <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Analysis complete</span>
             </div>
           )}
           {status === 'error' && (
-            <div className="flex items-center gap-1.5 text-xs text-danger font-semibold bg-danger/10 px-3 py-1.5 rounded-xl border border-danger/30">
-              <AlertCircle className="w-3.5 h-3.5" />
+            <div role="alert" className="flex items-center gap-1.5 text-xs text-danger font-semibold bg-danger/10 px-3 py-1.5 rounded-xl border border-danger/30">
+              <AlertCircle className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Pipeline Error</span>
             </div>
           )}
+
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+            className="p-2 rounded-xl border border-border bg-surface/80 hover:bg-surface-hover text-fg-2 hover:text-fg transition-colors cursor-pointer"
+          >
+            {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+          </button>
         </div>
       </header>
-
-      {/* Global Command Palette Modal */}
-      <CommandPalette isOpen={isCommandOpen} onClose={() => setIsCommandOpen(false)} />
-    </>
   );
 };

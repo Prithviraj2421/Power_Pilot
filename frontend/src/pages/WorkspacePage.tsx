@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { LayoutDashboard, FileText, ArrowLeft, Lightbulb, Code, Network, Target, Monitor, Sparkles, ShieldCheck, Download, Upload, FileSearch } from 'lucide-react';
+import { FileText, Upload } from 'lucide-react';
 import { PageContainer } from '../components/layout/PageContainer';
 import { PageHeader } from '../components/ui/PageHeader';
 import { Button } from '../components/ui/Button';
@@ -21,6 +21,8 @@ import { QualityStudioView } from '../features/quality/components/QualityStudioV
 import { ExportCenterView } from '../features/export/components/ExportCenterView';
 import { ReverseStudioView } from '../features/reverse/components/ReverseStudioView';
 import { ConfirmGate } from '../features/confirm/components/ConfirmGate';
+import { useAppStore } from '../store/useAppStore';
+import { WORKSPACE_SECTIONS } from './workspaceSections';
 
 export const WorkspacePage: React.FC = () => {
   const navigate = useNavigate();
@@ -32,7 +34,9 @@ export const WorkspacePage: React.FC = () => {
     status,
     restoreFromDatasetId,
   } = useAnalysisStore();
-  const [activeTab, setActiveTab] = useState<string>('dashboard');
+  // In the app store, not local state, so the command palette can open a given tab.
+  const activeTab = useAppStore((s) => s.activeTab);
+  const setActiveTab = useAppStore((s) => s.setActiveTab);
 
   // A page refresh clears the in-memory analysis but the dataset id is persisted,
   // so the workspace restores itself from the backend instead of demanding a
@@ -85,18 +89,14 @@ export const WorkspacePage: React.FC = () => {
     decision_report,
   } = intelligenceResult;
 
-  const tabs: TabItem[] = [
-    { id: 'quality', label: 'Data Quality (Stage 1)', icon: <ShieldCheck />, badge: quality_report?.total_issues_count || 0 },
-    { id: 'dashboard', label: 'Executive Dashboard', icon: <LayoutDashboard /> },
-    { id: 'insights', label: 'Executive Insights', icon: <Lightbulb />, badge: insight_report?.insights?.length || 0 },
-    { id: 'kpis', label: 'KPI & DAX Studio', icon: <Code />, badge: kpi_report?.primary_kpis?.length || 0 },
-    { id: 'relationships', label: 'Entity & Relationships', icon: <Network />, badge: relationship_report?.all_relationships?.length || 0 },
-    { id: 'decision', label: 'Strategic Decisions', icon: <Target />, badge: decision_report?.primary_decisions?.length || 0 },
-    { id: 'copilot', label: 'AI Copilot', icon: <Sparkles /> },
-    { id: 'powerbi', label: 'Power BI Studio', icon: <Monitor /> },
-    { id: 'proveit', label: 'Prove-It Migration', icon: <FileSearch /> },
-    { id: 'export', label: 'Export Center', icon: <Download /> },
-  ];
+  const badges: Record<string, number> = {
+    quality: quality_report?.total_issues_count || 0,
+    insights: insight_report?.insights?.length || 0,
+    kpis: kpi_report?.primary_kpis?.length || 0,
+    relationships: relationship_report?.all_relationships?.length || 0,
+    decision: decision_report?.primary_decisions?.length || 0,
+  };
+  const tabs: TabItem[] = WORKSPACE_SECTIONS.map(({ id, label, icon }) => ({ id, label, icon, badge: badges[id] }));
 
   // The Dashboard Engine recommends a multi-tab layout. This used to render
   // dashboard_report.tabs[0] and silently discard the rest, so every tab the

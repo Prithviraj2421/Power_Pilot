@@ -309,7 +309,7 @@ export const ExportCenterView: React.FC = () => {
                   <Code className="w-5 h-5" />
                   <h4 className="font-bold text-fg">Developer Master JSON</h4>
                 </div>
-                <Badge variant="purple">JSON</Badge>
+                <Badge variant="primary">JSON</Badge>
               </div>
               <p className="text-xs text-fg-2 mb-4">
                 Complete MasterIntelligenceResult JSON payload containing all 12 pipeline stage outputs.

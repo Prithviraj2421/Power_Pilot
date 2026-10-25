@@ -21,7 +21,7 @@ export const RelationshipCard: React.FC<RelationshipCardProps> = ({ relationship
     PRIMARY_KEY: 'warning' as const,
     FOREIGN_KEY: 'primary' as const,
     PARENT_CHILD: 'success' as const,
-    CORRELATION_LINK: 'purple' as const,
+    CORRELATION_LINK: 'derived' as const,
     SEMANTIC_LINK: 'info' as const,
   };
 

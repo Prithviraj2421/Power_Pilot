@@ -214,7 +214,7 @@ export const LandingPage: React.FC = () => {
               <Card glass className="p-6 border-primary/30">
                 <div className="flex items-center justify-between mb-4">
                   <span className="text-xs font-bold text-fg-muted uppercase tracking-wider">Decision Engine</span>
-                  <Badge variant="purple">98% CONFIDENCE</Badge>
+                  <Badge variant="primary">98% CONFIDENCE</Badge>
                 </div>
                 <div className="text-3xl font-extrabold text-fg mb-2">Strategic Matrix</div>
                 <p className="text-xs text-fg-muted">Synthesizes ROI, risk levels, and management mitigation plans.</p>

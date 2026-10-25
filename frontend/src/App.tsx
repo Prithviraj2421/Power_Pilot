@@ -1,7 +1,9 @@
 import React from 'react';
 import { BrowserRouter } from 'react-router-dom';
+import { MotionConfig } from 'framer-motion';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { AppRoutes } from './routes/AppRoutes';
+import { CommandPaletteHost } from './components/ui/CommandPaletteHost';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -16,9 +18,13 @@ const queryClient = new QueryClient({
 export const App: React.FC = () => {
   return (
     <QueryClientProvider client={queryClient}>
-      <BrowserRouter>
-        <AppRoutes />
-      </BrowserRouter>
+      {/* reducedMotion="user": with the system setting on, framer-motion drops transform and layout animation everywhere. */}
+      <MotionConfig reducedMotion="user">
+        <BrowserRouter>
+          <AppRoutes />
+          <CommandPaletteHost />
+        </BrowserRouter>
+      </MotionConfig>
     </QueryClientProvider>
   );
 };

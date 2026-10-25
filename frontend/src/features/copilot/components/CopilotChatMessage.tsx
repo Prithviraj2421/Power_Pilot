@@ -44,7 +44,7 @@ export const CopilotChatMessage: React.FC<{
             {isUser ? 'You' : 'PowerPilot AI Copilot'}
           </span>
           {message.intent && (
-            <Badge variant="purple" size="sm">
+            <Badge variant="primary" size="sm">
               {message.intent}
             </Badge>
           )}
