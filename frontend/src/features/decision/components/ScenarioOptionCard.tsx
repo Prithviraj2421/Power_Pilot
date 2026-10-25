@@ -1,6 +1,7 @@
 import React from 'react';
 import { ScenarioOption } from '../../../types';
 import { Card } from '../../../components/ui/Card';
+import { VerifiedNumber } from '../../../components/ui/VerifiedNumber';
 import { GitBranch, CheckCircle2 } from 'lucide-react';
 
 export interface ScenarioOptionCardProps {
@@ -9,7 +10,7 @@ export interface ScenarioOptionCardProps {
 
 export const ScenarioOptionCard: React.FC<ScenarioOptionCardProps> = ({ scenario }) => {
   const hasOdds = scenario.probability_of_success !== null && scenario.probability_of_success !== undefined;
-  const probPercent = hasOdds ? ((scenario.probability_of_success as number) * 100).toFixed(0) : '';
+  const probability = hasOdds ? (scenario.probability_of_success as number) : null;
 
   return (
     <Card className="p-5 border-border">
@@ -20,7 +21,7 @@ export const ScenarioOptionCard: React.FC<ScenarioOptionCardProps> = ({ scenario
         </div>
         {hasOdds && (
           <span className="text-xs font-bold text-primary bg-primary/15 px-2.5 py-1 rounded-full border border-primary/30">
-            {probPercent}% Probability
+            <VerifiedNumber value={probability} unit="fraction" decimals={0} size="sm" animate={false} label="Probability" /> Probability
           </span>
         )}
       </div>
@@ -31,10 +32,10 @@ export const ScenarioOptionCard: React.FC<ScenarioOptionCardProps> = ({ scenario
         <div className="mb-4">
           <div className="flex justify-between text-xs text-fg-muted mb-1">
             <span>Probability of Success</span>
-            <span className="font-semibold text-fg">{probPercent}%</span>
+            <VerifiedNumber value={probability} unit="fraction" decimals={0} size="sm" animate={false} label="Probability of success" />
           </div>
           <div className="w-full bg-surface rounded-full h-2 overflow-hidden">
-            <div className="bg-primary h-full rounded-full transition-all duration-500" style={{ width: `${probPercent}%` }} />
+            <div className="bg-primary h-full rounded-full transition-all duration-500" style={{ width: `${Math.round((probability ?? 0) * 100)}%` }} />
           </div>
         </div>
       )}

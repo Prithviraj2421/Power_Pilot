@@ -128,6 +128,7 @@ class LiveModelService:
                     "sampled": data.sampled,
                     "can_write": not data.sampled,
                     "domain": analysis.record.detected_domain,
+                    "currency": analysis.result.dataset_profile.metadata.get("currency"),
                     "kpis": [self._kpi_view(analysis.dataset_id, k, existing) for k in report.all_kpis],
                     "rejected": [{"name": k.name, "reason": k.verification_note} for k in report.rejected_kpis],
                 }
@@ -142,6 +143,7 @@ class LiveModelService:
             "name": kpi.name,
             "formula": kpi.formula,
             "computed_value": kpi.computed_value,
+            "value_kind": kpi.value_kind,
             "verified": kpi.verified,
             "baseline": kpi.target_threshold,
             "note": kpi.verification_note,

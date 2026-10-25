@@ -3,6 +3,7 @@ import { Badge } from '../../../components/ui/Badge';
 import { Card } from '../../../components/ui/Card';
 import { ApplyResponse, ApplyStatus } from '../../../types';
 import { SuccessCelebration } from './SuccessCelebration';
+import { VerifiedNumber, type NumberStatus } from '../../../components/ui/VerifiedNumber';
 
 const LABEL: Record<ApplyStatus, { text: string; variant: 'success' | 'warning' | 'danger' | 'info' }> = {
   written: { text: 'Added', variant: 'success' },
@@ -12,8 +13,8 @@ const LABEL: Record<ApplyStatus, { text: string; variant: 'success' | 'warning' 
   failed: { text: 'Failed', variant: 'danger' },
 };
 
-const number = (value: number | null) =>
-  value === null ? '—' : value.toLocaleString('en-US', { maximumFractionDigits: 6 });
+// Power BI's engine agreeing with PowerPilot is what 'written' and 'verified' mean; a refusal or failure means they did not.
+const STATUS_OF: Record<ApplyStatus, NumberStatus> = { written: 'verified', verified: 'verified', refused: 'failed', failed: 'failed', skipped_exists: 'derived' };
 
 export const ApplyOutcome: React.FC<{ outcome: ApplyResponse }> = ({ outcome }) => {
   const written = outcome.results.filter((r) => r.status === 'written');
@@ -40,8 +41,11 @@ export const ApplyOutcome: React.FC<{ outcome: ApplyResponse }> = ({ outcome }) 
               </div>
               <p className="mt-1 text-xs text-fg-2">{r.reason}</p>
               {(r.engine_value !== null || r.computed_value !== null) && (
-                <p className="mt-1 font-mono text-[11px] text-fg-subtle">
-                  Power BI: {number(r.engine_value)} · PowerPilot: {number(r.computed_value)}
+                <p className="mt-1 flex flex-wrap items-baseline gap-x-2 font-mono text-[11px] text-fg-subtle">
+                  <span>Power BI:</span>{' '}
+                  <VerifiedNumber value={r.engine_value} decimals={6} trim size="sm" animate={false} status={STATUS_OF[r.status]} label="Power BI's value" />{' '}
+                  <span>· PowerPilot:</span>{' '}
+                  <VerifiedNumber value={r.computed_value} decimals={6} trim size="sm" animate={false} status={STATUS_OF[r.status]} label="PowerPilot's value" />
                 </p>
               )}
             </li>

@@ -1,6 +1,7 @@
 import React from 'react';
 import { AlertTriangle } from 'lucide-react';
 import { Card } from '../../../components/ui/Card';
+import { VerifiedNumber } from '../../../components/ui/VerifiedNumber';
 import { ReverseSummary } from '../../../types';
 
 const PILL = 'rounded-full border px-3 py-1 text-xs font-semibold';
@@ -17,10 +18,11 @@ export const SummaryBar: React.FC<SummaryBarProps> = ({ summary, warnings, filen
     <Card className="space-y-3 p-5" data-testid="reverse-summary">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h3 className="text-base font-bold text-fg">
-          {summary.percent_reproduced.toLocaleString('en-US', { maximumFractionDigits: 1 })}% reproduced
+          <VerifiedNumber value={summary.percent_reproduced} unit="percent" trim size="lg" status={summary.percent_reproduced === 100 ? 'verified' : 'derived'} label="Reproduced" /> reproduced
         </h3>
         <span className="text-xs text-fg-muted">
-          {filename} · {summary.cells} numbers · {summary.seconds.toLocaleString('en-US', { maximumFractionDigits: 1 })} s
+          {filename} · <VerifiedNumber value={summary.cells} unit="count" size="sm" animate={false} label="Numbers in the report" /> numbers ·{' '}
+          <VerifiedNumber value={summary.seconds} decimals={1} trim size="sm" animate={false} label="Seconds taken" /> s
         </span>
       </div>
       <p className="text-sm text-fg-2">

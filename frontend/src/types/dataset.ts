@@ -37,6 +37,8 @@ export interface DatasetProfile {
   detected_domain: string;
   domain_confidence?: number;
   columns: ColumnProfile[];
+  /** `currency` is "INR" or null (found from evidence in the data, never assumed); `currency_evidence` says why. */
+  metadata?: { currency?: string | null; currency_evidence?: string[] } & Record<string, unknown>;
 }
 
 /**

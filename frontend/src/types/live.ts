@@ -20,6 +20,8 @@ export interface LiveKpi {
   name: string;
   formula: string | null;
   computed_value: number | null;
+  /** How the value is written: money | percent | count | number. */
+  value_kind?: string;
   verified: boolean;
   /** A baseline computed from the model's data, an explicit example target, or a note that there is none. */
   baseline: string | null;
@@ -38,6 +40,8 @@ export interface LiveTableAnalysis {
   table: string;
   dataset_id: string;
   rows_read: number;
+  /** "INR" when the table's data says so, else null. */
+  currency?: string | null;
   rows_total: number;
   sampled: boolean;
   /** False for a sampled table: its KPIs cannot be checked against the full model. */

@@ -103,6 +103,13 @@ def test_a_table_over_the_row_limit_is_analysed_as_a_flagged_sample(dataset_serv
     assert result["can_write"] is False
 
 
+def test_each_kpi_says_how_its_value_is_written_and_the_table_its_currency(dataset_service, connector) -> None:
+    sales = analyzed(make_service(dataset_service, connector))
+
+    assert kpi(sales, "Total Sales Revenue")["value_kind"] == "money"
+    assert "currency" in sales and sales["currency"] in (None, "INR")
+
+
 def test_existing_measures_are_flagged_so_the_ui_can_show_them(dataset_service, connector) -> None:
     connector.measures.append(MeasureInfo(TABLE, "Total Sales Revenue", "SUM('Sales Data'[x])"))
 

@@ -3,6 +3,7 @@ import { Database } from 'lucide-react';
 import { Badge } from '../../../components/ui/Badge';
 import { Button } from '../../../components/ui/Button';
 import { Card } from '../../../components/ui/Card';
+import { VerifiedNumber } from '../../../components/ui/VerifiedNumber';
 import { LiveStatus } from '../../../types';
 
 export interface TablePickerProps {
@@ -48,7 +49,8 @@ export const TablePicker: React.FC<TablePickerProps> = ({ status, selected, anal
                     sample only
                   </Badge>
                 )}
-                {table.rows.toLocaleString('en-US')} rows · {table.columns} columns
+                <VerifiedNumber value={table.rows} unit="count" size="sm" animate={false} label="Rows" /> rows ·{' '}
+                <VerifiedNumber value={table.columns} unit="count" size="sm" animate={false} label="Columns" /> columns
               </span>
             </label>
           </li>

@@ -33,7 +33,7 @@ export const Tabs: React.FC<TabsProps> = ({ tabs, activeTab, onChange, className
                 : 'text-fg-muted hover:text-fg hover:bg-fg/5 border border-transparent'
             )}
           >
-            {tab.icon && <span className="w-3.5 h-3.5 flex-shrink-0">{tab.icon}</span>}
+            {tab.icon && <span className="w-3.5 h-3.5 flex-shrink-0 [&>svg]:w-3.5 [&>svg]:h-3.5">{tab.icon}</span>}
             <span>{tab.label}</span>
             {tab.badge !== undefined && (
               <span

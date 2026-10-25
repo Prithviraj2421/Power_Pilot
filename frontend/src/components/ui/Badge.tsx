@@ -44,7 +44,7 @@ export const Badge: React.FC<BadgeProps> = ({
   return (
     <span
       className={cn(
-        'inline-flex items-center font-semibold border rounded-full uppercase tracking-wider',
+        'inline-flex items-center whitespace-nowrap font-semibold border rounded-full uppercase tracking-wider',
         variants[variant],
         sizes[size],
         className

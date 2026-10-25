@@ -117,7 +117,7 @@ describe('connecting', () => {
 
     expect(await screen.findByRole('checkbox', { name: 'Analyze Sales Data' })).toBeChecked();
     expect(screen.getByRole('checkbox', { name: 'Analyze Customers' })).not.toBeChecked();
-    expect(screen.getByText(/61,000 rows/)).toBeInTheDocument();
+    expect(screen.getByText('61,000').closest('label')).toHaveTextContent(/61,000 rows/);
   });
 
   it('warns up front that a table over the row limit will only be sampled', async () => {

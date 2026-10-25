@@ -2,6 +2,7 @@ import React from 'react';
 import { Sparkles, CheckCircle2, AlertCircle, Command, Search, Moon, Sun } from 'lucide-react';
 import { useAnalysisStore } from '../../store/useAnalysisStore';
 import { Badge } from '../ui/Badge';
+import { VerifiedNumber } from '../ui/VerifiedNumber';
 import { useCommandPaletteStore } from '../../store/useCommandPaletteStore';
 import { usePreferencesStore } from '../../store/usePreferencesStore';
 
@@ -28,7 +29,7 @@ export const Navbar: React.FC = () => {
 
           {currentDatasetName && (
             <Badge variant="primary" size="sm">
-              {domain.toUpperCase()} ({(confidence * 100).toFixed(0)}%)
+              {domain.toUpperCase()} (<VerifiedNumber value={confidence} unit="fraction" decimals={0} size="sm" animate={false} label="Domain confidence" />)
             </Badge>
           )}
 
@@ -48,7 +49,7 @@ export const Navbar: React.FC = () => {
             className="flex items-center gap-2 px-3 py-1.5 bg-surface/80 hover:bg-surface-hover border border-border rounded-xl text-xs font-medium text-fg-2 hover:text-fg transition-all cursor-pointer group"
           >
             <Search className="w-3.5 h-3.5 text-fg-muted group-hover:text-primary transition-colors" />
-            <span>Search or jump to...</span>
+            <span className="hidden xl:inline">Search or jump to...</span>
             <kbd className="hidden sm:inline-flex items-center gap-0.5 px-1.5 py-0.5 bg-fg/10 border border-border rounded text-[10px] font-mono text-fg-2">
               <Command className="w-2.5 h-2.5" />K
             </kbd>

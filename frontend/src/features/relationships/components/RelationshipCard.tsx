@@ -1,6 +1,7 @@
 import React from 'react';
 import { EntityRelationship } from '../../../types';
 import { Card } from '../../../components/ui/Card';
+import { VerifiedNumber } from '../../../components/ui/VerifiedNumber';
 import { Badge } from '../../../components/ui/Badge';
 import { ArrowRight, Key, Network, Link, GitMerge } from 'lucide-react';
 
@@ -49,7 +50,7 @@ export const RelationshipCard: React.FC<RelationshipCardProps> = ({ relationship
 
       <div className="text-xs text-fg-muted flex items-center justify-between pt-2 border-t border-border">
         <span>Confidence:</span>
-        <span className="font-semibold text-fg">{(relationship.confidence * 100).toFixed(0)}%</span>
+        <VerifiedNumber value={relationship.confidence} unit="fraction" decimals={0} size="sm" animate={false} label="Relationship confidence" />
       </div>
     </Card>
   );

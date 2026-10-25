@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { CheckCircle2, HelpCircle, Wrench } from 'lucide-react';
 import { Button } from '../../../components/ui/Button';
+import { VerifiedNumber } from '../../../components/ui/VerifiedNumber';
 import { KpiExplainService } from '../../../services/kpiExplainService';
 import { useAnalysisStore } from '../../../store/useAnalysisStore';
 import type { ExplainCard, ExplainLanguage, FixAlternatives, SpotCheckAnswer } from '../../../types';
@@ -109,7 +110,21 @@ export const ExplainPanel: React.FC<ExplainPanelProps> = ({ datasetId, kpiName }
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <div className="text-xl font-bold text-fg" data-testid="explain-value">
-            {card.value_text ?? 'n/a'}
+            <VerifiedNumber
+              value={card.value}
+              text={card.value_text}
+              status={card.warnings.length > 0 ? 'ambiguous' : 'verified'}
+              label={kpiName}
+              size="lg"
+              provenance={{
+                question: card.question,
+                formula: card.technical.dax,
+                columns: card.rows.columns,
+                rowsUsed: card.rows.used,
+                rowsTotal: card.rows.total,
+                notes: card.warnings,
+              }}
+            />
           </div>
           {card.value_words && <div className="text-xs text-fg-muted">{card.value_words}</div>}
         </div>

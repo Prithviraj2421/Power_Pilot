@@ -14,6 +14,7 @@ from app.intelligence.data_intelligence_engine import DataIntelligenceEngine
 from app.intelligence.decision_engine import DecisionEngine
 from app.intelligence.domain_classifier import DomainClassifier
 from app.intelligence.entity_detector import EntityDetector
+from app.intelligence.explain.format import detect_currency
 from app.intelligence.insight_engine import InsightEngine
 from app.intelligence.kpi.column_resolver import POWERBI_TABLE_KEY
 from app.intelligence.kpi_engine import KPIEngine
@@ -118,6 +119,10 @@ class PowerPilotIntelligencePipeline:
         dataset_profile = self.schema_analyzer.analyze(cleaned_df, dataset_name=dataset_name)
         if powerbi_table:
             dataset_profile.metadata[POWERBI_TABLE_KEY] = powerbi_table
+        # The currency is a fact about the data, found from evidence (a currency word, GST, Indian places) or left None. The UI writes money with it.
+        currency = detect_currency([(c.name, c.physical_type) for c in dataset_profile.columns], cleaned_df)
+        dataset_profile.metadata["currency"] = currency.code
+        dataset_profile.metadata["currency_evidence"] = list(currency.evidence)
 
         # Stage 3: Entity Detector
         detected_entities = self.entity_detector.detect(dataset_profile, cleaned_df)

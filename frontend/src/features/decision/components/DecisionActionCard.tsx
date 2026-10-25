@@ -1,6 +1,7 @@
 import React from 'react';
 import { DecisionAction } from '../../../types';
 import { Card } from '../../../components/ui/Card';
+import { VerifiedNumber } from '../../../components/ui/VerifiedNumber';
 import { Badge } from '../../../components/ui/Badge';
 import { ShieldAlert, TrendingUp, Clock, Target } from 'lucide-react';
 
@@ -71,7 +72,7 @@ export const DecisionActionCard: React.FC<DecisionActionCardProps> = ({ decision
         {decision.confidence !== null && decision.confidence !== undefined && (
           <div className="flex items-center justify-between">
             <span>Confidence Score:</span>
-            <span className="font-semibold text-fg">{(decision.confidence * 100).toFixed(0)}%</span>
+            <VerifiedNumber value={decision.confidence} unit="fraction" decimals={0} size="sm" animate={false} label="Confidence score" />
           </div>
         )}
       </div>

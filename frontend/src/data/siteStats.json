@@ -1,0 +1,122 @@
+{
+  "source": "backend/eval/results/summary.md",
+  "datasets": 25,
+  "redShare": 0.582,
+  "stats": [
+    {
+      "id": "kpi-validity",
+      "value": 100.0,
+      "unit": "percent",
+      "label": "of KPI formulas run and match an independent evaluator",
+      "scope": "25 public datasets, 327 KPIs shown. The evaluator is ours."
+    },
+    {
+      "id": "nonsense-measures",
+      "value": 16.5,
+      "unit": "percent",
+      "label": "of measures are nonsense with the gate, against the rate without it",
+      "scope": "25 public datasets, hand-labelled columns. Without the gate: 58.2%.",
+      "compare": 58.2
+    },
+    {
+      "id": "explanation-numbers",
+      "value": 100.0,
+      "unit": "percent",
+      "label": "of explanation cards trace every number to a recorded fact",
+      "scope": "5,991 numbers in 1,011 cards (English, Hindi, Marathi)."
+    },
+    {
+      "id": "planted-mistakes",
+      "value": 96.8,
+      "unit": "percent",
+      "label": "of planted mistakes in legacy reports are found",
+      "scope": "24 synthetic reports with planted errors. Precision 95.2%."
+    }
+  ],
+  "limits": [
+    {
+      "id": "domain-accuracy",
+      "value": 36.0,
+      "unit": "percent",
+      "label": "domain accuracy",
+      "scope": "25 public datasets. When unsure it says unknown instead of guessing."
+    },
+    {
+      "id": "unsafe-recall",
+      "value": 74.9,
+      "unit": "percent",
+      "label": "of columns that must not be summed are caught",
+      "scope": "215 hand-labelled columns, tuned on this set."
+    },
+    {
+      "id": "recovered-kpis",
+      "value": 31.5,
+      "unit": "percent",
+      "label": "of hand-computed KPIs are recovered",
+      "scope": "25 public datasets, compared with hand-written pandas."
+    },
+    {
+      "id": "copilot-correct",
+      "value": 12.1,
+      "unit": "percent",
+      "label": "of rules-copilot answers are correct",
+      "scope": "165 of 165 questions. It never states an unsupported number."
+    }
+  ],
+  "caveats": [
+    "Labels come from one annotator.",
+    "The probe sets were written by the same author as the code.",
+    "Hindi and Marathi wording has not been reviewed by a native speaker.",
+    "No model-backed baseline has been run yet."
+  ],
+  "stages": [
+    {
+      "id": 1,
+      "label": "Data Quality & Preparation Engine"
+    },
+    {
+      "id": 2,
+      "label": "Schema Analyzer"
+    },
+    {
+      "id": 3,
+      "label": "Entity Detector"
+    },
+    {
+      "id": 4,
+      "label": "Domain Classifier"
+    },
+    {
+      "id": 5,
+      "label": "KPI Engine"
+    },
+    {
+      "id": 6,
+      "label": "Business Profiler"
+    },
+    {
+      "id": 7,
+      "label": "Data Intelligence Engine"
+    },
+    {
+      "id": 8,
+      "label": "Insight Engine"
+    },
+    {
+      "id": 9,
+      "label": "Relationship Engine"
+    },
+    {
+      "id": 10,
+      "label": "Dashboard Recommendation Engine"
+    },
+    {
+      "id": 11,
+      "label": "Strategic Decision Engine"
+    },
+    {
+      "id": 12,
+      "label": "Assemble the result"
+    }
+  ]
+}

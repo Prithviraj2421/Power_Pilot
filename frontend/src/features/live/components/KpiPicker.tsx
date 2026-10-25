@@ -3,7 +3,8 @@ import { ShieldCheck } from 'lucide-react';
 import { Badge } from '../../../components/ui/Badge';
 import { Card } from '../../../components/ui/Card';
 import { LiveKpi, LiveTableAnalysis } from '../../../types';
-import { formatKpiValue } from '../../kpis/formatKpiValue';
+import { VerifiedNumber } from '../../../components/ui/VerifiedNumber';
+import { unitForKind } from '../../../utils/formatNumber';
 import { isWritable } from '../useLiveModel';
 
 export interface KpiPickerProps {
@@ -28,7 +29,8 @@ export const KpiPicker: React.FC<KpiPickerProps> = ({ table, selected, onToggle 
         <Badge variant="info" showDot={false}>
           {table.domain}
         </Badge>
-        {table.rows_read.toLocaleString('en-US')} of {table.rows_total.toLocaleString('en-US')} rows read
+        <VerifiedNumber value={table.rows_read} unit="count" size="sm" animate={false} label="Rows read" /> of{' '}
+        <VerifiedNumber value={table.rows_total} unit="count" size="sm" animate={false} label="Rows in the table" /> rows read
       </div>
     </div>
 
@@ -45,7 +47,6 @@ export const KpiPicker: React.FC<KpiPickerProps> = ({ table, selected, onToggle 
       <ul className="mt-3 space-y-3">
         {table.kpis.map((kpi) => {
           const disabled = reasonDisabled(table, kpi);
-          const value = formatKpiValue(kpi);
           return (
             <li key={kpi.id} className="rounded-xl border border-border bg-surface p-3">
               <label className={`flex items-start gap-3 ${disabled ? 'opacity-70' : 'cursor-pointer'}`}>
@@ -67,7 +68,16 @@ export const KpiPicker: React.FC<KpiPickerProps> = ({ table, selected, onToggle 
                           Verified
                         </Badge>
                       )}
-                      {value !== null && <span className="text-lg font-bold text-fg">{value}</span>}
+                      <VerifiedNumber
+                        value={kpi.computed_value}
+                        unit={unitForKind(kpi.value_kind)}
+                        currency={table.currency}
+                        status={kpi.verified ? 'verified' : 'failed'}
+                        label={kpi.name}
+                        provenance={kpi.formula ? { formula: kpi.formula, notes: kpi.note ? [kpi.note] : [] } : undefined}
+                        size="lg"
+                        animate={false}
+                      />
                     </span>
                   </span>
                   {kpi.formula && (

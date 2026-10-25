@@ -3,7 +3,7 @@ import { KPIRecommendation } from '../../../types';
 import { Card } from '../../../components/ui/Card';
 import { Badge } from '../../../components/ui/Badge';
 import { Copy, Check, Code, ShieldCheck, MessageCircleQuestion } from 'lucide-react';
-import { formatKpiValue } from '../formatKpiValue';
+import { KpiValue } from './KpiValue';
 import { useAnalysisStore } from '../../../store/useAnalysisStore';
 import { ExplainPanel } from './ExplainPanel';
 
@@ -15,7 +15,7 @@ export const DaxFormulaCard: React.FC<DaxFormulaCardProps> = ({ kpi }) => {
   const [copied, setCopied] = useState(false);
   const [explaining, setExplaining] = useState(false);
   const datasetId = useAnalysisStore((state) => state.datasetId);
-  const value = formatKpiValue(kpi);
+  const hasValue = typeof kpi.computed_value === 'number' && Number.isFinite(kpi.computed_value);
 
   const handleCopy = () => {
     if (kpi.formula) {
@@ -51,9 +51,9 @@ export const DaxFormulaCard: React.FC<DaxFormulaCardProps> = ({ kpi }) => {
           </div>
         </div>
 
-        {value !== null && (
+        {hasValue && (
           <div className="mb-3" data-testid="kpi-value">
-            <div className="text-2xl font-bold text-fg">{value}</div>
+            <KpiValue kpi={kpi} size="lg" />
             <div className="text-[11px] text-fg-subtle">Computed on your cleaned dataset</div>
           </div>
         )}
@@ -76,7 +76,7 @@ export const DaxFormulaCard: React.FC<DaxFormulaCardProps> = ({ kpi }) => {
 
       <div className="pt-2 flex items-start justify-between gap-3 text-xs border-t border-border">
         <span className="text-fg-muted shrink-0">Baseline:</span>
-        <span className="font-semibold text-success text-right">{kpi.target_threshold || 'N/A'}</span>
+        <span className="font-semibold text-fg-2 text-right">{kpi.target_threshold || 'N/A'}</span>
       </div>
 
       {datasetId && kpi.verified && (

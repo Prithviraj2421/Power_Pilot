@@ -39,3 +39,5 @@ class KPIRecommendation:
     trace: Any = None
     # Added because the domain plugin found only a few KPIs: one per numeric column, listed after the domain's own.
     generic: bool = False
+    # How the value is written: money | percent | count | number (``intelligence/kpi/value_kind.py``); empty when the KPI has no expression.
+    value_kind: str = ""

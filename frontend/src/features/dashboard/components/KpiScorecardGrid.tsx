@@ -2,7 +2,7 @@ import React from 'react';
 import { KPIRecommendation } from '../../../types';
 import { MetricCard } from '../../../components/ui/MetricCard';
 import { TrendingUp, Target, ShieldAlert, Award } from 'lucide-react';
-import { formatKpiValue } from '../../kpis/formatKpiValue';
+import { KpiValue } from '../../kpis/components/KpiValue';
 
 export interface KpiScorecardGridProps {
   kpis: KPIRecommendation[];
@@ -24,14 +24,10 @@ export const KpiScorecardGrid: React.FC<KpiScorecardGridProps> = ({ kpis }) => {
         <MetricCard
           key={index}
           title={kpi.name}
-          value={formatKpiValue(kpi) ?? 'Not computed'}
+          value={<KpiValue kpi={kpi} size="lg" />}
           subtitle={kpi.target_threshold || kpi.business_impact || kpi.reason}
           badge={kpi.priority}
           icon={icons[index % icons.length]}
-          trend={{
-            value: `Confidence: ${(kpi.confidence * 100).toFixed(0)}%`,
-            direction: kpi.priority === 'CRITICAL' ? 'up' : 'neutral',
-          }}
         />
       ))}
     </div>

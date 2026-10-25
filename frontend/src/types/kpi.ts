@@ -1,6 +1,18 @@
 import { DatasetDomain } from './domain';
 import { Priority } from './insight';
 
+/** The parts of a KPI's recorded decision trace the UI reads (the full trace is what the explanation card is built from). */
+export interface KPITraceSummary {
+  question?: string;
+  roles?: { role: string; chosen: string | null }[];
+  rows?: { total: number; used: number; skipped?: { reason: string; count: number }[] } | null;
+  basis?: string;
+  key?: string;
+}
+
+/** How a value is written: money, percent, count or a plain number. Decided by the server from the KPI's expression. */
+export type KpiValueKind = 'money' | 'percent' | 'count' | 'number';
+
 export interface KPIRecommendation {
   name: string;
   priority: Priority;
@@ -26,6 +38,9 @@ export interface KPIRecommendation {
   usefulness_reasons?: string[];
   /** Added because the domain's own KPIs were few: one generic KPI for a numeric column, listed after the domain's. */
   generic?: boolean;
+  value_kind?: KpiValueKind | '';
+  /** What the engine recorded while building it: columns chosen, rows used. */
+  trace?: KPITraceSummary | null;
 }
 
 export interface KPIReport {

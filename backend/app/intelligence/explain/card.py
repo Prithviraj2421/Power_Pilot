@@ -19,35 +19,12 @@ from app.intelligence.explain.dax_lines import translate
 from app.intelligence.explain.format import CurrencyGuess, format_value, indian_words
 from app.intelligence.explain.spotcheck import build_spot_check
 from app.intelligence.explain.words import describe
-from app.intelligence.kpi.ir import Expr, Op, Ratio, columns_of
+from app.intelligence.kpi.ir import Expr, columns_of
 from app.intelligence.kpi.trace import rows_used_mask
-from app.intelligence.kpi.transform import measures_of
+from app.intelligence.kpi.value_kind import value_kind
 from app.models.kpi_recommendation import KPIRecommendation
 
 SAMPLE_ROWS = 5
-_MONEY_WORDS = {"sales", "sale", "revenue", "amount", "amt", "cost", "price", "profit", "salary", "wage", "spend", "income", "expense", "expenses", "fee", "fees", "charge", "charges", "tax", "freight", "turnover"}
-_MONEY_ENTITIES = {"revenue", "cost", "profit"}
-
-
-def value_kind(expr: Expr, trace_additivity: tuple[dict, ...]) -> str:
-    """money | percent | count | number: how the value should be written."""
-    if isinstance(expr, Ratio):
-        return "percent" if expr.scale == 100 else "number"
-    measures = measures_of(expr)
-    if all(m.op in (Op.DISTINCT_COUNT, Op.COUNT) for m in measures):
-        return "count"
-    info = {a["column"]: a for a in trace_additivity}
-    columns = [m.column for m in measures if m.column]
-    for column in columns:
-        evidence = info.get(column, {}).get("evidence", [])
-        if any(
-            (e["kind"] == "entity" and str(e["params"].get("entity")) in _MONEY_ENTITIES)
-            or (e["kind"] in ("name_additive", "name_non_additive") and _MONEY_WORDS & set(e["params"].get("words", ())))
-            for e in evidence
-        ):
-            continue
-        return "number"
-    return "money" if columns else "number"
 
 
 def _plain(value: Any) -> Any:

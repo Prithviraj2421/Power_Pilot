@@ -21,6 +21,7 @@ from app.intelligence.kpi.reasons import Reason, reason
 from app.intelligence.kpi.trace import Gate, KPITrace, account_rows
 from app.intelligence.kpi.transform import measures_of, substitute_column
 from app.intelligence.kpi.usefulness import assess
+from app.intelligence.kpi.value_kind import value_kind
 from app.intelligence.kpi.verification import verify
 from app.models.business_profile import BusinessProfile
 from app.models.data_intelligence_models import DataIntelligenceReport
@@ -277,6 +278,7 @@ class _Run:
                 expression=candidate.expression,
                 question=candidate.question,
                 trace=trace,
+                value_kind=value_kind(candidate.expression, trace.additivity),
                 warnings=tuple(w.text for w in trace.warnings),
                 **{k: v for k, v in fields.items() if not k.startswith("_")},
             )

@@ -5,7 +5,7 @@ import { cn } from '../../utils/cn';
 
 export interface MetricCardProps {
   title: string;
-  value: string | number;
+  value: React.ReactNode;
   subtitle?: string;
   trend?: {
     value: string;
@@ -30,12 +30,12 @@ export const MetricCard: React.FC<MetricCardProps> = ({
       <div className="flex items-start justify-between">
         <div>
           <p className="text-xs font-medium text-fg-muted uppercase tracking-wider">{title}</p>
-          <h3 className="text-2xl font-bold text-fg mt-1">{value}</h3>
+          <div className="text-2xl font-bold text-fg mt-1">{value}</div>
         </div>
         {icon && <div className="p-2.5 bg-surface border border-border rounded-lg text-primary">{icon}</div>}
       </div>
 
-      <div className="mt-4 flex items-center justify-between text-xs">
+      <div className="mt-4 flex flex-col items-start gap-2 text-xs">
         {trend && (
           <span
             className={cn(
@@ -48,7 +48,7 @@ export const MetricCard: React.FC<MetricCardProps> = ({
             {trend.value}
           </span>
         )}
-        {subtitle && <span className="text-fg-muted">{subtitle}</span>}
+        {subtitle && <p className="text-fg-muted leading-snug">{subtitle}</p>}
         {badge && <Badge variant="primary">{badge}</Badge>}
       </div>
     </Card>

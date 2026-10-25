@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Card } from '../../../components/ui/Card';
+import { VerifiedNumber } from '../../../components/ui/VerifiedNumber';
 import { Button } from '../../../components/ui/Button';
 import { Badge } from '../../../components/ui/Badge';
 import { useAnalysisStore } from '../../../store/useAnalysisStore';
@@ -148,7 +149,7 @@ export const ExportCenterView: React.FC = () => {
         <button
           onClick={() => setActiveTab('downloads')}
           className={`flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-lg transition-colors ${
-            activeTab === 'downloads' ? 'bg-primary text-on-primary' : 'text-fg-muted hover:text-on-primary'
+            activeTab === 'downloads' ? 'bg-primary text-on-primary' : 'text-fg-muted hover:text-fg'
           }`}
         >
           <Download className="w-4 h-4" />
@@ -158,7 +159,7 @@ export const ExportCenterView: React.FC = () => {
         <button
           onClick={() => setActiveTab('email')}
           className={`flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-lg transition-colors ${
-            activeTab === 'email' ? 'bg-primary text-on-primary' : 'text-fg-muted hover:text-on-primary'
+            activeTab === 'email' ? 'bg-primary text-on-primary' : 'text-fg-muted hover:text-fg'
           }`}
         >
           <Mail className="w-4 h-4" />
@@ -171,7 +172,7 @@ export const ExportCenterView: React.FC = () => {
             fetchHistory();
           }}
           className={`flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-lg transition-colors ${
-            activeTab === 'history' ? 'bg-primary text-on-primary' : 'text-fg-muted hover:text-on-primary'
+            activeTab === 'history' ? 'bg-primary text-on-primary' : 'text-fg-muted hover:text-fg'
           }`}
         >
           <History className="w-4 h-4" />
@@ -479,8 +480,8 @@ export const ExportCenterView: React.FC = () => {
                   </div>
 
                   <div className="flex items-center gap-4 text-fg-muted">
-                    <span>{(item.file_size_bytes / 1024).toFixed(1)} KB</span>
-                    <span>{item.duration_ms} ms</span>
+                    <span><VerifiedNumber value={item.file_size_bytes / 1024} decimals={1} size="sm" animate={false} label="File size in KB" /> KB</span>
+                    <span><VerifiedNumber value={item.duration_ms} unit="count" size="sm" animate={false} label="Duration in milliseconds" /> ms</span>
                     <span className="text-fg-2 font-mono">{item.timestamp}</span>
                   </div>
                 </div>
