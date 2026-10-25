@@ -41,8 +41,8 @@ export const ConfirmPanel: React.FC<ConfirmPanelProps> = ({ questions, ambiguous
       <header className="flex items-start gap-3">
         <HelpCircle className="mt-0.5 h-6 w-6 shrink-0 text-primary" aria-hidden />
         <div>
-          <h2 className="text-lg font-bold text-white">Confirm {questions.length} {questions.length === 1 ? 'thing' : 'things'}</h2>
-          <p className="mt-1 text-sm text-gray-400">
+          <h2 className="text-lg font-bold text-fg">Confirm {questions.length} {questions.length === 1 ? 'thing' : 'things'}</h2>
+          <p className="mt-1 text-sm text-fg-muted">
             PowerPilot is not sure about {questions.length === 1 ? 'this' : 'these'}. Your answer is used instead of a guess; anything you leave
             unanswered stays as PowerPilot read it.
           </p>
@@ -53,9 +53,9 @@ export const ConfirmPanel: React.FC<ConfirmPanelProps> = ({ questions, ambiguous
         const key = keyOf(question);
         return (
           <fieldset key={key} className="space-y-2" data-testid={`question-${key}`}>
-            <legend className="text-sm font-semibold text-gray-100">{question.prompt}</legend>
+            <legend className="text-sm font-semibold text-fg">{question.prompt}</legend>
             {question.examples.length > 0 && (
-              <p className="text-xs text-gray-500">e.g. {question.examples.join(', ')}</p>
+              <p className="text-xs text-fg-subtle">e.g. {question.examples.join(', ')}</p>
             )}
             <div className="flex flex-wrap gap-2">
               {question.options.map((option) => {
@@ -64,7 +64,7 @@ export const ConfirmPanel: React.FC<ConfirmPanelProps> = ({ questions, ambiguous
                   <label
                     key={option.value}
                     className={`flex cursor-pointer items-center gap-2 rounded-xl border px-3 py-1.5 text-sm transition ${
-                      selected ? 'border-primary bg-primary/15 text-white' : 'border-white/15 text-gray-300 hover:border-primary/40'
+                      selected ? 'border-primary bg-primary/15 text-fg' : 'border-border text-fg-2 hover:border-primary/40'
                     }`}
                   >
                     <input
@@ -84,9 +84,9 @@ export const ConfirmPanel: React.FC<ConfirmPanelProps> = ({ questions, ambiguous
         );
       })}
 
-      {more > 0 && <p className="text-xs text-gray-500">{more} more {more === 1 ? 'reading is' : 'readings are'} less certain; they stay as guessed.</p>}
+      {more > 0 && <p className="text-xs text-fg-subtle">{more} more {more === 1 ? 'reading is' : 'readings are'} less certain; they stay as guessed.</p>}
       {error && (
-        <p className="text-sm text-red-300" role="alert">
+        <p className="text-sm text-danger" role="alert">
           {error}
         </p>
       )}

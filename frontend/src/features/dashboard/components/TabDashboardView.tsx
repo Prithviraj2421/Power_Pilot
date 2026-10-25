@@ -25,18 +25,18 @@ export const TabDashboardView: React.FC<TabDashboardViewProps> = ({ tab, primary
       {/* Header Info */}
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-xl font-extrabold text-white tracking-tight flex items-center gap-2">
+          <h2 className="text-xl font-extrabold text-fg tracking-tight flex items-center gap-2">
             {tab.tab_name}
             <Badge variant="primary" size="sm" showDot>
-              LIVE ANALYTICS
+              RECOMMENDED
             </Badge>
           </h2>
-          <p className="text-xs text-gray-400 mt-1">{tab.description}</p>
+          <p className="text-xs text-fg-muted mt-1">{tab.description}</p>
         </div>
 
-        <div className="flex items-center gap-2 text-xs text-emerald-400 font-semibold bg-emerald-500/10 px-3 py-1.5 rounded-xl border border-emerald-500/30">
+        <div className="flex items-center gap-2 text-xs text-derived font-semibold bg-derived/10 px-3 py-1.5 rounded-xl border border-derived/30">
           <Sparkles className="w-3.5 h-3.5" />
-          <span>Stage 1 Verified Data</span>
+          <span>Chosen from your columns</span>
         </div>
       </div>
 

@@ -13,8 +13,8 @@ export const RelationshipCard: React.FC<RelationshipCardProps> = ({ relationship
     PRIMARY_KEY: <Key className="w-5 h-5 text-warning" />,
     FOREIGN_KEY: <Link className="w-5 h-5 text-primary" />,
     PARENT_CHILD: <GitMerge className="w-5 h-5 text-success" />,
-    CORRELATION_LINK: <Network className="w-5 h-5 text-purple-400" />,
-    SEMANTIC_LINK: <Network className="w-5 h-5 text-blue-400" />,
+    CORRELATION_LINK: <Network className="w-5 h-5 text-primary" />,
+    SEMANTIC_LINK: <Network className="w-5 h-5 text-primary" />,
   };
 
   const typeVariants = {
@@ -34,22 +34,22 @@ export const RelationshipCard: React.FC<RelationshipCardProps> = ({ relationship
             {relationship.relationship_type.replace('_', ' ')}
           </Badge>
         </div>
-        <span className="text-xs font-mono text-gray-400 bg-surface px-2 py-0.5 rounded border border-border">
+        <span className="text-xs font-mono text-fg-muted bg-surface px-2 py-0.5 rounded border border-border">
           {relationship.cardinality}
         </span>
       </div>
 
-      <div className="flex items-center gap-3 p-3 bg-surface rounded-lg border border-border mb-3 text-sm font-mono text-white">
+      <div className="flex items-center gap-3 p-3 bg-surface rounded-lg border border-border mb-3 text-sm font-mono text-fg">
         <span className="text-primary font-bold">{relationship.source_column}</span>
-        <ArrowRight className="w-4 h-4 text-gray-500 flex-shrink-0" />
+        <ArrowRight className="w-4 h-4 text-fg-subtle flex-shrink-0" />
         <span className="text-success font-bold">{relationship.target_column}</span>
       </div>
 
-      <p className="text-xs text-gray-300 mb-2">{relationship.reasoning}</p>
+      <p className="text-xs text-fg-2 mb-2">{relationship.reasoning}</p>
 
-      <div className="text-xs text-gray-400 flex items-center justify-between pt-2 border-t border-border">
+      <div className="text-xs text-fg-muted flex items-center justify-between pt-2 border-t border-border">
         <span>Confidence:</span>
-        <span className="font-semibold text-white">{(relationship.confidence * 100).toFixed(0)}%</span>
+        <span className="font-semibold text-fg">{(relationship.confidence * 100).toFixed(0)}%</span>
       </div>
     </Card>
   );

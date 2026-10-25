@@ -15,12 +15,12 @@ export const DecisionView: React.FC<DecisionViewProps> = ({ report }) => {
   return (
     <div className="space-y-6">
       {/* Executive Summary Card */}
-      <Card glass className="p-6 border-purple-800/30">
-        <div className="flex items-center gap-2 text-purple-400 font-semibold text-sm mb-2">
+      <Card glass className="p-6 border-primary/30">
+        <div className="flex items-center gap-2 text-primary font-semibold text-sm mb-2">
           <Lightbulb className="w-5 h-5" />
           <span>Strategic Executive Decision Summary</span>
         </div>
-        <p className="text-base text-gray-200 leading-relaxed mb-4">
+        <p className="text-base text-fg leading-relaxed mb-4">
           {report.executive_decision_summary}
         </p>
 
@@ -34,9 +34,9 @@ export const DecisionView: React.FC<DecisionViewProps> = ({ report }) => {
 
       {/* Decision Actions */}
       <div>
-        <h3 className="text-lg font-bold text-white mb-3">Recommended Decision Actions</h3>
+        <h3 className="text-lg font-bold text-fg mb-3">Recommended Decision Actions</h3>
         {report.primary_decisions.length === 0 ? (
-          <p className="text-sm text-gray-400" data-testid="no-decisions">
+          <p className="text-sm text-fg-muted" data-testid="no-decisions">
             Nothing in this data calls for a decision yet. Decisions here are only ever worked out from your own numbers.
           </p>
         ) : (
@@ -51,7 +51,7 @@ export const DecisionView: React.FC<DecisionViewProps> = ({ report }) => {
       {/* Scenario Options */}
       {report.scenario_options.length > 0 && (
         <div>
-          <h3 className="text-lg font-bold text-white mb-3">What-if (arithmetic on your own numbers, not a forecast)</h3>
+          <h3 className="text-lg font-bold text-fg mb-3">What-if (arithmetic on your own numbers, not a forecast)</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {report.scenario_options.map((sc, idx) => (
               <ScenarioOptionCard key={idx} scenario={sc} />

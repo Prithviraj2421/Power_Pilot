@@ -23,24 +23,24 @@ export const ApplyOutcome: React.FC<{ outcome: ApplyResponse }> = ({ outcome }) 
       {!outcome.dry_run && written.length > 0 && <SuccessCelebration written={written} reminder={outcome.reminder} />}
 
       <Card className="p-6">
-        <h3 className="mb-1 text-base font-bold text-white">
+        <h3 className="mb-1 text-base font-bold text-fg">
           {outcome.dry_run ? 'Check against Power BI' : 'What happened'}
         </h3>
         {outcome.dry_run && (
-          <p className="mb-3 text-xs text-gray-400">Nothing was added. Power BI's own engine ran each measure.</p>
+          <p className="mb-3 text-xs text-fg-muted">Nothing was added. Power BI's own engine ran each measure.</p>
         )}
         <ul className="space-y-2">
           {outcome.results.map((r) => (
-            <li key={`${r.kpi_id}`} className="rounded-xl border border-white/10 bg-surface p-3 text-sm">
+            <li key={`${r.kpi_id}`} className="rounded-xl border border-border bg-surface p-3 text-sm">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-semibold text-white">{r.name || r.kpi_id}</span>
+                <span className="font-semibold text-fg">{r.name || r.kpi_id}</span>
                 <Badge variant={LABEL[r.status].variant} showDot={false}>
                   {LABEL[r.status].text}
                 </Badge>
               </div>
-              <p className="mt-1 text-xs text-gray-300">{r.reason}</p>
+              <p className="mt-1 text-xs text-fg-2">{r.reason}</p>
               {(r.engine_value !== null || r.computed_value !== null) && (
-                <p className="mt-1 font-mono text-[11px] text-gray-500">
+                <p className="mt-1 font-mono text-[11px] text-fg-subtle">
                   Power BI: {number(r.engine_value)} · PowerPilot: {number(r.computed_value)}
                 </p>
               )}

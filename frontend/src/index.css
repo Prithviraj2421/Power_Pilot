@@ -1,91 +1,114 @@
+@import "@fontsource/inter/latin-400.css";
+@import "@fontsource/inter/latin-500.css";
+@import "@fontsource/inter/latin-600.css";
+@import "@fontsource/inter/latin-700.css";
+@import "@fontsource/jetbrains-mono/latin-400.css";
+@import "@fontsource/jetbrains-mono/latin-500.css";
+@import "@fontsource/jetbrains-mono/latin-600.css";
 @import "tailwindcss";
+@import "./theme/tokens.css";
 
-@theme {
-  --color-background: #080B11;
-  --color-card: #0E131F;
-  --color-surface: #121826;
-  --color-surface-hover: #1A2234;
-  --color-surface-active: #222B40;
-  --color-border: rgba(255, 255, 255, 0.08);
-  --color-border-hover: rgba(59, 130, 246, 0.35);
+/* `inline` keeps utilities pointing at the CSS variables, so switching [data-theme] restyles everything without a rebuild. */
+@theme inline {
+  --color-background: var(--pp-background);
+  --color-card: var(--pp-card);
+  --color-surface: var(--pp-surface);
+  --color-surface-hover: var(--pp-surface-hover);
+  --color-surface-active: var(--pp-surface-active);
+  --color-border: var(--pp-border);
+  --color-border-hover: var(--pp-border-hover);
 
-  --color-primary: #3B82F6;
-  --color-primary-hover: #2563EB;
-  --color-primary-muted: rgba(59, 130, 246, 0.12);
+  --color-fg: var(--pp-fg);
+  --color-fg-2: var(--pp-fg-2);
+  --color-fg-muted: var(--pp-fg-muted);
+  --color-fg-subtle: var(--pp-fg-subtle);
 
-  --color-success: #10B981;
-  --color-success-muted: rgba(16, 185, 129, 0.12);
+  --color-scrim: var(--pp-scrim);
 
-  --color-warning: #F59E0B;
-  --color-warning-muted: rgba(245, 158, 11, 0.12);
+  --color-primary: var(--pp-primary);
+  --color-primary-hover: var(--pp-primary-hover);
+  --color-primary-muted: var(--pp-primary-muted);
+  --color-on-primary: var(--pp-on-primary);
 
-  --color-danger: #EF4444;
-  --color-danger-muted: rgba(239, 68, 68, 0.12);
+  --color-success: var(--pp-success);
+  --color-success-muted: var(--pp-success-muted);
+  --color-warning: var(--pp-warning);
+  --color-warning-muted: var(--pp-warning-muted);
+  --color-danger: var(--pp-danger);
+  --color-danger-muted: var(--pp-danger-muted);
+  --color-derived: var(--pp-derived);
+  --color-derived-muted: var(--pp-derived-muted);
 
-  --font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-mono: "SF Mono", "Fira Code", monospace;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "Nirmala UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, Consolas, monospace;
 
-  --shadow-glass: 0 12px 40px 0 rgba(0, 0, 0, 0.55);
-  --shadow-glow-blue: 0 0 25px rgba(59, 130, 246, 0.25);
-  --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.4);
+  --shadow-glass: var(--pp-shadow-pop);
+  --shadow-glow: var(--pp-shadow-glow);
+  --shadow-card: var(--pp-shadow-card);
 }
 
 body {
-  background-color: var(--color-background);
-  color: #F3F4F6;
+  background-color: var(--pp-background);
+  color: var(--pp-fg);
   font-family: var(--font-sans);
   min-height: 100vh;
   letter-spacing: -0.01em;
   -webkit-font-smoothing: antialiased;
 }
 
-/* Linear Glassmorphism Utility */
+/* Every number lines up in columns. */
+.tabular,
+.font-mono {
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid var(--pp-primary);
+  outline-offset: 2px;
+}
+
+/* Glass is used on the command palette and the navbar only. */
 .glass-panel {
-  background: rgba(14, 19, 31, 0.75);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--color-border);
+  background: color-mix(in srgb, var(--pp-card) 82%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--pp-border);
 }
 
 .glass-panel:hover {
-  border-color: var(--color-border-hover);
+  border-color: var(--pp-border-hover);
 }
 
-/* Micro Radial Glow Backgrounds */
-.radial-glow-blue {
-  background: radial-gradient(circle at 50% 0%, rgba(59, 130, 246, 0.15), transparent 70%);
+/* One quiet wash of the accent behind a hero; the only gradient in the product. */
+.radial-glow {
+  background: radial-gradient(circle at 50% 0%, var(--pp-primary-muted), transparent 70%);
 }
 
-.radial-glow-purple {
-  background: radial-gradient(circle at 50% 0%, rgba(139, 92, 246, 0.15), transparent 70%);
-}
-
-/* Linear Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #080B11;
+  background: var(--pp-background);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.15);
+  background: var(--pp-border);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.3);
+  background: var(--pp-fg-subtle);
 }
 
-/* Custom Pulse Glow Animation */
+/* "Live" pulse: used only where something is being verified or is connected. */
 @keyframes glowPulse {
   0%, 100% {
-    box-shadow: 0 0 15px rgba(59, 130, 246, 0.2);
+    box-shadow: 0 0 12px color-mix(in srgb, var(--pp-primary) 20%, transparent);
   }
   50% {
-    box-shadow: 0 0 30px rgba(59, 130, 246, 0.4);
+    box-shadow: 0 0 24px color-mix(in srgb, var(--pp-primary) 40%, transparent);
   }
 }
 
@@ -114,6 +137,6 @@ body {
 .animate-rise-in { animation: riseIn 0.4s ease-out both; }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-pop-in, .animate-rise-in { animation: none; }
+  .animate-pop-in, .animate-rise-in, .animate-glow { animation: none; }
   .animate-draw-check { animation: none; stroke-dashoffset: 0; }
 }

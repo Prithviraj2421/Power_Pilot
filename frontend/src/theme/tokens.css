@@ -1,0 +1,76 @@
+﻿/* Design tokens. The reasoning for every value is in design-system/powerpilot/MASTER.md.
+   Dark is the default; [data-theme='light'] overrides. Components use the Tailwind names mapped in index.css (bg-card, text-fg, border-border ...). */
+
+:root {
+  color-scheme: dark;
+
+  --pp-background: #070b14;
+  --pp-card: #0c1220;
+  --pp-surface: #111a2b;
+  --pp-surface-hover: #172238;
+  --pp-surface-active: #1d2b45;
+  --pp-border: rgba(148, 163, 184, 0.16);
+  --pp-border-hover: rgba(34, 211, 238, 0.4);
+
+  --pp-fg: #f1f5f9;
+  --pp-fg-2: #cbd5e1;
+  --pp-fg-muted: #94a3b8;
+  --pp-fg-subtle: #7c8ba3;
+
+  /* the ONE accent */
+  --pp-primary: #22d3ee;
+  --pp-primary-hover: #67e8f9;
+  --pp-primary-muted: rgba(34, 211, 238, 0.12);
+  --pp-on-primary: #04141a;
+
+  /* fixed meanings: verified / ambiguous / failed / derived */
+  --pp-success: #34d399;
+  --pp-success-muted: rgba(52, 211, 153, 0.12);
+  --pp-warning: #fbbf24;
+  --pp-warning-muted: rgba(251, 191, 36, 0.12);
+  --pp-danger: #f87171;
+  --pp-danger-muted: rgba(248, 113, 113, 0.12);
+  --pp-derived: #94a3b8;
+  --pp-derived-muted: rgba(148, 163, 184, 0.12);
+
+  --pp-shadow-card: 0 4px 20px rgba(0, 0, 0, 0.4);
+  --pp-shadow-pop: 0 12px 40px rgba(0, 0, 0, 0.55);
+  --pp-shadow-glow: 0 0 22px rgba(34, 211, 238, 0.22);
+  --pp-scrim: rgba(3, 6, 12, 0.7);
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+
+  --pp-background: #f6f8fb;
+  --pp-card: #ffffff;
+  --pp-surface: #edf1f7;
+  --pp-surface-hover: #e2e8f1;
+  --pp-surface-active: #d5ddea;
+  --pp-border: rgba(15, 23, 42, 0.14);
+  --pp-border-hover: rgba(14, 116, 144, 0.5);
+
+  --pp-fg: #0b1220;
+  --pp-fg-2: #263447;
+  --pp-fg-muted: #475569;
+  --pp-fg-subtle: #5b6b80;
+
+  --pp-primary: #0e7490;
+  --pp-primary-hover: #155e75;
+  --pp-primary-muted: rgba(14, 116, 144, 0.1);
+  --pp-on-primary: #ffffff;
+
+  --pp-success: #047857;
+  --pp-success-muted: rgba(4, 120, 87, 0.1);
+  --pp-warning: #9a4a07;
+  --pp-warning-muted: rgba(154, 74, 7, 0.1);
+  --pp-danger: #b91c1c;
+  --pp-danger-muted: rgba(185, 28, 28, 0.1);
+  --pp-derived: #475569;
+  --pp-derived-muted: rgba(71, 85, 105, 0.1);
+
+  --pp-shadow-card: 0 2px 10px rgba(15, 23, 42, 0.08);
+  --pp-shadow-pop: 0 12px 40px rgba(15, 23, 42, 0.18);
+  --pp-shadow-glow: 0 0 0 transparent;
+  --pp-scrim: rgba(15, 23, 42, 0.45);
+}

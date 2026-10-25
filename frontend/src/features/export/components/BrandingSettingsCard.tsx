@@ -21,14 +21,14 @@ export const BrandingSettingsCard: React.FC<BrandingSettingsCardProps> = ({
 }) => {
   return (
     <Card glass className="p-6 border-primary/30">
-      <div className="flex items-center gap-2 text-white font-bold text-base mb-4">
+      <div className="flex items-center gap-2 text-fg font-bold text-base mb-4">
         <Building2 className="w-5 h-5 text-primary" />
         <span>Enterprise Branding & Report Headers</span>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div>
-          <label className="text-xs font-semibold text-gray-400 uppercase tracking-wider block mb-1.5 flex items-center gap-1.5">
+          <label className="text-xs font-semibold text-fg-muted uppercase tracking-wider block mb-1.5 flex items-center gap-1.5">
             <Building2 className="w-3.5 h-3.5 text-primary" />
             Company Name
           </label>
@@ -36,13 +36,13 @@ export const BrandingSettingsCard: React.FC<BrandingSettingsCardProps> = ({
             type="text"
             value={companyName}
             onChange={(e) => setCompanyName(e.target.value)}
-            className="w-full bg-surface border border-border rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-primary/50"
+            className="w-full bg-surface border border-border rounded-lg px-3 py-2 text-sm text-fg focus:outline-none focus:ring-2 focus:ring-primary/50"
             placeholder="e.g. Acme Corporation"
           />
         </div>
 
         <div>
-          <label className="text-xs font-semibold text-gray-400 uppercase tracking-wider block mb-1.5 flex items-center gap-1.5">
+          <label className="text-xs font-semibold text-fg-muted uppercase tracking-wider block mb-1.5 flex items-center gap-1.5">
             <UserCheck className="w-3.5 h-3.5 text-success" />
             Prepared For
           </label>
@@ -50,13 +50,13 @@ export const BrandingSettingsCard: React.FC<BrandingSettingsCardProps> = ({
             type="text"
             value={preparedFor}
             onChange={(e) => setPreparedFor(e.target.value)}
-            className="w-full bg-surface border border-border rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-primary/50"
+            className="w-full bg-surface border border-border rounded-lg px-3 py-2 text-sm text-fg focus:outline-none focus:ring-2 focus:ring-primary/50"
             placeholder="e.g. Executive Board"
           />
         </div>
 
         <div>
-          <label className="text-xs font-semibold text-gray-400 uppercase tracking-wider block mb-1.5 flex items-center gap-1.5">
+          <label className="text-xs font-semibold text-fg-muted uppercase tracking-wider block mb-1.5 flex items-center gap-1.5">
             <Shield className="w-3.5 h-3.5 text-warning" />
             Prepared By
           </label>
@@ -64,7 +64,7 @@ export const BrandingSettingsCard: React.FC<BrandingSettingsCardProps> = ({
             type="text"
             value={preparedBy}
             onChange={(e) => setPreparedBy(e.target.value)}
-            className="w-full bg-surface border border-border rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-primary/50"
+            className="w-full bg-surface border border-border rounded-lg px-3 py-2 text-sm text-fg focus:outline-none focus:ring-2 focus:ring-primary/50"
             placeholder="e.g. PowerPilot Intelligence"
           />
         </div>

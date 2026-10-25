@@ -24,7 +24,7 @@ export const CopilotQuickPrompts: React.FC<CopilotQuickPromptsProps> = ({
 }) => {
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <div className="flex items-center gap-1.5 text-xs font-semibold text-gray-400 uppercase tracking-wider mr-1">
+      <div className="flex items-center gap-1.5 text-xs font-semibold text-fg-muted uppercase tracking-wider mr-1">
         <Sparkles className="w-3.5 h-3.5 text-primary" />
         <span>Suggested Prompts:</span>
       </div>
@@ -33,7 +33,7 @@ export const CopilotQuickPrompts: React.FC<CopilotQuickPromptsProps> = ({
           key={idx}
           disabled={disabled}
           onClick={() => onSelectPrompt(prompt)}
-          className="text-xs bg-surface border border-border hover:border-primary/50 text-gray-300 hover:text-white px-3 py-1.5 rounded-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+          className="text-xs bg-surface border border-border hover:border-primary/50 text-fg-2 hover:text-fg px-3 py-1.5 rounded-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {prompt}
         </button>

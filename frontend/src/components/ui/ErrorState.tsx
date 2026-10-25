@@ -26,8 +26,8 @@ export const ErrorState: React.FC<ErrorStateProps> = ({
       <div className="p-3 bg-danger-muted rounded-full mb-3 text-danger">
         <AlertTriangle className="w-8 h-8" />
       </div>
-      <h3 className="text-lg font-semibold text-white mb-1">{title}</h3>
-      <p className="text-sm text-gray-300 max-w-md mb-6">{message}</p>
+      <h3 className="text-lg font-semibold text-fg mb-1">{title}</h3>
+      <p className="text-sm text-fg-2 max-w-md mb-6">{message}</p>
       {onRetry && (
         <Button variant="outline" size="sm" onClick={onRetry} leftIcon={<RefreshCw className="w-4 h-4" />}>
           Try Again

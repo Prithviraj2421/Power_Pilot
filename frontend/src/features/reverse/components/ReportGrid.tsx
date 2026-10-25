@@ -23,7 +23,7 @@ export const ReportGrid: React.FC<ReportGridProps> = ({ report, selectedId, onSe
 
   return (
     <Card className="space-y-4 p-5" data-testid="report-grid">
-      <ul className="flex flex-wrap gap-3 text-xs text-gray-300" aria-label="Colour key">
+      <ul className="flex flex-wrap gap-3 text-xs text-fg-2" aria-label="Colour key">
         {LEGEND.map(({ status, text }) => (
           <li key={status} className="flex items-center gap-1.5">
             <span className={cn('inline-block h-3 w-3 rounded border', STATUS_STYLE[status])} aria-hidden />
@@ -34,7 +34,7 @@ export const ReportGrid: React.FC<ReportGridProps> = ({ report, selectedId, onSe
 
       {report.layout.map((sheet) => (
         <div key={sheet.name} className="overflow-x-auto">
-          <h4 className="mb-2 text-xs font-semibold uppercase tracking-wide text-gray-400">{sheet.name}</h4>
+          <h4 className="mb-2 text-xs font-semibold uppercase tracking-wide text-fg-muted">{sheet.name}</h4>
           <table className="border-separate border-spacing-1 text-sm" aria-label={`Report ${sheet.name}`}>
             <tbody>
               {gridRows(sheet).map((row) => (
@@ -84,7 +84,7 @@ export const ReportGrid: React.FC<ReportGridProps> = ({ report, selectedId, onSe
         </div>
       ))}
       {report.cells.some((c) => c.basis === 'cleaned') && (
-        <p className="text-xs text-gray-400">* Matches the cleaned data, not the raw table (dashed outline).</p>
+        <p className="text-xs text-fg-muted">* Matches the cleaned data, not the raw table (dashed outline).</p>
       )}
     </Card>
   );

@@ -19,8 +19,8 @@ export const ReverseStudioView: React.FC = () => {
   return (
     <div className="space-y-6">
       <ReportUpload file={reverse.file} running={reverse.running} error={reverse.error} onFile={reverse.chooseFile} onRun={() => void reverse.run()}>
-        <p className="text-xs text-gray-400">
-          The numbers are checked against <strong className="text-gray-200">{currentDatasetName ?? 'your dataset'}</strong>, as you uploaded it (before any cleaning).
+        <p className="text-xs text-fg-muted">
+          The numbers are checked against <strong className="text-fg">{currentDatasetName ?? 'your dataset'}</strong>, as you uploaded it (before any cleaning).
         </p>
       </ReportUpload>
       {reverse.report && <ReverseResults report={reverse.report} selectedId={reverse.selectedId} onSelect={reverse.select} />}

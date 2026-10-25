@@ -12,8 +12,8 @@ export const RelationshipsView: React.FC<RelationshipsViewProps> = ({ report }) 
   return (
     <div className="space-y-6">
       <div>
-        <h3 className="text-lg font-bold text-white mb-1">Entity Relationships & Key Linkages</h3>
-        <p className="text-xs text-gray-400">
+        <h3 className="text-lg font-bold text-fg mb-1">Entity Relationships & Key Linkages</h3>
+        <p className="text-xs text-fg-muted">
           Detected Primary Keys, Foreign Keys, Dimensional Parent-Child Hierarchies, and Semantic Associations for Data Modeling.
         </p>
       </div>

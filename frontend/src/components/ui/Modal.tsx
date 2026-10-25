@@ -42,7 +42,7 @@ export const Modal: React.FC<ModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-fade-in">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-scrim backdrop-blur-sm animate-fade-in">
       <div
         className={cn(
           'w-full bg-card border border-border rounded-xl shadow-glass overflow-hidden flex flex-col max-h-[90vh]',
@@ -51,10 +51,10 @@ export const Modal: React.FC<ModalProps> = ({
       >
         {title && (
           <div className="flex items-center justify-between px-6 py-4 border-b border-border">
-            <h3 className="text-lg font-semibold text-white">{title}</h3>
+            <h3 className="text-lg font-semibold text-fg">{title}</h3>
             <button
               onClick={onClose}
-              className="text-gray-400 hover:text-white transition-colors p-1 rounded-lg hover:bg-surface"
+              className="text-fg-muted hover:text-fg transition-colors p-1 rounded-lg hover:bg-surface"
             >
               <X className="w-5 h-5" />
             </button>

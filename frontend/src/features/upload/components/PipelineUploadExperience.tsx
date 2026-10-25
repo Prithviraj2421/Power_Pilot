@@ -49,28 +49,25 @@ export const PipelineUploadExperience: React.FC<PipelineUploadExperienceProps> =
   ];
 
   return (
-    <div className="w-full max-w-4xl mx-auto p-8 bg-card/80 backdrop-blur-2xl border border-white/10 rounded-3xl shadow-glass relative overflow-hidden">
-      {/* Background Radial Glow */}
-      <div className="absolute -top-32 -left-32 w-64 h-64 bg-primary/20 rounded-full blur-3xl animate-pulse pointer-events-none" />
-      <div className="absolute -bottom-32 -right-32 w-64 h-64 bg-purple-500/20 rounded-full blur-3xl animate-pulse pointer-events-none" />
+    <div className="w-full max-w-4xl mx-auto p-8 bg-card/80 backdrop-blur-2xl border border-border rounded-3xl shadow-glass relative overflow-hidden">
 
       {/* Header Telemetry */}
-      <div className="flex items-center justify-between mb-8 pb-4 border-b border-white/10">
+      <div className="flex items-center justify-between mb-8 pb-4 border-b border-border">
         <div className="flex items-center gap-3">
-          <div className="p-2.5 bg-primary/20 text-primary rounded-2xl border border-primary/40 shadow-glow-blue">
+          <div className="p-2.5 bg-primary/20 text-primary rounded-2xl border border-primary/40 shadow-glow">
             <Sparkles className="w-6 h-6 animate-spin" />
           </div>
           <div>
-            <h3 className="text-lg font-extrabold text-white tracking-tight">
+            <h3 className="text-lg font-extrabold text-fg tracking-tight">
               Executing PowerPilot Intelligence Pipeline
             </h3>
-            <p className="text-xs text-gray-400">
+            <p className="text-xs text-fg-muted">
               Dataset: <span className="text-primary font-semibold">{datasetName}</span> | 12 Pipeline Stages
             </p>
           </div>
         </div>
 
-        <div className="px-4 py-1.5 bg-emerald-500/10 border border-emerald-500/30 rounded-full text-emerald-400 font-mono text-xs font-bold animate-pulse">
+        <div className="px-4 py-1.5 bg-success/10 border border-success/30 rounded-full text-success font-mono text-xs font-bold animate-pulse">
           STAGE {Math.min(currentStageIndex + 1, 12)} / 12
         </div>
       </div>
@@ -89,31 +86,31 @@ export const PipelineUploadExperience: React.FC<PipelineUploadExperienceProps> =
               transition={{ duration: 0.3, delay: idx * 0.05 }}
               className={`p-4 rounded-2xl border transition-all duration-300 relative ${
                 isActive
-                  ? 'bg-primary/15 border-primary/60 shadow-glow-blue scale-[1.02]'
+                  ? 'bg-primary/15 border-primary/60 shadow-glow scale-[1.02]'
                   : isDone
-                  ? 'bg-emerald-500/5 border-emerald-500/30'
-                  : 'bg-surface/50 border-white/5 opacity-50'
+                  ? 'bg-success/5 border-success/30'
+                  : 'bg-surface/50 border-border/50 opacity-50'
               }`}
             >
               <div className="flex items-center gap-3">
                 <div
                   className={`p-2 rounded-xl border transition-colors ${
                     isActive
-                      ? 'bg-primary text-white border-primary/80 animate-pulse'
+                      ? 'bg-primary text-on-primary border-primary/80 animate-pulse'
                       : isDone
-                      ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40'
-                      : 'bg-white/5 text-gray-400 border-white/5'
+                      ? 'bg-success/20 text-success border-success/40'
+                      : 'bg-fg/5 text-fg-muted border-border/50'
                   }`}
                 >
                   {stage.icon}
                 </div>
 
                 <div className="flex-1 min-w-0">
-                  <span className="text-xs font-bold text-white block truncate">{stage.label}</span>
-                  <span className="text-[11px] text-gray-400 block truncate">{stage.subtext}</span>
+                  <span className="text-xs font-bold text-fg block truncate">{stage.label}</span>
+                  <span className="text-[11px] text-fg-muted block truncate">{stage.subtext}</span>
                 </div>
 
-                {isDone && <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0" />}
+                {isDone && <CheckCircle2 className="w-4 h-4 text-success flex-shrink-0" />}
               </div>
             </motion.div>
           );

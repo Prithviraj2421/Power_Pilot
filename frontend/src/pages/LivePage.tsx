@@ -21,7 +21,7 @@ export const LivePage: React.FC = () => {
       <PageContainer>
         <div className="mx-auto flex max-w-2xl flex-col items-center gap-4 py-24">
           <LoadingSpinner />
-          <p className="text-sm text-gray-400">Connecting to your open Power BI model…</p>
+          <p className="text-sm text-fg-muted">Connecting to your open Power BI model…</p>
         </div>
       </PageContainer>
     );
@@ -40,7 +40,7 @@ export const LivePage: React.FC = () => {
           <EmptyState
             title={title}
             description={live.error ?? 'Something went wrong.'}
-            icon={<PlugZap className="h-12 w-12 text-gray-500" />}
+            icon={<PlugZap className="h-12 w-12 text-fg-subtle" />}
             action={
               live.phase === 'disconnected' ? (
                 <Button onClick={() => void live.refresh()} leftIcon={<RefreshCw className="h-4 w-4" />}>
@@ -61,9 +61,9 @@ export const LivePage: React.FC = () => {
     <PageContainer>
       <div className="mx-auto max-w-6xl space-y-6 py-8">
         <header>
-          <h1 className="text-2xl font-bold text-white">PowerPilot for Power BI</h1>
-          <p className="mt-1 text-sm text-gray-400">
-            Connected to your open model{server ? <> on <code className="text-gray-300">{server}</code></> : null}.
+          <h1 className="text-2xl font-bold text-fg">PowerPilot for Power BI</h1>
+          <p className="mt-1 text-sm text-fg-muted">
+            Connected to your open model{server ? <> on <code className="text-fg-2">{server}</code></> : null}.
             PowerPilot reads your tables, checks each KPI against Power BI's own engine, and adds only the ones that
             match.
           </p>
@@ -78,7 +78,7 @@ export const LivePage: React.FC = () => {
         />
 
         {live.actionError && (
-          <Card className="border-red-500/30 p-4 text-sm text-red-300" role="alert">
+          <Card className="border-danger/30 p-4 text-sm text-danger" role="alert">
             {live.actionError}
           </Card>
         )}
@@ -86,7 +86,7 @@ export const LivePage: React.FC = () => {
         {live.analysis && (
           <>
             {live.analysis.skipped.length > 0 && (
-              <Card className="p-4 text-xs text-gray-400">
+              <Card className="p-4 text-xs text-fg-muted">
                 Skipped: {live.analysis.skipped.map((s) => `${s.table} (${s.reason})`).join('; ')}
               </Card>
             )}
@@ -97,13 +97,13 @@ export const LivePage: React.FC = () => {
 
             <Card className="p-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="text-sm text-gray-300">
+                <div className="text-sm text-fg-2">
                   {selectedCount} selected
                   <button type="button" className="ml-3 text-xs text-primary hover:underline" onClick={live.selectAllWritable} disabled={live.writableCount === 0}>
                     Select all verified
                   </button>
                   {selectedCount > 0 && (
-                    <button type="button" className="ml-3 text-xs text-gray-400 hover:underline" onClick={live.clearSelection}>
+                    <button type="button" className="ml-3 text-xs text-fg-muted hover:underline" onClick={live.clearSelection}>
                       Clear
                     </button>
                   )}

@@ -11,8 +11,8 @@ export const PowerBIStudioView: React.FC = () => {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h3 className="text-lg font-bold text-white mb-1">Power BI Integration Studio</h3>
-          <p className="text-xs text-gray-400">
+          <h3 className="text-lg font-bold text-fg mb-1">Power BI Integration Studio</h3>
+          <p className="text-xs text-fg-muted">
             Export generated DAX measures, Tabular Model BIM schemas, and Power Query M transformations for Power BI Desktop.
           </p>
         </div>

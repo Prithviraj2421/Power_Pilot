@@ -20,7 +20,7 @@ const message = (error: unknown) => (error instanceof Error ? error.message : 'S
 
 const Section: React.FC<{ title: string; testId?: string; children: React.ReactNode }> = ({ title, testId, children }) => (
   <section className="space-y-1" data-testid={testId}>
-    <h5 className="text-xs font-semibold uppercase tracking-wide text-gray-400">{title}</h5>
+    <h5 className="text-xs font-semibold uppercase tracking-wide text-fg-muted">{title}</h5>
     {children}
   </section>
 );
@@ -97,27 +97,27 @@ export const ExplainPanel: React.FC<ExplainPanelProps> = ({ datasetId, kpiName }
 
   if (!card) {
     return (
-      <div className="rounded-xl border border-border bg-background p-4 text-xs text-gray-400" data-testid="explain-panel" role="region" aria-label={`Explanation of ${kpiName}`}>
-        {error ? <span role="alert" className="text-red-300">{error}</span> : 'Loading the explanation...'}
+      <div className="rounded-xl border border-border bg-background p-4 text-xs text-fg-muted" data-testid="explain-panel" role="region" aria-label={`Explanation of ${kpiName}`}>
+        {error ? <span role="alert" className="text-danger">{error}</span> : 'Loading the explanation...'}
       </div>
     );
   }
 
   const t = card.titles;
   return (
-    <div className="space-y-4 rounded-xl border border-border bg-background p-4 text-sm text-gray-200" data-testid="explain-panel" role="region" aria-label={`Explanation of ${kpiName}`}>
+    <div className="space-y-4 rounded-xl border border-border bg-background p-4 text-sm text-fg" data-testid="explain-panel" role="region" aria-label={`Explanation of ${kpiName}`}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <div className="text-xl font-bold text-white" data-testid="explain-value">
+          <div className="text-xl font-bold text-fg" data-testid="explain-value">
             {card.value_text ?? 'n/a'}
           </div>
-          {card.value_words && <div className="text-xs text-gray-400">{card.value_words}</div>}
+          {card.value_words && <div className="text-xs text-fg-muted">{card.value_words}</div>}
         </div>
-        <label className="text-xs text-gray-400">
+        <label className="text-xs text-fg-muted">
           Language{' '}
           <select
             aria-label="Language"
-            className="rounded border border-border bg-card px-2 py-1 text-gray-100"
+            className="rounded border border-border bg-card px-2 py-1 text-fg"
             value={lang}
             onChange={(event) => setLang(event.target.value as ExplainLanguage)}
           >
@@ -130,7 +130,7 @@ export const ExplainPanel: React.FC<ExplainPanelProps> = ({ datasetId, kpiName }
         </label>
       </div>
 
-      {card.rephrased && card.rephrase_note && <p className="text-[11px] text-gray-500">{card.rephrase_note}</p>}
+      {card.rephrased && card.rephrase_note && <p className="text-[11px] text-fg-subtle">{card.rephrase_note}</p>}
 
       <Section title={t.question}>
         <p>{card.question}</p>
@@ -145,7 +145,7 @@ export const ExplainPanel: React.FC<ExplainPanelProps> = ({ datasetId, kpiName }
           <div className="overflow-x-auto">
             <table className="w-full text-xs">
               <thead>
-                <tr className="text-left text-gray-400">
+                <tr className="text-left text-fg-muted">
                   <th className="pr-3">row</th>
                   {card.rows.columns.map((column) => (
                     <th key={column} className="pr-3">
@@ -157,7 +157,7 @@ export const ExplainPanel: React.FC<ExplainPanelProps> = ({ datasetId, kpiName }
               <tbody>
                 {card.rows.sample.map((row, index) => (
                   <tr key={index}>
-                    <td className="pr-3 text-gray-500">{String(row.row)}</td>
+                    <td className="pr-3 text-fg-subtle">{String(row.row)}</td>
                     {card.rows.columns.map((column) => (
                       <td key={column} className="pr-3">
                         {row[column] === null ? '' : String(row[column])}
@@ -169,14 +169,14 @@ export const ExplainPanel: React.FC<ExplainPanelProps> = ({ datasetId, kpiName }
             </table>
           </div>
         )}
-        <p className="text-[11px] text-gray-500">{card.rows.note}</p>
+        <p className="text-[11px] text-fg-subtle">{card.rows.note}</p>
       </Section>
 
       <Section title={t.why} testId="explain-why">
         {card.why_columns.map((choice) => (
           <div key={choice.role} className="space-y-0.5">
             <p>{choice.text}</p>
-            <ul className="list-disc pl-5 text-xs text-gray-400">
+            <ul className="list-disc pl-5 text-xs text-fg-muted">
               {choice.alternatives.map((alternative) => (
                 <li key={alternative.column}>{alternative.reason}</li>
               ))}
@@ -193,7 +193,7 @@ export const ExplainPanel: React.FC<ExplainPanelProps> = ({ datasetId, kpiName }
 
       {card.warnings.length > 0 && (
         <Section title={t.warnings} testId="explain-warnings">
-          <ul className="list-disc pl-5 text-amber-300">
+          <ul className="list-disc pl-5 text-warning">
             {card.warnings.map((warning) => (
               <li key={warning}>{warning}</li>
             ))}
@@ -222,7 +222,7 @@ export const ExplainPanel: React.FC<ExplainPanelProps> = ({ datasetId, kpiName }
           </div>
         )}
         {answered === 'yes' && (
-          <p className="flex items-center gap-1 text-xs text-green-300">
+          <p className="flex items-center gap-1 text-xs text-success">
             <CheckCircle2 className="h-3.5 w-3.5" aria-hidden /> Thanks, noted.
           </p>
         )}
@@ -232,7 +232,7 @@ export const ExplainPanel: React.FC<ExplainPanelProps> = ({ datasetId, kpiName }
         <p>
           <span className="font-semibold">{card.confidence.text}</span>
         </p>
-        <ul className="list-disc pl-5 text-xs text-gray-400">
+        <ul className="list-disc pl-5 text-xs text-fg-muted">
           {card.confidence.reasons.map((reason) => (
             <li key={reason}>{reason}</li>
           ))}
@@ -244,14 +244,14 @@ export const ExplainPanel: React.FC<ExplainPanelProps> = ({ datasetId, kpiName }
           This is wrong → pick the right column
         </Button>
         {done && (
-          <p className="text-xs text-green-300" role="status">
+          <p className="text-xs text-success" role="status">
             {done}
           </p>
         )}
-        {alternatives !== null && alternatives.length === 0 && <p className="text-xs text-gray-400">There is no other column this KPI could use.</p>}
+        {alternatives !== null && alternatives.length === 0 && <p className="text-xs text-fg-muted">There is no other column this KPI could use.</p>}
         {alternatives?.map((role) => (
           <fieldset key={role.role} className="space-y-1 rounded-lg border border-border p-3">
-            <legend className="px-1 text-xs text-gray-300">
+            <legend className="px-1 text-xs text-fg-2">
               Column for the {role.role} (now '{role.chosen}')
             </legend>
             {role.options.map((option) => (
@@ -268,7 +268,7 @@ export const ExplainPanel: React.FC<ExplainPanelProps> = ({ datasetId, kpiName }
                 />
                 <span>
                   {option.column}
-                  {option.refused && <span className="text-gray-500"> — {option.reason}</span>}
+                  {option.refused && <span className="text-fg-subtle"> — {option.reason}</span>}
                 </span>
               </label>
             ))}
@@ -276,7 +276,7 @@ export const ExplainPanel: React.FC<ExplainPanelProps> = ({ datasetId, kpiName }
               Use this column
             </Button>
             {refusal?.role === role.role && (
-              <div className="space-y-1 text-xs text-amber-300" role="alert">
+              <div className="space-y-1 text-xs text-warning" role="alert">
                 <p>{refusal.reason}</p>
                 <Button size="sm" variant="outline" disabled={busy} onClick={() => void apply(refusal.role, refusal.column, true)}>
                   Use it anyway
@@ -288,7 +288,7 @@ export const ExplainPanel: React.FC<ExplainPanelProps> = ({ datasetId, kpiName }
       </div>
 
       {error && (
-        <p className="text-xs text-red-300" role="alert">
+        <p className="text-xs text-danger" role="alert">
           {error}
         </p>
       )}
@@ -297,8 +297,8 @@ export const ExplainPanel: React.FC<ExplainPanelProps> = ({ datasetId, kpiName }
         <div className="overflow-x-auto rounded-lg border border-border bg-card p-3 font-mono text-[11px]">
           {card.technical.lines.map((line, index) => (
             <div key={index} style={{ paddingLeft: `${line.indent * 16}px` }}>
-              <span className="text-blue-300">{line.code}</span>
-              {line.text && <span className="text-gray-500">{`   // ${line.text}`}</span>}
+              <span className="text-primary">{line.code}</span>
+              {line.text && <span className="text-fg-subtle">{`   // ${line.text}`}</span>}
             </div>
           ))}
         </div>

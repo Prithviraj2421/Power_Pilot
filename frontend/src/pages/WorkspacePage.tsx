@@ -50,7 +50,7 @@ export const WorkspacePage: React.FC = () => {
       <PageContainer>
         <div className="max-w-2xl mx-auto py-24 flex flex-col items-center gap-4">
           <LoadingSpinner />
-          <p className="text-sm text-gray-400">Restoring your workspace…</p>
+          <p className="text-sm text-fg-muted">Restoring your workspace…</p>
         </div>
       </PageContainer>
     );

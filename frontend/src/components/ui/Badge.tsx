@@ -16,21 +16,21 @@ export const Badge: React.FC<BadgeProps> = ({
   ...props
 }) => {
   const variants = {
-    primary: 'bg-blue-500/10 text-blue-400 border-blue-500/30',
-    success: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30',
-    warning: 'bg-amber-500/10 text-amber-400 border-amber-500/30',
-    danger: 'bg-red-500/10 text-red-400 border-red-500/30',
-    info: 'bg-sky-500/10 text-sky-400 border-sky-500/30',
-    purple: 'bg-purple-500/10 text-purple-400 border-purple-500/30',
+    primary: 'bg-primary/10 text-primary border-primary/30',
+    success: 'bg-success/10 text-success border-success/30',
+    warning: 'bg-warning/10 text-warning border-warning/30',
+    danger: 'bg-danger/10 text-danger border-danger/30',
+    info: 'bg-primary/10 text-primary border-primary/30',
+    purple: 'bg-primary/10 text-primary border-primary/30',
   };
 
   const dotColors = {
-    primary: 'bg-blue-400',
-    success: 'bg-emerald-400',
-    warning: 'bg-amber-400',
-    danger: 'bg-red-400',
-    info: 'bg-sky-400',
-    purple: 'bg-purple-400',
+    primary: 'bg-primary',
+    success: 'bg-success',
+    warning: 'bg-warning',
+    danger: 'bg-danger',
+    info: 'bg-primary',
+    purple: 'bg-primary',
   };
 
   const sizes = {

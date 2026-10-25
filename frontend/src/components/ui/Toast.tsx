@@ -36,12 +36,12 @@ export const ToastItem: React.FC<{ toast: ToastMessage }> = ({ toast }) => {
     >
       <div className="mt-0.5">{icons[toast.type]}</div>
       <div className="flex-1">
-        <h4 className="text-sm font-semibold text-white">{toast.title}</h4>
-        {toast.message && <p className="text-xs text-gray-300 mt-1">{toast.message}</p>}
+        <h4 className="text-sm font-semibold text-fg">{toast.title}</h4>
+        {toast.message && <p className="text-xs text-fg-2 mt-1">{toast.message}</p>}
       </div>
       <button
         onClick={() => removeToast(toast.id)}
-        className="text-gray-400 hover:text-white transition-colors"
+        className="text-fg-muted hover:text-fg transition-colors"
       >
         <X className="w-4 h-4" />
       </button>

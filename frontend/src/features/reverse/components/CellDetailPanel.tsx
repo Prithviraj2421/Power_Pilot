@@ -6,19 +6,19 @@ import { EVIDENCE_TEXT, STATUS_BADGE, STATUS_LABEL, formatValue } from '../rever
 
 const Section: React.FC<{ title: string; children: React.ReactNode }> = ({ title, children }) => (
   <section className="space-y-1">
-    <h5 className="text-[11px] font-semibold uppercase tracking-wide text-gray-400">{title}</h5>
+    <h5 className="text-[11px] font-semibold uppercase tracking-wide text-fg-muted">{title}</h5>
     {children}
   </section>
 );
 
 const Code: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <pre className="overflow-x-auto whitespace-pre-wrap rounded-lg border border-white/10 bg-surface p-2 font-mono text-xs text-gray-200">{children}</pre>
+  <pre className="overflow-x-auto whitespace-pre-wrap rounded-lg border border-border bg-surface p-2 font-mono text-xs text-fg">{children}</pre>
 );
 
 export const CellDetailPanel: React.FC<{ cell: ReverseCell | null }> = ({ cell }) => {
   if (!cell) {
     return (
-      <Card className="p-5 text-sm text-gray-400" data-testid="cell-detail-empty">
+      <Card className="p-5 text-sm text-fg-muted" data-testid="cell-detail-empty">
         Click a number in the report to see the formula behind it, how it was proven, or why it could not be.
       </Card>
     );
@@ -32,11 +32,11 @@ export const CellDetailPanel: React.FC<{ cell: ReverseCell | null }> = ({ cell }
     <Card className="space-y-4 p-5" role="region" aria-label="Cell details" data-testid="cell-detail">
       <header className="flex flex-wrap items-start justify-between gap-2">
         <div>
-          <p className="text-xs text-gray-400">
+          <p className="text-xs text-fg-muted">
             {t.sheet} · {t.cell_ref}
             {place ? ` · ${place}` : ''}
           </p>
-          <p className="font-mono text-2xl font-bold text-white">{t.shown_text}</p>
+          <p className="font-mono text-2xl font-bold text-fg">{t.shown_text}</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <Badge variant={STATUS_BADGE[cell.status]} showDot={false}>
@@ -52,16 +52,16 @@ export const CellDetailPanel: React.FC<{ cell: ReverseCell | null }> = ({ cell }
 
       {cell.formula && (
         <Section title={cell.status === 'DERIVED' ? 'How the report calculated it' : 'The formula'}>
-          <p className="text-sm text-gray-100">{cell.formula}</p>
+          <p className="text-sm text-fg">{cell.formula}</p>
           {cell.dax && <Code>{cell.dax}</Code>}
         </Section>
       )}
 
       {cell.recomputed !== null && cell.status !== 'DERIVED' && (
         <Section title="Recomputed on the data">
-          <p className="font-mono text-sm text-gray-100">
+          <p className="font-mono text-sm text-fg">
             {formatValue(cell.recomputed, t, 2)}{' '}
-            <span className="text-xs text-gray-400">
+            <span className="text-xs text-fg-muted">
               (report shows {t.shown_text}
               {cell.exact ? ', exact match' : ''})
             </span>
@@ -70,18 +70,18 @@ export const CellDetailPanel: React.FC<{ cell: ReverseCell | null }> = ({ cell }
       )}
 
       {cell.basis === 'cleaned' && (
-        <p className="rounded-lg border border-amber-500/40 bg-amber-500/10 p-2 text-xs text-amber-200" role="note">
+        <p className="rounded-lg border border-warning/40 bg-warning/10 p-2 text-xs text-fg" role="note">
           This only matches the cleaned data, not the raw table, so it cannot be added to Power BI as it is.
         </p>
       )}
 
       {cell.status === 'NOT_REPRODUCIBLE' && cell.hint && (
         <Section title="What probably happened">
-          <p className="rounded-lg border border-red-500/40 bg-red-500/10 p-2 text-sm text-red-100" data-testid="cell-hint">
+          <p className="rounded-lg border border-danger/40 bg-danger/10 p-2 text-sm text-fg" data-testid="cell-hint">
             {cell.hint}
           </p>
           {cell.closest && (
-            <p className="text-xs text-gray-300">
+            <p className="text-xs text-fg-2">
               Closest: <span className="font-mono">{formatValue(cell.closest.value, t, 2)}</span> from &ldquo;{cell.closest.formula}&rdquo;
               {gap ? ` (the report is ${gap} ${direction})` : ''}.
             </p>
@@ -91,17 +91,17 @@ export const CellDetailPanel: React.FC<{ cell: ReverseCell | null }> = ({ cell }
 
       {cell.derived_check && (
         <Section title="Checked against its own parts">
-          <p className={cell.derived_check.consistent ? 'text-sm text-gray-200' : 'text-sm text-red-200'}>{cell.derived_check.explanation}</p>
-          {cell.derived_check.matches_data === false && cell.hint && <p className="text-sm text-amber-200">{cell.hint}</p>}
-          {cell.derived_check.matches_data === true && <p className="text-xs text-gray-400">It also matches what the data gives.</p>}
+          <p className={cell.derived_check.consistent ? 'text-sm text-fg' : 'text-sm text-fg'}>{cell.derived_check.explanation}</p>
+          {cell.derived_check.matches_data === false && cell.hint && <p className="text-sm text-fg">{cell.hint}</p>}
+          {cell.derived_check.matches_data === true && <p className="text-xs text-fg-muted">It also matches what the data gives.</p>}
         </Section>
       )}
 
       {cell.alternatives.length > 0 && (
         <Section title={cell.status === 'AMBIGUOUS' ? 'The formulas that all give this number' : 'Other formulas that also give this number'}>
-          <ul className="space-y-1 text-sm text-gray-200">
+          <ul className="space-y-1 text-sm text-fg">
             {cell.alternatives.map((a) => (
-              <li key={a.formula} className="rounded-lg border border-white/10 bg-surface px-2 py-1">
+              <li key={a.formula} className="rounded-lg border border-border bg-surface px-2 py-1">
                 {a.formula}
               </li>
             ))}
@@ -111,7 +111,7 @@ export const CellDetailPanel: React.FC<{ cell: ReverseCell | null }> = ({ cell }
 
       {cell.reasons.length > 0 && (
         <Section title="Why PowerPilot says so">
-          <ul className="list-disc space-y-1 pl-4 text-xs text-gray-300">
+          <ul className="list-disc space-y-1 pl-4 text-xs text-fg-2">
             {cell.reasons.map((reason) => (
               <li key={reason}>{reason}</li>
             ))}
@@ -120,7 +120,7 @@ export const CellDetailPanel: React.FC<{ cell: ReverseCell | null }> = ({ cell }
       )}
 
       {cell.notes.length > 0 && (
-        <ul className="space-y-1 text-xs text-gray-400">
+        <ul className="space-y-1 text-xs text-fg-muted">
           {cell.notes.map((note) => (
             <li key={note}>{note}</li>
           ))}

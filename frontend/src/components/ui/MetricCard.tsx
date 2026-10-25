@@ -29,8 +29,8 @@ export const MetricCard: React.FC<MetricCardProps> = ({
     <Card className={cn('relative overflow-hidden', className)}>
       <div className="flex items-start justify-between">
         <div>
-          <p className="text-xs font-medium text-gray-400 uppercase tracking-wider">{title}</p>
-          <h3 className="text-2xl font-bold text-white mt-1">{value}</h3>
+          <p className="text-xs font-medium text-fg-muted uppercase tracking-wider">{title}</p>
+          <h3 className="text-2xl font-bold text-fg mt-1">{value}</h3>
         </div>
         {icon && <div className="p-2.5 bg-surface border border-border rounded-lg text-primary">{icon}</div>}
       </div>
@@ -42,13 +42,13 @@ export const MetricCard: React.FC<MetricCardProps> = ({
               'font-medium inline-flex items-center gap-1',
               trend.direction === 'up' && 'text-success',
               trend.direction === 'down' && 'text-danger',
-              trend.direction === 'neutral' && 'text-gray-400'
+              trend.direction === 'neutral' && 'text-fg-muted'
             )}
           >
             {trend.value}
           </span>
         )}
-        {subtitle && <span className="text-gray-400">{subtitle}</span>}
+        {subtitle && <span className="text-fg-muted">{subtitle}</span>}
         {badge && <Badge variant="primary">{badge}</Badge>}
       </div>
     </Card>

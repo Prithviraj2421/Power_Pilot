@@ -23,8 +23,8 @@ function reasonDisabled(table: LiveTableAnalysis, kpi: LiveKpi): string | null {
 export const KpiPicker: React.FC<KpiPickerProps> = ({ table, selected, onToggle }) => (
   <Card className="p-6" data-testid={`analysis-${table.table}`}>
     <div className="mb-1 flex flex-wrap items-center justify-between gap-2">
-      <h3 className="text-base font-bold text-white">{table.table}</h3>
-      <div className="flex items-center gap-2 text-xs text-gray-400">
+      <h3 className="text-base font-bold text-fg">{table.table}</h3>
+      <div className="flex items-center gap-2 text-xs text-fg-muted">
         <Badge variant="info" showDot={false}>
           {table.domain}
         </Badge>
@@ -33,21 +33,21 @@ export const KpiPicker: React.FC<KpiPickerProps> = ({ table, selected, onToggle 
     </div>
 
     {table.sampled && (
-      <p className="mb-3 mt-2 text-xs text-amber-300" role="alert">
+      <p className="mb-3 mt-2 text-xs text-warning" role="alert">
         Only the first {table.rows_read.toLocaleString('en-US')} of {table.rows_total.toLocaleString('en-US')} rows were
         read, so measures from this table cannot be added to your report.
       </p>
     )}
 
     {table.kpis.length === 0 ? (
-      <p className="mt-3 text-sm text-gray-400">No KPI could be verified for this table.</p>
+      <p className="mt-3 text-sm text-fg-muted">No KPI could be verified for this table.</p>
     ) : (
       <ul className="mt-3 space-y-3">
         {table.kpis.map((kpi) => {
           const disabled = reasonDisabled(table, kpi);
           const value = formatKpiValue(kpi);
           return (
-            <li key={kpi.id} className="rounded-xl border border-white/10 bg-surface p-3">
+            <li key={kpi.id} className="rounded-xl border border-border bg-surface p-3">
               <label className={`flex items-start gap-3 ${disabled ? 'opacity-70' : 'cursor-pointer'}`}>
                 <input
                   type="checkbox"
@@ -59,7 +59,7 @@ export const KpiPicker: React.FC<KpiPickerProps> = ({ table, selected, onToggle 
                 />
                 <span className="min-w-0 flex-1">
                   <span className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-semibold text-white">{kpi.name}</span>
+                    <span className="font-semibold text-fg">{kpi.name}</span>
                     <span className="flex items-center gap-2">
                       {kpi.verified && (
                         <Badge variant="success" showDot={false}>
@@ -67,17 +67,17 @@ export const KpiPicker: React.FC<KpiPickerProps> = ({ table, selected, onToggle 
                           Verified
                         </Badge>
                       )}
-                      {value !== null && <span className="text-lg font-bold text-white">{value}</span>}
+                      {value !== null && <span className="text-lg font-bold text-fg">{value}</span>}
                     </span>
                   </span>
                   {kpi.formula && (
-                    <code className="mt-1 block overflow-x-auto rounded-lg bg-background px-2 py-1 font-mono text-xs text-blue-300">
+                    <code className="mt-1 block overflow-x-auto rounded-lg bg-background px-2 py-1 font-mono text-xs text-primary">
                       {kpi.formula}
                     </code>
                   )}
-                  {kpi.baseline && <span className="mt-1 block text-xs text-gray-400">{kpi.baseline}</span>}
+                  {kpi.baseline && <span className="mt-1 block text-xs text-fg-muted">{kpi.baseline}</span>}
                   {disabled && (
-                    <span className="mt-1 block text-xs text-amber-300" data-testid="disabled-reason">
+                    <span className="mt-1 block text-xs text-warning" data-testid="disabled-reason">
                       {disabled}
                     </span>
                   )}
@@ -90,12 +90,12 @@ export const KpiPicker: React.FC<KpiPickerProps> = ({ table, selected, onToggle 
     )}
 
     {table.rejected.length > 0 && (
-      <details className="mt-4 text-xs text-gray-400">
+      <details className="mt-4 text-xs text-fg-muted">
         <summary className="cursor-pointer">{table.rejected.length} KPI(s) did not pass verification</summary>
         <ul className="mt-2 space-y-1">
           {table.rejected.map((r) => (
             <li key={r.name}>
-              <span className="font-semibold text-gray-200">{r.name}</span> — {r.reason}
+              <span className="font-semibold text-fg">{r.name}</span> — {r.reason}
             </li>
           ))}
         </ul>

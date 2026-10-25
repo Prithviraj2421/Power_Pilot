@@ -30,10 +30,10 @@ export const LiveReverseSection: React.FC<LiveReverseSectionProps> = ({ token, s
         onRun={() => void reverse.run()}
         disabled={!table}
       >
-        <label className="flex flex-wrap items-center gap-2 text-sm text-gray-300">
+        <label className="flex flex-wrap items-center gap-2 text-sm text-fg-2">
           Data behind the old report
           <select
-            className="rounded-lg border border-white/15 bg-surface px-2 py-1.5 text-sm text-white"
+            className="rounded-lg border border-border bg-surface px-2 py-1.5 text-sm text-fg"
             value={table}
             onChange={(event) => setTable(event.target.value)}
             aria-label="Table to check the report against"

@@ -1,4 +1,4 @@
-/// <reference types="vitest/config" />
+﻿/// <reference types="vitest/config" />
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
@@ -25,7 +25,7 @@ export default defineConfig({
     environment: 'jsdom',
     globals: true,
     setupFiles: ['./src/test/setup.ts'],
-    css: false,
+    css: { include: [/theme\/tokens\.css/] }, // tokens.css is read as text by theme/colors.ts and its contrast test
     coverage: {
       provider: 'v8',
       reporter: ['text', 'html'],
@@ -34,3 +34,4 @@ export default defineConfig({
     },
   },
 });
+

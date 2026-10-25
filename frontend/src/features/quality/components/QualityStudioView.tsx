@@ -25,7 +25,7 @@ export const QualityStudioView: React.FC<QualityStudioViewProps> = ({
 
       {/* Detected Issues List */}
       <Card glass className="p-6">
-        <div className="flex items-center gap-2 text-white font-bold text-lg mb-4">
+        <div className="flex items-center gap-2 text-fg font-bold text-lg mb-4">
           <Wrench className="w-5 h-5 text-warning" />
           <span>Stage 1: Validation Warnings & Treatments</span>
         </div>
@@ -35,7 +35,7 @@ export const QualityStudioView: React.FC<QualityStudioViewProps> = ({
             <div key={idx} className="p-4 bg-surface rounded-xl border border-border flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-sm font-bold text-white">{issue.column}</span>
+                  <span className="text-sm font-bold text-fg">{issue.column}</span>
                   <Badge
                     variant={
                       issue.severity === 'CRITICAL'
@@ -48,11 +48,11 @@ export const QualityStudioView: React.FC<QualityStudioViewProps> = ({
                     {issue.severity}
                   </Badge>
                 </div>
-                <p className="text-xs text-gray-300 mb-3">{issue.description}</p>
+                <p className="text-xs text-fg-2 mb-3">{issue.description}</p>
               </div>
 
               <div className="p-2.5 bg-surface/50 rounded-lg border border-border/50 text-xs">
-                <span className="text-gray-400 font-semibold uppercase tracking-wider block mb-0.5">
+                <span className="text-fg-muted font-semibold uppercase tracking-wider block mb-0.5">
                   Recommended Treatment:
                 </span>
                 <span className="text-primary font-medium">{issue.recommended_treatment}</span>

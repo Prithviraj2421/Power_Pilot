@@ -25,7 +25,7 @@ export function DataTableWrapper<T>({
   return (
     <div className={cn('w-full overflow-x-auto border border-border rounded-xl bg-card', className)}>
       <table className="w-full text-left text-sm border-collapse">
-        <thead className="bg-surface/80 text-xs uppercase tracking-wider text-gray-400 border-b border-border">
+        <thead className="bg-surface/80 text-xs uppercase tracking-wider text-fg-muted border-b border-border">
           <tr>
             {columns.map((col, idx) => (
               <th key={idx} className={cn('px-4 py-3 font-semibold', col.className)}>
@@ -34,10 +34,10 @@ export function DataTableWrapper<T>({
             ))}
           </tr>
         </thead>
-        <tbody className="divide-y divide-border text-gray-200">
+        <tbody className="divide-y divide-border text-fg">
           {data.length === 0 ? (
             <tr>
-              <td colSpan={columns.length} className="px-4 py-8 text-center text-gray-500">
+              <td colSpan={columns.length} className="px-4 py-8 text-center text-fg-subtle">
                 {emptyMessage}
               </td>
             </tr>

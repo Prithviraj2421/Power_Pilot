@@ -14,13 +14,13 @@ export const Navbar: React.FC = () => {
 
   return (
     <>
-      <header className="h-16 bg-card/70 backdrop-blur-xl border-b border-white/10 px-6 flex items-center justify-between sticky top-0 z-20">
+      <header className="h-16 bg-card/70 backdrop-blur-xl border-b border-border px-6 flex items-center justify-between sticky top-0 z-20">
         {/* Left Dataset Status Indicator */}
         <div className="flex items-center gap-3">
-          <div className="flex items-center gap-2 px-3 py-1.5 bg-surface/80 border border-white/10 rounded-xl">
+          <div className="flex items-center gap-2 px-3 py-1.5 bg-surface/80 border border-border rounded-xl">
             <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-            <span className="text-xs font-semibold text-gray-300">Dataset:</span>
-            <span className="text-xs font-bold text-white max-w-[200px] truncate">
+            <span className="text-xs font-semibold text-fg-2">Dataset:</span>
+            <span className="text-xs font-bold text-fg max-w-[200px] truncate">
               {currentDatasetName || 'No Dataset Selected'}
             </span>
           </div>
@@ -43,11 +43,11 @@ export const Navbar: React.FC = () => {
           {/* Quick Command Trigger Badge (Linear Style) */}
           <button
             onClick={() => setIsCommandOpen(true)}
-            className="flex items-center gap-2 px-3 py-1.5 bg-surface/80 hover:bg-surface-hover border border-white/10 rounded-xl text-xs font-medium text-gray-300 hover:text-white transition-all cursor-pointer group"
+            className="flex items-center gap-2 px-3 py-1.5 bg-surface/80 hover:bg-surface-hover border border-border rounded-xl text-xs font-medium text-fg-2 hover:text-fg transition-all cursor-pointer group"
           >
-            <Search className="w-3.5 h-3.5 text-gray-400 group-hover:text-primary transition-colors" />
+            <Search className="w-3.5 h-3.5 text-fg-muted group-hover:text-primary transition-colors" />
             <span>Search or jump to...</span>
-            <kbd className="hidden sm:inline-flex items-center gap-0.5 px-1.5 py-0.5 bg-white/10 border border-white/10 rounded text-[10px] font-mono text-gray-300">
+            <kbd className="hidden sm:inline-flex items-center gap-0.5 px-1.5 py-0.5 bg-fg/10 border border-border rounded text-[10px] font-mono text-fg-2">
               <Command className="w-2.5 h-2.5" />K
             </kbd>
           </button>
@@ -60,13 +60,13 @@ export const Navbar: React.FC = () => {
             </div>
           )}
           {status === 'success' && (
-            <div className="flex items-center gap-1.5 text-xs text-emerald-400 font-semibold bg-emerald-500/10 px-3 py-1.5 rounded-xl border border-emerald-500/30">
+            <div className="flex items-center gap-1.5 text-xs text-success font-semibold bg-success/10 px-3 py-1.5 rounded-xl border border-success/30">
               <CheckCircle2 className="w-3.5 h-3.5" />
               <span>Pipeline Stage Verified</span>
             </div>
           )}
           {status === 'error' && (
-            <div className="flex items-center gap-1.5 text-xs text-red-400 font-semibold bg-red-500/10 px-3 py-1.5 rounded-xl border border-red-500/30">
+            <div className="flex items-center gap-1.5 text-xs text-danger font-semibold bg-danger/10 px-3 py-1.5 rounded-xl border border-danger/30">
               <AlertCircle className="w-3.5 h-3.5" />
               <span>Pipeline Error</span>
             </div>

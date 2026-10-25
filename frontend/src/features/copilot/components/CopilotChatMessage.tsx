@@ -32,7 +32,7 @@ export const CopilotChatMessage: React.FC<{
       <div
         className={cn(
           'w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5',
-          isUser ? 'bg-surface text-gray-400 border border-border' : 'bg-primary/20 text-primary border border-primary/30'
+          isUser ? 'bg-surface text-fg-muted border border-border' : 'bg-primary/20 text-primary border border-primary/30'
         )}
       >
         {isUser ? <User className="w-4 h-4" /> : <Sparkles className="w-4 h-4" />}
@@ -40,7 +40,7 @@ export const CopilotChatMessage: React.FC<{
 
       <div className="flex-1 space-y-3">
         <div className="flex items-center justify-between">
-          <span className="text-xs font-semibold text-gray-300">
+          <span className="text-xs font-semibold text-fg-2">
             {isUser ? 'You' : 'PowerPilot AI Copilot'}
           </span>
           {message.intent && (
@@ -50,7 +50,7 @@ export const CopilotChatMessage: React.FC<{
           )}
         </div>
 
-        <p className="text-sm text-gray-100 leading-relaxed">
+        <p className="text-sm text-fg leading-relaxed">
           {segmentAnswer(message.content, isUser ? [] : message.citations).map((part, index) =>
             'citation' in part ? (
               <span
@@ -64,9 +64,9 @@ export const CopilotChatMessage: React.FC<{
                 {part.text}
                 <span
                   role="tooltip"
-                  className="pointer-events-none absolute left-0 top-full z-20 mt-1 hidden w-max max-w-xs rounded-lg border border-white/15 bg-surface px-3 py-2 text-left text-[11px] leading-snug text-gray-200 shadow-glass group-hover:block group-focus:block"
+                  className="pointer-events-none absolute left-0 top-full z-20 mt-1 hidden w-max max-w-xs rounded-lg border border-border bg-surface px-3 py-2 text-left text-[11px] leading-snug text-fg shadow-glass group-hover:block group-focus:block"
                 >
-                  <span className="block font-semibold text-white">{part.citation.label}</span>
+                  <span className="block font-semibold text-fg">{part.citation.label}</span>
                   <span className="block font-mono">{formatFactValue(part.citation)}</span>
                 </span>
               </span>
@@ -79,8 +79,8 @@ export const CopilotChatMessage: React.FC<{
         {/* Provenance. A reader should never have to guess whether an answer was
             generated or composed from the analysis directly. */}
         {!isUser && message.source && (
-          <div className="flex items-start gap-2 text-[11px] text-gray-500">
-            <ShieldCheck className="w-3.5 h-3.5 mt-px shrink-0 text-gray-500" />
+          <div className="flex items-start gap-2 text-[11px] text-fg-subtle">
+            <ShieldCheck className="w-3.5 h-3.5 mt-px shrink-0 text-fg-subtle" />
             <span>
               {message.source === 'llm'
                 ? 'Generated from this dataset’s analysis; every figure verified against it.'
@@ -93,12 +93,12 @@ export const CopilotChatMessage: React.FC<{
         {/* Supporting Evidence */}
         {message.evidence && message.evidence.length > 0 && (
           <div className="p-3 bg-surface/80 rounded-lg border border-border text-xs space-y-1">
-            <span className="font-semibold text-gray-400 uppercase tracking-wider block mb-1 flex items-center gap-1">
+            <span className="font-semibold text-fg-muted uppercase tracking-wider block mb-1 flex items-center gap-1">
               <AlertCircle className="w-3.5 h-3.5 text-primary" />
               Supporting Intelligence Proof Points:
             </span>
             {message.evidence.map((ev, idx) => (
-              <p key={idx} className="text-gray-300">
+              <p key={idx} className="text-fg-2">
                 • {ev}
               </p>
             ))}
@@ -113,7 +113,7 @@ export const CopilotChatMessage: React.FC<{
               Recommended Action Plan:
             </span>
             {message.recommended_actions.map((act, idx) => (
-              <p key={idx} className="text-gray-200 font-medium">
+              <p key={idx} className="text-fg font-medium">
                 → {act}
               </p>
             ))}

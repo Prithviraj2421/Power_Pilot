@@ -29,21 +29,21 @@ export const DataQualityScoreCard: React.FC<DataQualityScoreCardProps> = ({ repo
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h3 className="text-xl font-bold text-white">Stage 1: Data Quality Assessment</h3>
+              <h3 className="text-xl font-bold text-fg">Stage 1: Data Quality Assessment</h3>
               <Badge variant={badgeVariant} className="text-sm px-3 py-1 font-bold">
                 Grade {report.grade}
               </Badge>
             </div>
-            <p className="text-sm text-gray-400 mt-1">{report.grade_explanation}</p>
+            <p className="text-sm text-fg-muted mt-1">{report.grade_explanation}</p>
           </div>
         </div>
 
         <div className="text-right flex items-center gap-3 bg-surface/50 p-4 rounded-xl border border-border">
           <div>
-            <span className="text-xs font-semibold text-gray-400 uppercase tracking-wider block">
+            <span className="text-xs font-semibold text-fg-muted uppercase tracking-wider block">
               Overall Quality Score
             </span>
-            <span className="text-3xl font-extrabold text-white">{report.overall_score}%</span>
+            <span className="text-3xl font-extrabold text-fg">{report.overall_score}%</span>
           </div>
         </div>
       </div>
@@ -53,24 +53,24 @@ export const DataQualityScoreCard: React.FC<DataQualityScoreCardProps> = ({ repo
         <div className="p-4 bg-surface/50 rounded-xl border border-border flex items-center gap-3">
           <CheckCircle2 className="w-6 h-6 text-success flex-shrink-0" />
           <div>
-            <span className="text-xs text-gray-400 uppercase font-semibold">Total Issues Detected</span>
-            <p className="text-lg font-bold text-white">{report.total_issues_count} Issue(s)</p>
+            <span className="text-xs text-fg-muted uppercase font-semibold">Total Issues Detected</span>
+            <p className="text-lg font-bold text-fg">{report.total_issues_count} Issue(s)</p>
           </div>
         </div>
 
         <div className="p-4 bg-surface/50 rounded-xl border border-border flex items-center gap-3">
           <FileCheck className="w-6 h-6 text-primary flex-shrink-0" />
           <div>
-            <span className="text-xs text-gray-400 uppercase font-semibold">Columns Assessed</span>
-            <p className="text-lg font-bold text-white">{report.column_scores.length} Columns</p>
+            <span className="text-xs text-fg-muted uppercase font-semibold">Columns Assessed</span>
+            <p className="text-lg font-bold text-fg">{report.column_scores.length} Columns</p>
           </div>
         </div>
 
         <div className="p-4 bg-surface/50 rounded-xl border border-border flex items-center gap-3">
           <AlertTriangle className="w-6 h-6 text-warning flex-shrink-0" />
           <div>
-            <span className="text-xs text-gray-400 uppercase font-semibold">Quality Status</span>
-            <p className="text-lg font-bold text-white">
+            <span className="text-xs text-fg-muted uppercase font-semibold">Quality Status</span>
+            <p className="text-lg font-bold text-fg">
               {report.overall_score >= 85 ? 'Validated & Ready' : 'Preparation Advised'}
             </p>
           </div>

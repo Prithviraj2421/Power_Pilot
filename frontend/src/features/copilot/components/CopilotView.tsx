@@ -154,7 +154,7 @@ export const CopilotView: React.FC = () => {
             ))}
 
             {isAsking && (
-              <div className="flex items-center gap-3 p-4 text-xs text-gray-400">
+              <div className="flex items-center gap-3 p-4 text-xs text-fg-muted">
                 <div className="p-2 bg-primary/20 text-primary rounded-xl border border-primary/30">
                   <Bot className="w-4 h-4 animate-pulse" />
                 </div>
@@ -165,14 +165,14 @@ export const CopilotView: React.FC = () => {
             {errorMessage && (
               <div
                 role="alert"
-                className="flex items-start gap-3 p-4 bg-red-500/10 border border-red-500/30 rounded-xl"
+                className="flex items-start gap-3 p-4 bg-danger/10 border border-danger/30 rounded-xl"
               >
-                <AlertCircle className="w-4 h-4 text-red-400 mt-0.5 shrink-0" />
+                <AlertCircle className="w-4 h-4 text-danger mt-0.5 shrink-0" />
                 <div>
-                  <span className="block text-sm font-semibold text-red-300">
+                  <span className="block text-sm font-semibold text-danger">
                     Copilot unavailable
                   </span>
-                  <span className="block text-xs text-red-200/80 mt-0.5">{errorMessage}</span>
+                  <span className="block text-xs text-fg mt-0.5">{errorMessage}</span>
                 </div>
               </div>
             )}
@@ -180,7 +180,7 @@ export const CopilotView: React.FC = () => {
             <div ref={streamEndRef} />
           </div>
 
-          <div className="mt-4 space-y-3 pt-4 border-t border-white/10">
+          <div className="mt-4 space-y-3 pt-4 border-t border-border">
             <CopilotQuickPrompts
               onSelectPrompt={(prompt) => void handleSend(prompt)}
               disabled={isAsking}
@@ -199,7 +199,7 @@ export const CopilotView: React.FC = () => {
                 onChange={(event) => setInputQuery(event.target.value)}
                 disabled={isAsking}
                 placeholder="Ask about data quality, KPIs, relationships, or recommended actions…"
-                className="flex-1 bg-surface border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:ring-2 focus:ring-primary/50 disabled:opacity-60"
+                className="flex-1 bg-surface border border-border rounded-xl px-4 py-3 text-sm text-fg focus:outline-none focus:ring-2 focus:ring-primary/50 disabled:opacity-60"
               />
               <Button
                 type="submit"
@@ -217,20 +217,20 @@ export const CopilotView: React.FC = () => {
       {/* Grounding panel — real values only, no placeholder fallbacks */}
       <div className="space-y-4">
         <Card glass className="p-5">
-          <h4 className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-3 flex items-center gap-2">
+          <h4 className="text-xs font-bold text-fg-muted uppercase tracking-wider mb-3 flex items-center gap-2">
             <Database className="w-4 h-4 text-primary" />
             <span>Grounded In</span>
           </h4>
 
           <div className="space-y-2.5 text-xs">
-            <div className="flex items-center justify-between gap-2 text-gray-300">
+            <div className="flex items-center justify-between gap-2 text-fg-2">
               <span className="shrink-0">Dataset:</span>
-              <span className="font-mono text-gray-200 truncate" title={currentDatasetName ?? ''}>
+              <span className="font-mono text-fg truncate" title={currentDatasetName ?? ''}>
                 {currentDatasetName ?? '—'}
               </span>
             </div>
 
-            <div className="flex items-center justify-between text-gray-300">
+            <div className="flex items-center justify-between text-fg-2">
               <span>Domain:</span>
               <Badge variant="primary" size="sm">
                 {profile.detected_domain.toUpperCase()}
@@ -238,7 +238,7 @@ export const CopilotView: React.FC = () => {
             </div>
 
             {quality && (
-              <div className="flex items-center justify-between text-gray-300">
+              <div className="flex items-center justify-between text-fg-2">
                 <span>Quality:</span>
                 <Badge variant="success" size="sm">
                   {quality.grade} · {quality.overall_score.toFixed(1)}%
@@ -246,9 +246,9 @@ export const CopilotView: React.FC = () => {
               </div>
             )}
 
-            <div className="flex items-center justify-between text-gray-300">
+            <div className="flex items-center justify-between text-fg-2">
               <span>Shape:</span>
-              <span className="font-mono text-gray-200">
+              <span className="font-mono text-fg">
                 {profile.total_rows} × {profile.total_columns}
               </span>
             </div>
@@ -256,11 +256,11 @@ export const CopilotView: React.FC = () => {
         </Card>
 
         <Card glass className="p-5">
-          <h4 className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2 flex items-center gap-2">
+          <h4 className="text-xs font-bold text-fg-muted uppercase tracking-wider mb-2 flex items-center gap-2">
             <Sparkles className="w-4 h-4 text-primary" />
             <span>How this works</span>
           </h4>
-          <p className="text-[11px] text-gray-400 leading-relaxed">
+          <p className="text-[11px] text-fg-muted leading-relaxed">
             Answers are computed from this dataset&apos;s analysis on the server — quality
             scores, KPI definitions, correlations, anomalies and decisions. The Copilot
             cannot generate figures that are not present in the data, so it will say when

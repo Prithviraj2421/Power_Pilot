@@ -35,7 +35,7 @@ export const InsightsView: React.FC<InsightsViewProps> = ({ report }) => {
       )}
 
       {report.noise_note && (
-        <p className="flex items-start gap-2 text-xs text-gray-400" data-testid="noise-note">
+        <p className="flex items-start gap-2 text-xs text-fg-muted" data-testid="noise-note">
           <FlaskConical className="mt-px h-3.5 w-3.5 shrink-0" aria-hidden />
           <span>{report.noise_note} Only findings that survive a correction for the number of tests run are shown.</span>
         </p>

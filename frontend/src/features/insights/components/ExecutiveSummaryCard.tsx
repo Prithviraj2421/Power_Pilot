@@ -19,15 +19,15 @@ export const ExecutiveSummaryCard: React.FC<ExecutiveSummaryCardProps> = ({ summ
         <span>Executive Briefing</span>
       </div>
 
-      <h3 className="text-xl font-bold text-white mb-4">{summary.headline || 'Executive Intelligence Summary'}</h3>
+      <h3 className="text-xl font-bold text-fg mb-4">{summary.headline || 'Executive Intelligence Summary'}</h3>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
         <div className="space-y-2 bg-surface/50 p-4 rounded-xl border border-border">
-          <h4 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+          <h4 className="text-xs font-semibold text-fg-muted uppercase tracking-wider mb-2 flex items-center gap-1.5">
             <CheckCircle2 className="w-4 h-4 text-success" />
             Key Analytical Findings
           </h4>
-          <ul className="space-y-1.5 text-sm text-gray-200">
+          <ul className="space-y-1.5 text-sm text-fg">
             {keyFindings.map((finding, idx) => (
               <li key={idx} className="flex items-start gap-2">
                 <span className="text-primary font-bold">•</span>
@@ -39,11 +39,11 @@ export const ExecutiveSummaryCard: React.FC<ExecutiveSummaryCardProps> = ({ summ
 
         {summary.strategic_takeaway && (
           <div className="bg-surface/50 p-4 rounded-xl border border-border">
-            <h4 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+            <h4 className="text-xs font-semibold text-fg-muted uppercase tracking-wider mb-2 flex items-center gap-1.5">
               <Flag className="w-4 h-4 text-warning" />
               Strategic Takeaway
             </h4>
-            <p className="text-sm text-gray-200 leading-relaxed">{summary.strategic_takeaway}</p>
+            <p className="text-sm text-fg leading-relaxed">{summary.strategic_takeaway}</p>
           </div>
         )}
       </div>

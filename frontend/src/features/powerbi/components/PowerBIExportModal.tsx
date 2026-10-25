@@ -106,7 +106,7 @@ export const PowerBIExportModal: React.FC<PowerBIExportModalProps> = ({ isOpen, 
   return (
     <Modal isOpen={isOpen} onClose={onClose} title="Export Assets to Power BI" maxWidth="lg">
       <div className="space-y-4 text-sm">
-        <p className="text-gray-300">
+        <p className="text-fg-2">
           Copy or download pre-formatted Power BI measures, Tabular Model schemas, and Power Query data transformation scripts for <strong>{currentDatasetName || 'Uploaded Dataset'}</strong>.
         </p>
 
@@ -114,11 +114,11 @@ export const PowerBIExportModal: React.FC<PowerBIExportModalProps> = ({ isOpen, 
           {/* DAX Script */}
           <div className="p-4 bg-surface rounded-xl border border-border flex items-center justify-between gap-4">
             <div>
-              <h4 className="font-bold text-white flex items-center gap-2">
+              <h4 className="font-bold text-fg flex items-center gap-2">
                 <FileCode className="w-4 h-4 text-primary" />
                 <span>DAX Measures Script (.dax)</span>
               </h4>
-              <p className="text-xs text-gray-400 mt-1">Contains all recommended KPI measures formatted for Power BI Desktop.</p>
+              <p className="text-xs text-fg-muted mt-1">Contains all recommended KPI measures formatted for Power BI Desktop.</p>
             </div>
             <div className="flex items-center gap-2">
               <Button
@@ -144,11 +144,11 @@ export const PowerBIExportModal: React.FC<PowerBIExportModalProps> = ({ isOpen, 
           {/* Tabular Model Schema */}
           <div className="p-4 bg-surface rounded-xl border border-border flex items-center justify-between gap-4">
             <div>
-              <h4 className="font-bold text-white flex items-center gap-2">
+              <h4 className="font-bold text-fg flex items-center gap-2">
                 <Database className="w-4 h-4 text-success" />
                 <span>Tabular Model Schema (.bim)</span>
               </h4>
-              <p className="text-xs text-gray-400 mt-1">Microsoft Analysis Services Tabular Model schema for Tabular Editor.</p>
+              <p className="text-xs text-fg-muted mt-1">Microsoft Analysis Services Tabular Model schema for Tabular Editor.</p>
             </div>
             <div className="flex items-center gap-2">
               <Button
@@ -174,11 +174,11 @@ export const PowerBIExportModal: React.FC<PowerBIExportModalProps> = ({ isOpen, 
           {/* Power Query M Code */}
           <div className="p-4 bg-surface rounded-xl border border-border flex items-center justify-between gap-4">
             <div>
-              <h4 className="font-bold text-white flex items-center gap-2">
+              <h4 className="font-bold text-fg flex items-center gap-2">
                 <FileCode className="w-4 h-4 text-warning" />
                 <span>Power Query M Code (.m)</span>
               </h4>
-              <p className="text-xs text-gray-400 mt-1">M-code data type transformations for Power BI Advanced Editor.</p>
+              <p className="text-xs text-fg-muted mt-1">M-code data type transformations for Power BI Advanced Editor.</p>
             </div>
             <div className="flex items-center gap-2">
               <Button

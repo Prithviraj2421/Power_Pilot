@@ -50,7 +50,7 @@ export const DashboardTabsView: React.FC<DashboardTabsViewProps> = ({
           aria-label="Dashboard tabs"
           className="flex items-center gap-2 flex-wrap"
         >
-          <span className="flex items-center gap-1.5 text-[11px] font-bold text-gray-500 uppercase tracking-wider mr-1">
+          <span className="flex items-center gap-1.5 text-[11px] font-bold text-fg-subtle uppercase tracking-wider mr-1">
             <LayoutGrid className="w-3.5 h-3.5 text-primary" />
             <span>
               {tabs.length} Dashboards
@@ -68,14 +68,14 @@ export const DashboardTabsView: React.FC<DashboardTabsViewProps> = ({
                 title={tab.description}
                 className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all ${
                   isActive
-                    ? 'bg-primary text-white border-primary/50 shadow-glow-blue'
-                    : 'bg-surface text-gray-300 border-white/5 hover:text-white hover:border-primary/40'
+                    ? 'bg-primary text-on-primary border-primary/50 shadow-glow'
+                    : 'bg-surface text-fg-2 border-border/50 hover:text-fg hover:border-primary/40'
                 }`}
               >
                 {tab.tab_name}
                 <span
                   className={`ml-2 text-[10px] font-mono ${
-                    isActive ? 'text-white/70' : 'text-gray-500'
+                    isActive ? 'text-fg/70' : 'text-fg-subtle'
                   }`}
                 >
                   {tab.widgets.length}

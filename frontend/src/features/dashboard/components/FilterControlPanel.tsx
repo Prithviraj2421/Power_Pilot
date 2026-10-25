@@ -16,7 +16,7 @@ export const FilterControlPanel: React.FC<FilterControlPanelProps> = ({
   return (
     <div className="bg-card/70 backdrop-blur-md border border-border rounded-xl p-4 flex flex-wrap items-center justify-between gap-4">
       <div className="flex items-center gap-3 flex-wrap">
-        <div className="flex items-center gap-1.5 text-xs font-semibold text-gray-400 uppercase tracking-wider">
+        <div className="flex items-center gap-1.5 text-xs font-semibold text-fg-muted uppercase tracking-wider">
           <Filter className="w-4 h-4 text-primary" />
           <span>Global Filters:</span>
         </div>
@@ -28,7 +28,7 @@ export const FilterControlPanel: React.FC<FilterControlPanelProps> = ({
       {timeDimensions.length > 0 && (
         <div className="flex items-center gap-2">
           <Calendar className="w-4 h-4 text-warning" />
-          <span className="text-xs text-gray-300 font-medium">
+          <span className="text-xs text-fg-2 font-medium">
             Time Grain: {timeDimensions.join(' / ')}
           </span>
         </div>

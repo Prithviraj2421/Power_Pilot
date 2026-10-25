@@ -11,7 +11,7 @@ export const Chip: React.FC<ChipProps> = ({ label, onRemove, icon, className, ..
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1.5 px-3 py-1 bg-surface border border-border rounded-lg text-xs font-medium text-gray-300',
+        'inline-flex items-center gap-1.5 px-3 py-1 bg-surface border border-border rounded-lg text-xs font-medium text-fg-2',
         className
       )}
       {...props}
@@ -21,7 +21,7 @@ export const Chip: React.FC<ChipProps> = ({ label, onRemove, icon, className, ..
       {onRemove && (
         <button
           onClick={onRemove}
-          className="ml-1 text-gray-400 hover:text-white transition-colors focus:outline-none"
+          className="ml-1 text-fg-muted hover:text-fg transition-colors focus:outline-none"
         >
           &times;
         </button>
