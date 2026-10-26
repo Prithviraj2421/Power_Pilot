@@ -11,6 +11,10 @@ import { useAnalysisStore } from '../store/useAnalysisStore';
 
 vi.mock('../services/analysisStream', () => ({ AnalysisStream: { upload: vi.fn(), confirm: vi.fn() } }));
 
+// what the cheap facts (motion preference, cores, memory) say about this device; WebGL itself is only probed when the 3D scene is about to load
+let cheapTier: 'pending' | 'static' | 'standard' = 'static';
+vi.mock('../three/useQualityTier', async (importOriginal) => ({ ...(await importOriginal<typeof import('../three/useQualityTier')>()), useDeferredQualityTier: () => cheapTier }));
+
 async function* frames(list: StreamFrame[], gate?: Promise<void>): AsyncGenerator<StreamFrame> {
   for (const frame of list) {
     if (gate) await gate;
@@ -33,6 +37,7 @@ const renderLanding = () =>
 
 describe('landing page', () => {
   beforeEach(() => {
+    cheapTier = 'static';
     useAnalysisStore.setState({ status: 'idle', intelligenceResult: null });
   });
 
@@ -42,15 +47,38 @@ describe('landing page', () => {
     expect(screen.getByText('Anything we cannot prove is left out.')).toBeInTheDocument();
   });
 
-  it('shows the static diagram, not a canvas, where WebGL is missing (jsdom)', () => {
+  it('does not look at the device on the first render: the headline is there, the diagram and the scene are not', () => {
+    cheapTier = 'pending';
     const { container } = renderLanding();
-    expect(container.querySelector('[data-tier]')).toHaveAttribute('data-tier', 'static');
+    expect(container.querySelector('[data-tier]')).toHaveAttribute('data-tier', 'pending');
+    expect(screen.getByRole('heading', { level: 1, name: 'Every number, proven.' })).toBeInTheDocument();
+    expect(screen.queryByTestId('static-engine-diagram')).not.toBeInTheDocument();
+    expect(container.querySelector('canvas')).toBeNull();
+  });
+
+  it('shows the static diagram, not a canvas, when the cheap facts say the device should not run 3D', () => {
+    cheapTier = 'static';
+    const { container } = renderLanding();
     expect(screen.getByTestId('static-engine-diagram')).toBeInTheDocument();
+    expect(container.querySelector('[data-tier]')).toHaveAttribute('data-tier', 'static');
     expect(container.querySelector('canvas')).toBeNull();
     expect(screen.queryByTestId('engine-legend')).not.toBeInTheDocument();
   });
 
+  it('waits to be touched before it loads the scene, then falls back to the diagram if the device has no WebGL (jsdom has none)', async () => {
+    cheapTier = 'standard';
+    const { container } = renderLanding();
+    expect(screen.queryByTestId('static-engine-diagram')).not.toBeInTheDocument(); // nothing is probed or loaded yet
+    expect(container.querySelector('[data-tier]')).toHaveAttribute('data-tier', 'standard');
+
+    fireEvent.pointerMove(window);
+
+    expect(await screen.findByTestId('static-engine-diagram')).toBeInTheDocument();
+    expect(container.querySelector('[data-tier]')).toHaveAttribute('data-tier', 'static');
+  });
+
   it('labels the diagram as an illustration', () => {
+    cheapTier = 'static';
     renderLanding();
     expect(screen.getByTestId('static-engine-diagram')).toHaveTextContent(/Illustration, not your data/);
   });

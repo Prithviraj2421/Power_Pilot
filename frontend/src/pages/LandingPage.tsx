@@ -1,11 +1,11 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import { Upload, Zap, FileSpreadsheet, AlertCircle, Moon, Sun, Search } from 'lucide-react';
 import { Button } from '../components/ui/Button';
 import { PipelineTheatre } from '../features/pipeline/PipelineTheatre';
 import { useUploadAnalysis } from '../features/upload/useUploadAnalysis';
-import { EngineBackdrop, useQualityTier } from '../features/landing/EngineBackdrop';
+import { EngineBackdrop } from '../features/landing/EngineBackdrop';
+import { useDeferredQualityTier } from '../three/useQualityTier';
 import { StaticEngineDiagram } from '../features/landing/StaticEngineDiagram';
 import { ProofScenes, KnownLimits } from '../features/landing/ProofScenes';
 import { PowerBIPanel } from '../features/landing/PowerBIPanel';
@@ -15,7 +15,9 @@ import { useCommandPaletteStore } from '../store/useCommandPaletteStore';
 export const LandingPage: React.FC = () => {
   const navigate = useNavigate();
   const { fileName, isProcessing, phase, stages, reused, uploadError, handleFileChange } = useUploadAnalysis();
-  const tier = useQualityTier();
+  const decided = useDeferredQualityTier();
+  const [noWebGL, setNoWebGL] = useState(false);
+  const tier = noWebGL ? 'static' : decided;
   const { theme, toggleTheme } = usePreferencesStore();
   const openPalette = useCommandPaletteStore((s) => s.open);
 
@@ -24,7 +26,7 @@ export const LandingPage: React.FC = () => {
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-3 focus:py-2 focus:rounded-lg focus:bg-primary focus:text-on-primary">
         Skip to content
       </a>
-      {!isProcessing && <EngineBackdrop tier={tier} />}
+      {!isProcessing && <EngineBackdrop tier={tier} onUnsupported={() => setNoWebGL(true)} />}
 
       <header className="h-16 border-b border-border px-4 sm:px-8 flex items-center justify-between sticky top-0 z-30 bg-background/85 backdrop-blur-md">
         <div className="flex items-center gap-3">
@@ -63,26 +65,26 @@ export const LandingPage: React.FC = () => {
       <main id="main" className="relative z-10">
         {isProcessing ? (
           <div className="max-w-7xl mx-auto px-6 pt-16 pb-24">
-            <motion.div initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }}>
+            <div className="animate-rise-in">
               <PipelineTheatre stages={stages} phase={phase} datasetName={fileName} reused={reused} />
-            </motion.div>
+            </div>
           </div>
         ) : (
           <>
             <section data-scene={0} className="min-h-[88vh] flex items-center py-16">
               <div className="w-full max-w-7xl mx-auto px-6">
                 <div className="max-w-2xl rounded-3xl bg-background/80 sm:bg-transparent p-4 sm:p-0">
-                  <motion.h1 initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="text-5xl sm:text-7xl font-extrabold tracking-tight text-fg leading-[1.05]">
+                  <h1 className="text-5xl sm:text-7xl font-extrabold tracking-tight text-fg leading-[1.05]">
                     Every number, proven.
-                  </motion.h1>
-                  <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.1 }} className="mt-4 text-xl sm:text-2xl text-primary font-medium">
+                  </h1>
+                  <p className="mt-4 text-xl sm:text-2xl text-primary font-medium">
                     Anything we cannot prove is left out.
-                  </motion.p>
-                  <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.2 }} className="mt-5 text-lg text-fg-2 leading-relaxed max-w-xl">
+                  </p>
+                  <p className="mt-5 text-lg text-fg-2 leading-relaxed max-w-xl">
                     Upload a CSV or Excel file. PowerPilot builds the Power BI model and recomputes every KPI on your data before it shows it to you.
-                  </motion.p>
+                  </p>
 
-                  <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.3 }} className="mt-8 flex flex-col sm:flex-row sm:items-start gap-4">
+                  <div className="mt-8 flex flex-col sm:flex-row sm:items-start gap-4">
                     <label className="inline-flex items-center gap-3 px-6 py-3.5 rounded-xl bg-primary text-on-primary font-semibold cursor-pointer border border-primary/40 hover:bg-primary-hover transition-colors focus-within:ring-2 focus-within:ring-primary/50 focus-within:ring-offset-2 focus-within:ring-offset-background">
                       {/* Kept in step with SUPPORTED_EXTENSIONS in app/datasets/readers.py. The pipeline works on a DataFrame and never cared about the
                           source format; only this gate did. */}
@@ -91,7 +93,7 @@ export const LandingPage: React.FC = () => {
                       Upload data
                     </label>
                     <PowerBIPanel />
-                  </motion.div>
+                  </div>
                   <p className="mt-3 text-xs text-fg-muted flex items-center gap-1.5">
                     <FileSpreadsheet className="w-3.5 h-3.5" aria-hidden="true" />
                     CSV, Excel (.xlsx), TSV or JSON, up to 50 MB

@@ -1,6 +1,6 @@
 import React from 'react';
 import { useLocation, useOutlet } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import { Sidebar } from './Sidebar';
 import { Navbar } from './Navbar';
 import { ToastContainer } from '../ui/Toast';
@@ -14,6 +14,8 @@ export const AppLayout: React.FC = () => {
   const outlet = useOutlet();
 
   return (
+    // reducedMotion="user": with the system setting on, framer-motion drops transform and layout animation (this layout is where framer-motion lives)
+    <MotionConfig reducedMotion="user">
     <div className="flex min-h-screen bg-background text-fg">
       <a
         href="#main"
@@ -40,5 +42,6 @@ export const AppLayout: React.FC = () => {
       </div>
       <ToastContainer />
     </div>
+    </MotionConfig>
   );
 };

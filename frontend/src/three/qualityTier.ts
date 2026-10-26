@@ -33,8 +33,12 @@ export function hasWebGL(): boolean {
   }
 }
 
-/** Reads this device. In jsdom there is no WebGL, so tests get the static tier. */
-export function detectTier(): QualityTier {
+/**
+ * Reads this device. In jsdom there is no WebGL, so tests get the static tier.
+ * `probeWebGL: false` takes WebGL for granted: creating a context is the slow part of looking at a device, so a page that has something more important to do
+ * first decides on the cheap facts (motion preference, cores, memory) and checks `hasWebGL()` itself just before it needs one.
+ */
+export function detectTier(probeWebGL = true): QualityTier {
   const nav = navigator as Navigator & { deviceMemory?: number };
-  return decideTier({ reducedMotion: prefersReducedMotion(), webgl: hasWebGL(), cores: nav.hardwareConcurrency, memoryGb: nav.deviceMemory });
+  return decideTier({ reducedMotion: prefersReducedMotion(), webgl: probeWebGL ? hasWebGL() : true, cores: nav.hardwareConcurrency, memoryGb: nav.deviceMemory });
 }

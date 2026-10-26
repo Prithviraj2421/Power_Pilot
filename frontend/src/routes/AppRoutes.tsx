@@ -1,9 +1,10 @@
 import React, { Suspense } from 'react';
 import { Routes, Route } from 'react-router-dom';
-import { AppLayout } from '../components/layout/AppLayout';
 import { Skeleton } from '../components/ui/Skeleton';
 
 // Each route is its own chunk. /live is opened inside Power BI Desktop and must not pay for the landing page's 3D or the workspace's features.
+// The workspace shell (sidebar, navbar, framer-motion) is only needed for the app pages, not for the landing page or the Power BI window.
+const AppLayout = React.lazy(() => import('../components/layout/AppLayout').then((m) => ({ default: m.AppLayout })));
 const HomePage = React.lazy(() => import('../pages/HomePage').then((m) => ({ default: m.HomePage })));
 const LivePage = React.lazy(() => import('../pages/LivePage').then((m) => ({ default: m.LivePage })));
 const WorkspacePage = React.lazy(() => import('../pages/WorkspacePage').then((m) => ({ default: m.WorkspacePage })));
