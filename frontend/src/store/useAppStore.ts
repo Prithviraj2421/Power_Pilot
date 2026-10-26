@@ -9,6 +9,9 @@ export interface ToastMessage {
 
 interface AppState {
   sidebarCollapsed: boolean;
+  /** The sidebar as a drawer on a narrow screen. */
+  mobileNavOpen: boolean;
+  setMobileNavOpen: (open: boolean) => void;
   toggleSidebar: () => void;
   setSidebarCollapsed: (collapsed: boolean) => void;
 
@@ -22,6 +25,8 @@ interface AppState {
 
 export const useAppStore = create<AppState>((set) => ({
   sidebarCollapsed: false,
+  mobileNavOpen: false,
+  setMobileNavOpen: (open) => set({ mobileNavOpen: open }),
   toggleSidebar: () => set((state) => ({ sidebarCollapsed: !state.sidebarCollapsed })),
   setSidebarCollapsed: (collapsed) => set({ sidebarCollapsed: collapsed }),
 

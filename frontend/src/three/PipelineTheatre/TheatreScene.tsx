@@ -187,7 +187,7 @@ function Rig({ shared, children }: { shared: React.MutableRefObject<Shared>; chi
 
   useEffect(() => {
     const aspect = size.width / size.height;
-    const z = (TUNNEL_LENGTH * 1.05) / (2 * Math.tan((FOV * Math.PI) / 360) * aspect);
+    const z = (TUNNEL_LENGTH * 1.22) / (2 * Math.tan((FOV * Math.PI) / 360) * aspect);
     camera.position.set(0, 0.2, Math.max(10, z));
     camera.lookAt(0, -0.4, 0);
   }, [size, camera]);

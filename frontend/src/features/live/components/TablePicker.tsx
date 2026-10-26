@@ -33,7 +33,7 @@ export const TablePicker: React.FC<TablePickerProps> = ({ status, selected, anal
       <ul className="space-y-2" aria-label="Tables">
         {status.tables.map((table) => (
           <li key={table.name}>
-            <label className="flex cursor-pointer items-center justify-between gap-3 rounded-xl border border-border bg-surface px-3 py-2.5 hover:border-primary/40">
+            <label className="flex cursor-pointer flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-xl border border-border bg-surface px-3 py-2.5 hover:border-primary/40">
               <span className="flex items-center gap-3">
                 <input
                   type="checkbox"

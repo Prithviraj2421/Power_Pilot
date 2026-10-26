@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
-import { Sparkles, CheckCircle2, AlertCircle, Command, Search, Moon, Sun } from 'lucide-react';
+import { Sparkles, CheckCircle2, AlertCircle, Command, Search, Moon, Sun, Menu } from 'lucide-react';
+import { useAppStore } from '../../store/useAppStore';
 import { useAnalysisStore } from '../../store/useAnalysisStore';
 import { Badge } from '../ui/Badge';
 import { VerifiedNumber } from '../ui/VerifiedNumber';
@@ -10,6 +11,7 @@ import { DATASET_CHIP_FLIP_ID, playDatasetChip } from '../../features/pipeline/d
 export const Navbar: React.FC = () => {
   const { currentDatasetName, intelligenceResult, status } = useAnalysisStore();
   const openPalette = useCommandPaletteStore((s) => s.open);
+  const setMobileNavOpen = useAppStore((s) => s.setMobileNavOpen);
   const { theme, toggleTheme } = usePreferencesStore();
 
   // when the pipeline view hands over to the workspace, the dataset chip travels here from where it was
@@ -22,32 +24,35 @@ export const Navbar: React.FC = () => {
   const grade = intelligenceResult?.quality_report?.grade;
 
   return (
-    <header className="h-16 bg-card/80 backdrop-blur-md border-b border-border px-6 flex items-center justify-between sticky top-0 z-20">
+    <header className="h-16 bg-card/80 backdrop-blur-md border-b border-border px-3 sm:px-6 flex items-center justify-between gap-2 sticky top-0 z-20">
         {/* Left Dataset Status Indicator */}
-        <div className="flex items-center gap-3">
-          <div data-flip-id={DATASET_CHIP_FLIP_ID} className="flex items-center gap-2 px-3 py-1.5 bg-surface/80 border border-border rounded-xl">
-            <span aria-hidden="true" className="w-2 h-2 rounded-full bg-primary" />
-            <span className="text-xs font-semibold text-fg-2">Dataset:</span>
-            <span className="text-xs font-bold text-fg max-w-[200px] truncate">
+        <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+          <button type="button" onClick={() => setMobileNavOpen(true)} aria-label="Open the menu" className="md:hidden p-2 rounded-xl border border-border bg-surface/80 text-fg-2 hover:text-fg cursor-pointer">
+            <Menu className="w-4 h-4" />
+          </button>
+          <div data-flip-id={DATASET_CHIP_FLIP_ID} className="flex min-w-0 items-center gap-2 px-3 py-1.5 bg-surface/80 border border-border rounded-xl">
+            <span aria-hidden="true" className="w-2 h-2 shrink-0 rounded-full bg-primary" />
+            <span className="hidden sm:inline text-xs font-semibold text-fg-2">Dataset:</span>
+            <span className="text-xs font-bold text-fg max-w-[120px] sm:max-w-[200px] truncate">
               {currentDatasetName || 'No Dataset Selected'}
             </span>
           </div>
 
           {currentDatasetName && (
-            <Badge variant="primary" size="sm">
+            <Badge variant="primary" size="sm" className="hidden lg:inline-flex">
               {domain.toUpperCase()} (<VerifiedNumber value={confidence} unit="fraction" decimals={0} size="sm" animate={false} label="Domain confidence" />)
             </Badge>
           )}
 
           {grade && (
-            <Badge variant="derived" size="sm">
+            <Badge variant="derived" size="sm" className="hidden lg:inline-flex">
               GRADE {grade}
             </Badge>
           )}
         </div>
 
         {/* Center/Right Actions & Command Palette Trigger */}
-        <div className="flex items-center gap-3">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
           {/* Quick Command Trigger Badge (Linear Style) */}
           <button
             onClick={openPalette}

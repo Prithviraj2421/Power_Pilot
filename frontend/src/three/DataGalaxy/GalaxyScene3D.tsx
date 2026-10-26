@@ -14,6 +14,7 @@ export interface GalaxySceneProps {
 interface FlyingGraph {
   cameraPosition: (position: { x: number; y: number; z: number }, lookAt?: { x: number; y: number; z: number }, ms?: number) => void;
   renderer: () => { setPixelRatio: (ratio: number) => void; dispose: () => void };
+  zoomToFit: (ms?: number, padding?: number) => void;
   pauseAnimation: () => void;
   resumeAnimation: () => void;
 }
@@ -105,6 +106,7 @@ export default function GalaxyScene3D({ graph, selected, onSelect, height }: Gal
         }}
         enableNodeDrag={false}
         cooldownTicks={140}
+        onEngineStop={() => fg.current?.zoomToFit(600, 40)}
         onNodeHover={(n: { id?: string | number } | null) => setHover(n ? String(n.id) : null)}
         onNodeClick={(n: { id?: string | number; x?: number; y?: number; z?: number }) => {
           onSelect(String(n.id));

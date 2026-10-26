@@ -72,7 +72,7 @@ function Wall({ report, shared, onSelect, onHover }: { report: ProofWallScenePro
   const glyphGeometry = useMemo(() => new PlaneGeometry(TILE_H * 0.8, TILE_H * 0.8), []);
   const tileMaterial = useMemo(() => new MeshBasicMaterial({ toneMapped: false }), []);
   const glyphMaterials = useMemo(
-    () => Object.fromEntries(STATUSES.map((s) => [s, new MeshBasicMaterial({ map: glyphTexture(GLYPH[s], tokens['fg']), transparent: true, toneMapped: false })])) as Record<ReverseStatus, MeshBasicMaterial>,
+    () => Object.fromEntries(STATUSES.map((s) => [s, new MeshBasicMaterial({ map: glyphTexture(GLYPH[s], tokens['on-primary']), transparent: true, toneMapped: false })])) as Record<ReverseStatus, MeshBasicMaterial>,
     [tokens]
   );
   useEffect(
@@ -184,7 +184,7 @@ function Rig({ report, shared }: { report: ProofWallSceneProps['report']; shared
 
   useFrame((_, delta) => {
     const target = tiles.find((t) => t.id === (shared.current.selectedId ?? shared.current.focusedId));
-    const goal = target ? { x: target.x * GAP, y: target.y * GAP, z: Math.min(overview.z, 4.2) } : overview;
+    const goal = target ? { x: target.x * GAP, y: target.y * GAP, z: Math.min(overview.z, 8) } : overview;
     const k = Math.min(1, delta * 4);
     camera.position.x += (goal.x - camera.position.x) * k;
     camera.position.y += (goal.y - camera.position.y) * k;

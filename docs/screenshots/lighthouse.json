@@ -1,0 +1,38 @@
+[
+  {
+    "page": "landing",
+    "score": 88,
+    "runs": "87 / 88 / 88",
+    "target": 80,
+    "fcp": "2.9 s",
+    "lcp": "3.2 s",
+    "tbt": "70 ms",
+    "cls": "0.012",
+    "scriptKB": 130,
+    "lighthouse": "13.5.0"
+  },
+  {
+    "page": "landing + 3D",
+    "score": 66,
+    "runs": "66 / 65 / 66",
+    "target": "-",
+    "fcp": "2.9 s",
+    "lcp": "3.2 s",
+    "tbt": "1,030 ms",
+    "cls": "0.012",
+    "scriptKB": 419,
+    "lighthouse": "13.5.0"
+  },
+  {
+    "page": "live",
+    "score": 93,
+    "runs": "93 / 92 / 93",
+    "target": 90,
+    "fcp": "2.1 s",
+    "lcp": "2.8 s",
+    "tbt": "60 ms",
+    "cls": "0",
+    "scriptKB": 125,
+    "lighthouse": "13.5.0"
+  }
+]

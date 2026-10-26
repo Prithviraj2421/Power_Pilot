@@ -1,7 +1,7 @@
-import React from 'react';
-import { NavLink } from 'react-router-dom';
+import React, { useEffect } from 'react';
+import { NavLink, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { LayoutDashboard, FileText, Settings, ChevronLeft, ChevronRight, Zap } from 'lucide-react';
+import { LayoutDashboard, FileText, Settings, ChevronLeft, ChevronRight, Zap, X } from 'lucide-react';
 import { useAppStore } from '../../store/useAppStore';
 import { cn } from '../../utils/cn';
 
@@ -11,14 +11,17 @@ const NAV_ITEMS = [
   { label: 'Settings', path: '/settings', icon: <Settings className="w-4 h-4" /> },
 ];
 
-export const Sidebar: React.FC = () => {
-  const { sidebarCollapsed, toggleSidebar } = useAppStore();
+/** The navigation itself. `drawer` is the narrow-screen version: always open and full width, with a close button. */
+const SidebarBody: React.FC<{ drawer?: boolean }> = ({ drawer = false }) => {
+  const { sidebarCollapsed: railCollapsed, toggleSidebar, setMobileNavOpen } = useAppStore();
+  const sidebarCollapsed = drawer ? false : railCollapsed;
 
   return (
     <aside
       className={cn(
-        'h-screen bg-card border-r border-border flex flex-col transition-all duration-300 relative z-30 sticky top-0',
-        sidebarCollapsed ? 'w-16' : 'w-64'
+        'bg-card border-r border-border flex flex-col',
+        drawer ? 'h-full w-72 max-w-[85vw] shadow-glass' : 'hidden md:flex h-screen transition-all duration-300 relative z-30 sticky top-0',
+        !drawer && (sidebarCollapsed ? 'w-16' : 'w-64')
       )}
     >
       <div className="h-16 flex items-center justify-between px-4 border-b border-border">
@@ -60,7 +63,7 @@ export const Sidebar: React.FC = () => {
               <>
                 {isActive && (
                   <motion.span
-                    layoutId="nav-pill"
+                    layoutId={drawer ? "nav-pill-drawer" : "nav-pill"}
                     aria-hidden="true"
                     className="absolute inset-0 rounded-xl bg-primary-muted border border-primary/40"
                     transition={{ type: 'spring', stiffness: 500, damping: 40 }}
@@ -75,6 +78,11 @@ export const Sidebar: React.FC = () => {
       </nav>
 
       <div className="p-3 border-t border-border">
+        {drawer ? (
+          <button type="button" onClick={() => setMobileNavOpen(false)} aria-label="Close the menu" className="w-full flex items-center justify-center gap-2 p-2 text-fg-muted hover:text-fg hover:bg-fg/5 rounded-xl transition-colors cursor-pointer">
+            <X className="w-4 h-4" /> Close
+          </button>
+        ) : (
         <button
           type="button"
           onClick={toggleSidebar}
@@ -83,7 +91,34 @@ export const Sidebar: React.FC = () => {
         >
           {sidebarCollapsed ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
         </button>
+        )}
       </div>
     </aside>
+  );
+};
+
+export const Sidebar: React.FC = () => {
+  const mobileNavOpen = useAppStore((s) => s.mobileNavOpen);
+  const setMobileNavOpen = useAppStore((s) => s.setMobileNavOpen);
+  const { pathname } = useLocation();
+
+  // going somewhere closes the drawer; so does Escape
+  useEffect(() => setMobileNavOpen(false), [pathname, setMobileNavOpen]);
+  useEffect(() => {
+    if (!mobileNavOpen) return;
+    const onKey = (event: KeyboardEvent) => event.key === 'Escape' && setMobileNavOpen(false);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [mobileNavOpen, setMobileNavOpen]);
+
+  return (
+    <>
+      <SidebarBody />
+      {mobileNavOpen && (
+        <div className="fixed inset-0 z-40 flex bg-scrim md:hidden" onMouseDown={(event) => event.target === event.currentTarget && setMobileNavOpen(false)} data-testid="mobile-nav">
+          <SidebarBody drawer />
+        </div>
+      )}
+    </>
   );
 };

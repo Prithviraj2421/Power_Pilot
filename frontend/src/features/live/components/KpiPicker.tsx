@@ -66,7 +66,7 @@ export const KpiPicker: React.FC<KpiPickerProps> = ({ table, selected, onToggle,
                 <span className="min-w-0 flex-1">
                   <span className="flex flex-wrap items-center justify-between gap-2">
                     <span className="font-semibold text-fg">{kpi.name}</span>
-                    <span className="flex items-center gap-2">
+                    <span className="flex flex-wrap items-center gap-2">
                       {engine[kpi.id] === 'verified' || engine[kpi.id] === 'written' ? (
                         <Badge variant="success" showDot={false}>
                           <ShieldCheck className="mr-1 inline h-3 w-3" />
@@ -91,7 +91,7 @@ export const KpiPicker: React.FC<KpiPickerProps> = ({ table, selected, onToggle,
                         status={kpi.verified ? 'verified' : 'failed'}
                         label={kpi.name}
                         provenance={kpi.formula ? { formula: kpi.formula, notes: kpi.note ? [kpi.note] : [] } : undefined}
-                        size="lg"
+                        size="md"
                         animate={false}
                       />
                     </span>

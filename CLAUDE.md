@@ -68,6 +68,10 @@ assembles the result (the docstring says "12 stages"; the 12th is the assembly).
   Stage 1 (`reuse_cleaning`). The pipeline view, the confirm step and the upload hook read them with `services/analysisStream.ts` + `hooks/usePipelineStream.ts`.
   Chart values come from `GET /datasets/{id}/widgets/{widget_id}/series` (`intelligence/dashboard/series.py`: sum / average / latest value / distinct count by additivity).
   The KPI explanation is one slide-over (`useExplainStore` + `ExplainSlideOver`) opened from KPI cards and overview tiles.
+  The Prove-It results are a Proof Wall (`three/ProofWall`, tiles from `report.layout`) with the report table as the 2D view; the relationships tab has a Data Galaxy
+  (`three/DataGalaxy`, built by `features/relationships/galaxyData.ts` from relationships and FDR-surviving correlations only). `/live` is compact, opens Prove-It on the
+  table and loads the explanation lazily. `e2e/screenshots.mjs` and `e2e/lighthouse.mjs` (Playwright and Lighthouse on the installed Chrome) produce `docs/screenshots/`;
+  the pre-delivery checklist and what it did not measure is `design-system/powerpilot/CHECKLIST.md`.
 - `export_center/` (xlsx/pdf/docx/html), `services/powerbi_export_service.py` with `common/powerbi_names.py`
   (one table-name and DAX-escaping rule for measures, model and M script), `intelligence/llm/` (fact sheet with a
   stable id and meaning per number + citation verifier: every number the model writes must carry its fact id and match that fact's
