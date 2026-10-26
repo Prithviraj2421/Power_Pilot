@@ -13,6 +13,8 @@ import type { ExplainCard, ExplainLanguage, FixAlternatives, KpiRowsPage, KPIRec
 export interface ExplainPanelProps {
   datasetId: string;
   kpiName: string;
+  /** Offer the "pick the right column" flow. */
+  allowFix?: boolean;
 }
 
 const LANGUAGES: { value: ExplainLanguage; label: string }[] = [
@@ -190,7 +192,7 @@ const RowsTable: React.FC<{ card: ExplainCard; datasetId: string; kpiName: strin
  * if it is wrong pick the right column (which the server rebuilds through both checks, shown one after the other). Every sentence is the server's,
  * built from the KPI's recorded trace; this only lays it out.
  */
-export const ExplainPanel: React.FC<ExplainPanelProps> = ({ datasetId, kpiName }) => {
+export const ExplainPanel: React.FC<ExplainPanelProps> = ({ datasetId, kpiName, allowFix = true }) => {
   const setAnalysisResult = useAnalysisStore((state) => state.setAnalysisResult);
   const [lang, setLang] = useState<ExplainLanguage>('en');
   const [card, setCard] = useState<ExplainCard | null>(null);
@@ -401,9 +403,11 @@ export const ExplainPanel: React.FC<ExplainPanelProps> = ({ datasetId, kpiName }
       </Section>
 
       <div className="space-y-2" data-testid="explain-fix">
-        <Button size="sm" variant="secondary" disabled={busy} leftIcon={<Wrench className="mr-1 h-3.5 w-3.5" />} onClick={showAlternatives}>
-          This is wrong → pick the right column
-        </Button>
+        {allowFix && (
+          <Button size="sm" variant="secondary" disabled={busy} leftIcon={<Wrench className="mr-1 h-3.5 w-3.5" />} onClick={showAlternatives}>
+            This is wrong → pick the right column
+          </Button>
+        )}
         {done && (
           <div className="space-y-2">
             <p className="text-xs text-success" role="status">

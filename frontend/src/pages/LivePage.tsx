@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { PlugZap, RefreshCw, Trash2 } from 'lucide-react';
 import { PageContainer } from '../components/layout/PageContainer';
 import { Button } from '../components/ui/Button';
@@ -8,9 +8,12 @@ import { LoadingSpinner } from '../components/ui/LoadingSpinner';
 import { KpiPicker } from '../features/live/components/KpiPicker';
 import { ApplyOutcome } from '../features/live/components/ApplyOutcome';
 import { TablePicker } from '../features/live/components/TablePicker';
-import { LiveReverseSection } from '../features/reverse/components/LiveReverseSection';
 import { launchedModel } from '../features/live/liveSession';
 import { largestTable, useLiveModel } from '../features/live/useLiveModel';
+
+// Loaded when the window is opened but after the first paint: the explanation panel and the Prove-It section are not needed to pick a table.
+const LiveReverseSection = lazy(() => import('../features/reverse/components/LiveReverseSection').then((m) => ({ default: m.LiveReverseSection })));
+const ExplainSlideOver = lazy(() => import('../features/kpis/components/ExplainSlideOver').then((m) => ({ default: m.ExplainSlideOver })));
 
 export const LivePage: React.FC = () => {
   const live = useLiveModel();
@@ -57,15 +60,21 @@ export const LivePage: React.FC = () => {
   const status = live.status!;
   const selectedCount = live.selectedKpis.size;
 
+  const engine = Object.fromEntries((live.outcome?.results ?? []).map((r) => [r.kpi_id, r.status]));
+
   return (
     <PageContainer>
-      <div className="mx-auto max-w-6xl space-y-6 py-8">
-        <header>
-          <h1 className="text-2xl font-bold text-fg">PowerPilot for Power BI</h1>
-          <p className="mt-1 text-sm text-fg-muted">
-            Connected to your open model{server ? <> on <code className="text-fg-2">{server}</code></> : null}.
-            PowerPilot reads your tables, checks each KPI against Power BI's own engine, and adds only the ones that
-            match.
+      <div className="mx-auto max-w-3xl space-y-3 py-4 text-sm" data-testid="live-page">
+        <header className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h1 className="text-lg font-bold text-fg">PowerPilot for Power BI</h1>
+            <p className="mt-0.5 text-xs text-fg-muted">
+              PowerPilot reads your tables, checks each KPI against Power BI&apos;s own engine, and adds only the ones that match.
+            </p>
+          </div>
+          <p className="inline-flex items-center gap-2 rounded-xl border border-border bg-surface px-2.5 py-1 text-xs text-fg-2" data-testid="live-connection">
+            <span className="h-2 w-2 rounded-full bg-primary animate-glow" aria-hidden="true" />
+            Connected{server ? <> to <code className="text-fg">{server}</code></> : null}
           </p>
         </header>
 
@@ -92,11 +101,11 @@ export const LivePage: React.FC = () => {
             )}
 
             {live.analysis.tables.map((table) => (
-              <KpiPicker key={table.dataset_id} table={table} selected={live.selectedKpis} onToggle={live.toggleKpi} />
+              <KpiPicker key={table.dataset_id} table={table} selected={live.selectedKpis} onToggle={live.toggleKpi} engine={engine} />
             ))}
 
-            <Card className="p-4">
-              <div className="flex flex-wrap items-center justify-between gap-3">
+            <Card className="p-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="text-sm text-fg-2">
                   {selectedCount} selected
                   <button type="button" className="ml-3 text-xs text-primary hover:underline" onClick={live.selectAllWritable} disabled={live.writableCount === 0}>
@@ -129,8 +138,15 @@ export const LivePage: React.FC = () => {
           </>
         )}
 
-        {live.token && <LiveReverseSection token={live.token} status={status} defaultTable={largestTable(status)} />}
+        {live.token && (
+          <Suspense fallback={<LoadingSpinner />}>
+            <LiveReverseSection token={live.token} status={status} defaultTable={largestTable(status)} />
+          </Suspense>
+        )}
       </div>
+      <Suspense fallback={null}>
+        <ExplainSlideOver />
+      </Suspense>
     </PageContainer>
   );
 };

@@ -46,7 +46,7 @@ export const LiveReverseSection: React.FC<LiveReverseSectionProps> = ({ token, s
           </select>
         </label>
       </ReportUpload>
-      {reverse.report && <ReverseResults report={reverse.report} selectedId={reverse.selectedId} onSelect={reverse.select} token={token} />}
+      {reverse.report && <ReverseResults report={reverse.report} selectedId={reverse.selectedId} onSelect={reverse.select} token={token} compact />}
     </section>
   );
 };

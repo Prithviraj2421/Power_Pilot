@@ -16,6 +16,8 @@ export interface ProofWallViewProps {
   report: ReverseReport;
   selectedId: string | null;
   onSelect: (id: string) => void;
+  /** Which view opens first. Inside Power BI it is the table: 3D is off until asked for. */
+  defaultView?: 'wall' | 'table';
 }
 
 type View = 'wall' | 'table';
@@ -25,9 +27,9 @@ type View = 'wall' | 'table';
  * default under reduced motion, without WebGL and on a weak device, and is what screen readers use. The wall has its own keyboard path: arrow keys
  * move between numbers, Enter opens one.
  */
-export const ProofWallView: React.FC<ProofWallViewProps> = ({ report, selectedId, onSelect }) => {
+export const ProofWallView: React.FC<ProofWallViewProps> = ({ report, selectedId, onSelect, defaultView }) => {
   const tier = useQualityTier();
-  const [view, setView] = useState<View>(tier === 'static' ? 'table' : 'wall');
+  const [view, setView] = useState<View>(tier === 'static' ? 'table' : (defaultView ?? 'wall'));
   const [focusedId, setFocusedId] = useState<string | null>(null);
   const { tiles } = useMemo(() => wallLayout(report), [report]);
   const byId = useMemo(() => new Map(report.cells.map((c) => [c.id, c])), [report.cells]);

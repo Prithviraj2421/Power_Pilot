@@ -12,10 +12,12 @@ export interface ReverseResultsProps {
   onSelect: (id: string) => void;
   /** The live-model session token; present only when proven measures may be added to the open report. */
   token?: string | null;
+  /** Open on the table instead of the 3D wall (inside Power BI). */
+  compact?: boolean;
 }
 
 /** Summary, the colour-coded report, the selected number's story, and the measures that can be added. */
-export const ReverseResults: React.FC<ReverseResultsProps> = ({ report, selectedId, onSelect, token = null }) => {
+export const ReverseResults: React.FC<ReverseResultsProps> = ({ report, selectedId, onSelect, token = null, compact = false }) => {
   const migration = useMigration(report, token);
   const selected = report.cells.find((c) => c.id === selectedId) ?? null;
 
@@ -23,7 +25,7 @@ export const ReverseResults: React.FC<ReverseResultsProps> = ({ report, selected
     <div className="space-y-6" data-testid="reverse-results">
       <SummaryBar summary={report.summary} warnings={report.warnings} filename={report.filename} />
       <div className="grid gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-        <ProofWallView report={report} selectedId={selectedId} onSelect={onSelect} />
+        <ProofWallView report={report} selectedId={selectedId} onSelect={onSelect} defaultView={compact ? 'table' : 'wall'} />
         <div className="lg:sticky lg:top-4 lg:self-start">
           <CellDetailPanel cell={selected} />
         </div>

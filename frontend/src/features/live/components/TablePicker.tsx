@@ -24,8 +24,8 @@ export const TablePicker: React.FC<TablePickerProps> = ({ status, selected, anal
   }
 
   return (
-    <Card className="p-6">
-      <div className="mb-4 flex items-center gap-2">
+    <Card className="p-4">
+      <div className="mb-3 flex items-center gap-2">
         <Database className="h-5 w-5 text-primary" />
         <h3 className="text-base font-bold text-fg">Tables in your open model</h3>
       </div>

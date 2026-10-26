@@ -14,7 +14,10 @@ const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), selec
 export const ExplainSlideOver: React.FC = () => {
   const kpiName = useExplainStore((s) => s.kpiName);
   const close = useExplainStore((s) => s.close);
-  const datasetId = useAnalysisStore((s) => s.datasetId);
+  const own = useExplainStore((s) => s.datasetId);
+  const allowFix = useExplainStore((s) => s.allowFix);
+  const analysed = useAnalysisStore((s) => s.datasetId);
+  const datasetId = own ?? analysed;
   const panel = useRef<HTMLDivElement>(null);
   const opener = useRef<Element | null>(null);
   const open = kpiName !== null && datasetId !== null;
@@ -66,7 +69,7 @@ export const ExplainSlideOver: React.FC = () => {
           </button>
         </header>
         <div className="flex-1 overflow-y-auto p-5">
-          <ExplainPanel key={kpiName} datasetId={datasetId} kpiName={kpiName} />
+          <ExplainPanel key={`${datasetId}:${kpiName}`} datasetId={datasetId} kpiName={kpiName} allowFix={allowFix} />
         </div>
       </div>
     </div>

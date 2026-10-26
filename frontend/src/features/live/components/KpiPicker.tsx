@@ -1,8 +1,9 @@
 import React from 'react';
-import { ShieldCheck } from 'lucide-react';
+import { MessageCircleQuestion, ShieldCheck } from 'lucide-react';
 import { Badge } from '../../../components/ui/Badge';
 import { Card } from '../../../components/ui/Card';
-import { LiveKpi, LiveTableAnalysis } from '../../../types';
+import { ApplyStatus, LiveKpi, LiveTableAnalysis } from '../../../types';
+import { useExplainStore } from '../../../store/useExplainStore';
 import { VerifiedNumber } from '../../../components/ui/VerifiedNumber';
 import { unitForKind } from '../../../utils/formatNumber';
 import { isWritable } from '../useLiveModel';
@@ -11,6 +12,8 @@ export interface KpiPickerProps {
   table: LiveTableAnalysis;
   selected: Set<string>;
   onToggle: (id: string) => void;
+  /** What Power BI's own engine said about each KPI, once "Check against Power BI" or "Add" has run (by KPI id). */
+  engine?: Record<string, ApplyStatus>;
 }
 
 function reasonDisabled(table: LiveTableAnalysis, kpi: LiveKpi): string | null {
@@ -21,8 +24,10 @@ function reasonDisabled(table: LiveTableAnalysis, kpi: LiveKpi): string | null {
   return null;
 }
 
-export const KpiPicker: React.FC<KpiPickerProps> = ({ table, selected, onToggle }) => (
-  <Card className="p-6" data-testid={`analysis-${table.table}`}>
+export const KpiPicker: React.FC<KpiPickerProps> = ({ table, selected, onToggle, engine = {} }) => {
+  const openExplain = useExplainStore((s) => s.open);
+  return (
+  <Card className="p-4" data-testid={`analysis-${table.table}`}>
     <div className="mb-1 flex flex-wrap items-center justify-between gap-2">
       <h3 className="text-base font-bold text-fg">{table.table}</h3>
       <div className="flex items-center gap-2 text-xs text-fg-muted">
@@ -62,11 +67,22 @@ export const KpiPicker: React.FC<KpiPickerProps> = ({ table, selected, onToggle 
                   <span className="flex flex-wrap items-center justify-between gap-2">
                     <span className="font-semibold text-fg">{kpi.name}</span>
                     <span className="flex items-center gap-2">
-                      {kpi.verified && (
+                      {engine[kpi.id] === 'verified' || engine[kpi.id] === 'written' ? (
                         <Badge variant="success" showDot={false}>
                           <ShieldCheck className="mr-1 inline h-3 w-3" />
-                          Verified
+                          Verified by Power BI&apos;s engine
                         </Badge>
+                      ) : engine[kpi.id] === 'refused' || engine[kpi.id] === 'failed' ? (
+                        <Badge variant="danger" showDot={false}>
+                          Power BI disagreed
+                        </Badge>
+                      ) : (
+                        kpi.verified && (
+                          <Badge variant="derived" showDot={false}>
+                            <ShieldCheck className="mr-1 inline h-3 w-3" />
+                            Checked by PowerPilot
+                          </Badge>
+                        )
                       )}
                       <VerifiedNumber
                         value={kpi.computed_value}
@@ -86,6 +102,19 @@ export const KpiPicker: React.FC<KpiPickerProps> = ({ table, selected, onToggle 
                     </code>
                   )}
                   {kpi.baseline && <span className="mt-1 block text-xs text-fg-muted">{kpi.baseline}</span>}
+                  {kpi.verified && (
+                    <button
+                      type="button"
+                      onClick={(event) => {
+                        event.preventDefault();
+                        openExplain(kpi.name, { datasetId: table.dataset_id, allowFix: false });
+                      }}
+                      className="mt-1 inline-flex cursor-pointer items-center gap-1 text-xs font-semibold text-primary hover:underline"
+                    >
+                      <MessageCircleQuestion className="h-3.5 w-3.5" aria-hidden="true" />
+                      How was this worked out?
+                    </button>
+                  )}
                   {disabled && (
                     <span className="mt-1 block text-xs text-warning" data-testid="disabled-reason">
                       {disabled}
@@ -112,4 +141,5 @@ export const KpiPicker: React.FC<KpiPickerProps> = ({ table, selected, onToggle 
       </details>
     )}
   </Card>
-);
+  );
+};
