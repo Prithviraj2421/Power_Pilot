@@ -24,6 +24,10 @@ export interface CorrelationResult {
   correlation_type: string;
   confidence: number;
   reasoning: string;
+  /** Survived the correction for the number of tests run: the only correlations that are real findings. */
+  survived_fdr?: boolean;
+  q_value?: number | null;
+  effect_size?: number | null;
 }
 
 export interface TrendResult {

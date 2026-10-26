@@ -11,6 +11,13 @@ export interface ColumnStatistics {
   sample_values?: (string | number | boolean)[];
 }
 
+export interface ColumnAdditivity {
+  class: 'additive' | 'non_additive' | 'semi_additive' | 'identifier';
+  reason: string;
+  confidence: number;
+  evidence: { kind: string; class: string; weight: number; text: string }[];
+}
+
 export interface ColumnProfile {
   name: string;
   physical_type: string;
@@ -26,6 +33,8 @@ export interface ColumnProfile {
   candidates?: { type: string; confidence: number }[];
   ambiguous?: boolean;
   confirmed?: boolean;
+  /** How this number column may be aggregated, with the evidence; set by the KPI engine for number columns. */
+  additivity?: ColumnAdditivity | null;
   metadata?: Record<string, any>;
   statistics?: ColumnStatistics;
 }

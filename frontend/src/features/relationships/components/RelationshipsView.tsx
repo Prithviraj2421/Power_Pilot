@@ -1,16 +1,20 @@
 import React from 'react';
-import { RelationshipReport } from '../../../types';
+import { MasterIntelligenceResult, RelationshipReport } from '../../../types';
 import { RelationshipCard } from './RelationshipCard';
+import { GalaxyView } from './GalaxyView';
 
 export interface RelationshipsViewProps {
   report: RelationshipReport;
+  /** The whole analysis: with it the columns are also shown as a galaxy. */
+  result?: MasterIntelligenceResult;
 }
 
-export const RelationshipsView: React.FC<RelationshipsViewProps> = ({ report }) => {
+export const RelationshipsView: React.FC<RelationshipsViewProps> = ({ report, result }) => {
   if (!report || report.all_relationships.length === 0) return null;
 
   return (
     <div className="space-y-6">
+      {result && <GalaxyView result={result} />}
       <div>
         <h3 className="text-lg font-bold text-fg mb-1">Entity Relationships & Key Linkages</h3>
         <p className="text-xs text-fg-muted">

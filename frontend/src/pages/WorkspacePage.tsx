@@ -160,7 +160,7 @@ export const WorkspacePage: React.FC = () => {
           {activeTab === 'kpis' && kpi_report && <KpiStudioView report={kpi_report} />}
 
           {activeTab === 'relationships' && relationship_report && (
-            <RelationshipsView report={relationship_report} />
+            <RelationshipsView report={relationship_report} result={intelligenceResult} />
           )}
 
           {activeTab === 'decision' && decision_report && <DecisionView report={decision_report} />}
