@@ -132,11 +132,18 @@ body {
   to { transform: translateY(0); opacity: 1; }
 }
 
+@keyframes stampIn {
+  0% { transform: scale(2.2) rotate(-14deg); opacity: 0; }
+  60% { transform: scale(0.94) rotate(-6deg); opacity: 1; }
+  100% { transform: scale(1) rotate(-6deg); opacity: 1; }
+}
+
+.animate-stamp { animation: stampIn 0.45s cubic-bezier(0.2, 0.9, 0.3, 1) both; transform: rotate(-6deg); }
 .animate-pop-in { animation: popIn 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
 .animate-draw-check { stroke-dasharray: 26; stroke-dashoffset: 26; animation: drawCheck 0.5s 0.25s ease-out forwards; }
 .animate-rise-in { animation: riseIn 0.4s ease-out both; }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-pop-in, .animate-rise-in, .animate-glow { animation: none; }
+  .animate-pop-in, .animate-rise-in, .animate-glow, .animate-stamp { animation: none; }
   .animate-draw-check { animation: none; stroke-dashoffset: 0; }
 }

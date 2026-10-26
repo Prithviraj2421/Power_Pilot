@@ -35,10 +35,18 @@ export const SummaryBar: React.FC<SummaryBarProps> = ({ summary, warnings, filen
         )}
       </p>
       <ul className="flex flex-wrap gap-2" aria-label="Results by status">
-        <li className={`${PILL} border-success/50 bg-success/15 text-fg`}>{summary.reproduced} reproduced</li>
-        <li className={`${PILL} border-warning/50 bg-warning/15 text-fg`}>{summary.ambiguous} several formulas fit</li>
-        <li className={`${PILL} border-danger/60 bg-danger/20 text-fg`}>{summary.not_reproducible} not reproduced</li>
-        <li className={`${PILL} border-derived/40 bg-derived/15 text-fg`}>{summary.derived} calculated in the report</li>
+        <li className={`${PILL} border-success/50 bg-success/15 text-fg`}>
+          <VerifiedNumber value={summary.reproduced} unit="count" size="sm" status="verified" label="Reproduced" /> reproduced
+        </li>
+        <li className={`${PILL} border-warning/50 bg-warning/15 text-fg`}>
+          <VerifiedNumber value={summary.ambiguous} unit="count" size="sm" status="ambiguous" label="Several formulas fit" /> several formulas fit
+        </li>
+        <li className={`${PILL} border-danger/60 bg-danger/20 text-fg`}>
+          <VerifiedNumber value={summary.not_reproducible} unit="count" size="sm" status="failed" label="Not reproduced" /> not reproduced
+        </li>
+        <li className={`${PILL} border-derived/40 bg-derived/15 text-fg`}>
+          <VerifiedNumber value={summary.derived} unit="count" size="sm" status="derived" label="Calculated in the report" /> calculated in the report
+        </li>
       </ul>
       {summary.budget_exhausted && (
         <p className="flex items-center gap-2 text-xs text-warning" role="note">

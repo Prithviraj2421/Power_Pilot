@@ -16,10 +16,10 @@ export const STATUS_LABEL: Record<ReverseStatus, string> = {
 
 /** Colour classes per status. The status is also always written out (label, aria-label), never colour alone. */
 export const STATUS_STYLE: Record<ReverseStatus, string> = {
-  REPRODUCED: 'border-emerald-500/50 bg-emerald-500/15 text-emerald-100',
-  AMBIGUOUS: 'border-amber-500/50 bg-amber-500/15 text-amber-100',
-  NOT_REPRODUCIBLE: 'border-red-500/60 bg-red-500/20 text-red-100',
-  DERIVED: 'border-gray-500/40 bg-gray-500/15 text-gray-200',
+  REPRODUCED: 'border-success/50 bg-success/15 text-fg',
+  AMBIGUOUS: 'border-warning/50 bg-warning/15 text-fg',
+  NOT_REPRODUCIBLE: 'border-danger/60 bg-danger/20 text-fg',
+  DERIVED: 'border-derived/40 bg-derived/15 text-fg-2',
 };
 
 export const STATUS_BADGE: Record<ReverseStatus, 'success' | 'warning' | 'danger' | 'info'> = {
@@ -60,12 +60,12 @@ export function gridRows(sheet: ReverseSheetLayout): GridRow[] {
 }
 
 export const KIND_STYLE: Record<LayoutKind, string> = {
-  title: 'font-bold text-white',
-  header: 'font-semibold text-gray-200 bg-white/5',
-  label: 'font-medium text-gray-200',
+  title: 'font-bold text-fg',
+  header: 'font-semibold text-fg-2 bg-fg/5',
+  label: 'font-medium text-fg-2',
   value: '',
   derived: '',
-  other: 'text-gray-400',
+  other: 'text-fg-muted',
 };
 
 export function downloadText(content: string, filename: string, type = 'text/plain'): void {

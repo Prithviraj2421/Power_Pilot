@@ -1,6 +1,8 @@
 import React from 'react';
 import { Badge } from '../../../components/ui/Badge';
 import { Card } from '../../../components/ui/Card';
+import { VerifiedNumber, type NumberStatus } from '../../../components/ui/VerifiedNumber';
+import { highlightDax } from '../../kpis/dax/highlightDax';
 import { ReverseCell } from '../../../types';
 import { EVIDENCE_TEXT, STATUS_BADGE, STATUS_LABEL, formatValue } from '../reverseView';
 
@@ -11,9 +13,11 @@ const Section: React.FC<{ title: string; children: React.ReactNode }> = ({ title
   </section>
 );
 
-const Code: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <pre className="overflow-x-auto whitespace-pre-wrap rounded-lg border border-border bg-surface p-2 font-mono text-xs text-fg">{children}</pre>
+const Code: React.FC<{ children: string }> = ({ children }) => (
+  <pre className="overflow-x-auto whitespace-pre-wrap rounded-lg border border-border bg-surface p-2 font-mono text-xs text-fg">{highlightDax(children)}</pre>
 );
+
+const NUMBER_STATUS: Record<ReverseCell['status'], NumberStatus> = { REPRODUCED: 'verified', AMBIGUOUS: 'ambiguous', NOT_REPRODUCIBLE: 'failed', DERIVED: 'derived' };
 
 export const CellDetailPanel: React.FC<{ cell: ReverseCell | null }> = ({ cell }) => {
   if (!cell) {
@@ -36,9 +40,16 @@ export const CellDetailPanel: React.FC<{ cell: ReverseCell | null }> = ({ cell }
             {t.sheet} · {t.cell_ref}
             {place ? ` · ${place}` : ''}
           </p>
-          <p className="font-mono text-2xl font-bold text-fg">{t.shown_text}</p>
+          <p className="font-mono text-2xl font-bold text-fg">
+            <VerifiedNumber value={cell.recomputed ?? t.value} text={t.shown_text} status={NUMBER_STATUS[cell.status]} size="xl" animate={false} label="Number in the report" />
+          </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
+          {cell.status === 'REPRODUCED' && (
+            <span className="animate-stamp rounded-md border-2 border-success px-2 py-0.5 text-sm font-extrabold uppercase tracking-widest text-success" data-testid="proven-stamp">
+              Proven
+            </span>
+          )}
           <Badge variant={STATUS_BADGE[cell.status]} showDot={false}>
             {STATUS_LABEL[cell.status]}
           </Badge>
@@ -60,7 +71,7 @@ export const CellDetailPanel: React.FC<{ cell: ReverseCell | null }> = ({ cell }
       {cell.recomputed !== null && cell.status !== 'DERIVED' && (
         <Section title="Recomputed on the data">
           <p className="font-mono text-sm text-fg">
-            {formatValue(cell.recomputed, t, 2)}{' '}
+            <VerifiedNumber value={cell.recomputed} text={formatValue(cell.recomputed, t, 2)} status={NUMBER_STATUS[cell.status]} size="md" animate={false} label="Recomputed value" />{' '}
             <span className="text-xs text-fg-muted">
               (report shows {t.shown_text}
               {cell.exact ? ', exact match' : ''})
@@ -82,7 +93,7 @@ export const CellDetailPanel: React.FC<{ cell: ReverseCell | null }> = ({ cell }
           </p>
           {cell.closest && (
             <p className="text-xs text-fg-2">
-              Closest: <span className="font-mono">{formatValue(cell.closest.value, t, 2)}</span> from &ldquo;{cell.closest.formula}&rdquo;
+              Closest: <VerifiedNumber value={cell.closest.value} text={formatValue(cell.closest.value, t, 2)} status="derived" size="inline" animate={false} label="Closest value" /> from &ldquo;{cell.closest.formula}&rdquo;
               {gap ? ` (the report is ${gap} ${direction})` : ''}.
             </p>
           )}

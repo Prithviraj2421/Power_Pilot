@@ -17,20 +17,25 @@ const LEGEND: { status: keyof typeof STATUS_STYLE; text: string }[] = [
   { status: 'DERIVED', text: 'Calculated in the report' },
 ];
 
+/** What each colour means, in words (the status is always written out too, never colour alone). */
+export const StatusLegend: React.FC = () => (
+  <ul className="flex flex-wrap gap-3 text-xs text-fg-2" aria-label="Colour key">
+    {LEGEND.map(({ status, text }) => (
+      <li key={status} className="flex items-center gap-1.5">
+        <span className={cn('inline-block h-3 w-3 rounded border', STATUS_STYLE[status])} aria-hidden />
+        {text}
+      </li>
+    ))}
+  </ul>
+);
+
 /** The report drawn back as it looked, each number coloured by what PowerPilot found. Click a number for details. */
 export const ReportGrid: React.FC<ReportGridProps> = ({ report, selectedId, onSelect }) => {
   const byId = useMemo(() => new Map<string, ReverseCell>(report.cells.map((c) => [c.id, c])), [report.cells]);
 
   return (
     <Card className="space-y-4 p-5" data-testid="report-grid">
-      <ul className="flex flex-wrap gap-3 text-xs text-fg-2" aria-label="Colour key">
-        {LEGEND.map(({ status, text }) => (
-          <li key={status} className="flex items-center gap-1.5">
-            <span className={cn('inline-block h-3 w-3 rounded border', STATUS_STYLE[status])} aria-hidden />
-            {text}
-          </li>
-        ))}
-      </ul>
+      <StatusLegend />
 
       {report.layout.map((sheet) => (
         <div key={sheet.name} className="overflow-x-auto">

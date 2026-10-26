@@ -7,6 +7,7 @@ import { GATE_STAGE_INDEX } from '../../data/pipelineStages';
 import { usePreferencesStore } from '../../store/usePreferencesStore';
 import type { StageView } from '../../types';
 import { Pacer } from '../Pacer';
+import { useOnScreen } from '../useOnScreen';
 import type { QualityTier } from '../qualityTier';
 import { RADIUS, STAGE_COUNT, TUNNEL_LENGTH, ringX } from '../ProofEngine/layout';
 import { useEngineColors, type EngineColors } from '../ProofEngine/useEngineColors';
@@ -217,12 +218,12 @@ export default function TheatreScene({ stages, phase, tier }: TheatreSceneProps)
   const colors = useEngineColors(theme);
   const shared = useRef<Shared>({ stages, phase });
   shared.current = { stages, phase };
-  const alwaysOn = useMemo(() => () => true, []);
+  const onScreen = useOnScreen<HTMLDivElement>();
 
   return (
-    <div className="relative h-[340px] w-full overflow-hidden rounded-3xl border border-border bg-card/60" aria-hidden="true" data-testid="theatre-canvas" data-tier={tier}>
+    <div ref={onScreen.ref} className="relative h-[340px] w-full overflow-hidden rounded-3xl border border-border bg-card/60" aria-hidden="true" data-testid="theatre-canvas" data-tier={tier}>
       <Canvas frameloop="demand" dpr={[1, 2]} camera={{ fov: FOV, near: 0.1, far: 80, position: [0, 0, 14] }} gl={{ alpha: true, antialias: tier === 'high' }}>
-        <Pacer isActive={alwaysOn} />
+        <Pacer isActive={onScreen.isActive} />
         <Rig shared={shared}>
           <StageRings shared={shared} colors={colors} />
           <ColumnChips shared={shared} colors={colors} />

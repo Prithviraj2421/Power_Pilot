@@ -3,7 +3,7 @@ import { ReverseReport } from '../../../types';
 import { useMigration } from '../useReverse';
 import { CellDetailPanel } from './CellDetailPanel';
 import { MigrationPanel } from './MigrationPanel';
-import { ReportGrid } from './ReportGrid';
+import { ProofWallView } from './ProofWallView';
 import { SummaryBar } from './SummaryBar';
 
 export interface ReverseResultsProps {
@@ -23,7 +23,7 @@ export const ReverseResults: React.FC<ReverseResultsProps> = ({ report, selected
     <div className="space-y-6" data-testid="reverse-results">
       <SummaryBar summary={report.summary} warnings={report.warnings} filename={report.filename} />
       <div className="grid gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-        <ReportGrid report={report} selectedId={selectedId} onSelect={onSelect} />
+        <ProofWallView report={report} selectedId={selectedId} onSelect={onSelect} />
         <div className="lg:sticky lg:top-4 lg:self-start">
           <CellDetailPanel cell={selected} />
         </div>
