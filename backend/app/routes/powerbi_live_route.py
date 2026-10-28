@@ -124,7 +124,7 @@ def reverse_engineer_table(
     try:
         report = reverse.run_for_live(live.connector, table, content, file.filename or "report", live.max_rows)
     except ReportReadError as exc:
-        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, str(exc)) from exc
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, str(exc)) from exc
     s = report.summary
     logger.info(f"Reverse-engineered '{report.filename}' against '{table}': {s.reproduced}/{s.cells} reproduced in {s.seconds}s")
     return report.to_dict()

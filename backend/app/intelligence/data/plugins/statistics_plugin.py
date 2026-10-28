@@ -2,6 +2,7 @@ from typing import Optional
 
 import pandas as pd
 
+from app.common.column_kinds import text_columns
 from app.intelligence.data.base_data_intelligence_plugin import BaseDataIntelligencePlugin
 from app.models.business_profile import BusinessProfile
 from app.models.data_intelligence_models import StatisticalSummary
@@ -25,7 +26,7 @@ class StatisticsPlugin(BaseDataIntelligencePlugin):
 
         date_cols = df.select_dtypes(include=["datetime", "datetimetz"]).columns.tolist()
         num_cols = df.select_dtypes(include=["number"]).columns.tolist()
-        cat_cols = df.select_dtypes(include=["object", "category"]).columns.tolist()
+        cat_cols = text_columns(df)
 
         column_summaries = {}
         for col in num_cols:

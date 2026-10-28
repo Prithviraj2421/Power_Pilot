@@ -2,6 +2,7 @@ from typing import Optional
 
 import pandas as pd
 
+from app.common.column_kinds import text_columns
 from app.intelligence.data.base_data_intelligence_plugin import BaseDataIntelligencePlugin
 from app.models.business_profile import BusinessProfile
 from app.models.data_intelligence_models import PatternReport
@@ -24,7 +25,7 @@ class PatternsPlugin(BaseDataIntelligencePlugin):
     ) -> tuple[PatternReport, ...]:
         reports = []
 
-        categorical_cols = df.select_dtypes(include=["object", "category"]).columns
+        categorical_cols = text_columns(df)
         numeric_cols = df.select_dtypes(include=["number"]).columns
 
         for cat_col in categorical_cols:
