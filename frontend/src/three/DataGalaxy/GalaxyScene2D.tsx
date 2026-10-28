@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import ForceGraph2D from 'react-force-graph-2d';
 import { usePreferencesStore } from '../../store/usePreferencesStore';
-import type { Galaxy } from '../../features/relationships/galaxyData';
 import { familyColors, galaxyTokens } from './galaxyColors';
 import type { GalaxySceneProps } from './GalaxyScene3D';
 
@@ -16,7 +15,12 @@ export default function GalaxyScene2D({ graph, selected, onSelect, height }: Gal
   const data = useMemo(() => ({ nodes: graph.nodes.map((n) => ({ ...n })), links: graph.edges.map((e) => ({ ...e })) }), [graph]);
   const near = useMemo(() => {
     const set = new Set<string>(hover ? [hover] : []);
-    if (hover) for (const e of graph.edges) (e.source === hover && set.add(e.target)) || (e.target === hover && set.add(e.source));
+    if (hover) {
+      for (const e of graph.edges) {
+        if (e.source === hover) set.add(e.target);
+        else if (e.target === hover) set.add(e.source);
+      }
+    }
     return set;
   }, [hover, graph.edges]);
 

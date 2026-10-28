@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Sparkles, User, CheckCircle2, AlertCircle, ShieldCheck } from 'lucide-react';
+import { Sparkles, User, CheckCircle2, AlertCircle } from 'lucide-react';
 import { Badge } from '../../../components/ui/Badge';
 import { VerifiedNumber } from '../../../components/ui/VerifiedNumber';
 import { useReducedMotion } from '../../../hooks/useReducedMotion';

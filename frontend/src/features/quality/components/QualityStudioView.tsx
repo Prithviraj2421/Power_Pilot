@@ -4,7 +4,7 @@ import { DataQualityScoreCard } from './DataQualityScoreCard';
 import { DataQualityAuditTrail } from './DataQualityAuditTrail';
 import { Card } from '../../../components/ui/Card';
 import { Badge } from '../../../components/ui/Badge';
-import { AlertCircle, Wrench, ShieldCheck } from 'lucide-react';
+import { Wrench } from 'lucide-react';
 
 export interface QualityStudioViewProps {
   qualityReport?: DatasetQualityReport;

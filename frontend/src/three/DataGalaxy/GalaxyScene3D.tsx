@@ -56,12 +56,13 @@ export default function GalaxyScene3D({ graph, selected, onSelect, height }: Gal
     io?.observe(element);
     const onVisibility = () => (document.hidden ? fg.current?.pauseAnimation() : fg.current?.resumeAnimation());
     document.addEventListener('visibilitychange', onVisibility);
-    fg.current?.renderer().setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    const graphRef = fg.current;
+    graphRef?.renderer().setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     return () => {
       observe.disconnect();
       io?.disconnect();
       document.removeEventListener('visibilitychange', onVisibility);
-      fg.current?.renderer().dispose();
+      graphRef?.renderer().dispose();
     };
   }, []);
 

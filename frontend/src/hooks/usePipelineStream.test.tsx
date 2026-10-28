@@ -93,9 +93,9 @@ describe('usePipelineStream', () => {
   });
 
   it('reports a refusal thrown before the stream starts', async () => {
-    vi.spyOn(AnalysisStream, 'upload').mockImplementation(async function* () {
-      throw new Error('Unsupported file type');
-    });
+    vi.spyOn(AnalysisStream, 'upload').mockImplementation(() => ({
+      [Symbol.asyncIterator]: () => ({ next: () => Promise.reject(new Error('Unsupported file type')) }),
+    }) as unknown as ReturnType<typeof AnalysisStream.upload>);
     const { result } = renderHook(() => usePipelineStream());
     let outcome: unknown;
     await act(async () => {

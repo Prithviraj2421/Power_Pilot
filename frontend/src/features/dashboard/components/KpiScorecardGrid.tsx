@@ -12,10 +12,10 @@ export const KpiScorecardGrid: React.FC<KpiScorecardGridProps> = ({ kpis }) => {
   if (!kpis || kpis.length === 0) return null;
 
   const icons = [
-    <TrendingUp className="w-5 h-5 text-primary" />,
-    <Target className="w-5 h-5 text-success" />,
-    <Award className="w-5 h-5 text-primary" />,
-    <ShieldAlert className="w-5 h-5 text-warning" />,
+    <TrendingUp key="trend" className="w-5 h-5 text-primary" />,
+    <Target key="target" className="w-5 h-5 text-success" />,
+    <Award key="award" className="w-5 h-5 text-primary" />,
+    <ShieldAlert key="alert" className="w-5 h-5 text-warning" />,
   ];
 
   return (

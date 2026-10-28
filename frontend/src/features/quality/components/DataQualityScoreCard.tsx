@@ -2,7 +2,7 @@ import React from 'react';
 import { DatasetQualityReport } from '../../../types';
 import { Card } from '../../../components/ui/Card';
 import { Badge } from '../../../components/ui/Badge';
-import { ShieldCheck, AlertTriangle, CheckCircle2, FileCheck, HelpCircle } from 'lucide-react';
+import { ShieldCheck, AlertTriangle, CheckCircle2, FileCheck } from 'lucide-react';
 
 export interface DataQualityScoreCardProps {
   report: DatasetQualityReport;

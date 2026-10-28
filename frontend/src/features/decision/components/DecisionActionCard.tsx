@@ -3,7 +3,7 @@ import { DecisionAction } from '../../../types';
 import { Card } from '../../../components/ui/Card';
 import { VerifiedNumber } from '../../../components/ui/VerifiedNumber';
 import { Badge } from '../../../components/ui/Badge';
-import { ShieldAlert, TrendingUp, Clock, Target } from 'lucide-react';
+import { ShieldAlert, TrendingUp, Target } from 'lucide-react';
 
 export interface DecisionActionCardProps {
   decision: DecisionAction;

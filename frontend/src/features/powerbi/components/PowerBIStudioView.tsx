@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { PowerBIInstructionGuide } from './PowerBIInstructionGuide';
 import { PowerBIExportModal } from './PowerBIExportModal';
 import { Button } from '../../../components/ui/Button';
-import { Download, Monitor, Share2 } from 'lucide-react';
+import { Download } from 'lucide-react';
 
 export const PowerBIStudioView: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);

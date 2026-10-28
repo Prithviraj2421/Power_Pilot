@@ -34,7 +34,7 @@ export const PowerBIExportModal: React.FC<PowerBIExportModalProps> = ({ isOpen, 
       setCopiedType(typeKey);
       showSuccess('Copied to Clipboard!', `Copied ${label} script to your clipboard.`);
       setTimeout(() => setCopiedType(null), 3000);
-    } catch (err) {
+    } catch {
       showError('Copy Failed', 'Failed to copy to clipboard.');
     }
   };
