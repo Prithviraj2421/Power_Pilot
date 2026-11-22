@@ -14,7 +14,11 @@ from app.models.dataset_profile import DatasetProfile
 from app.models.detected_entity import DetectedEntity
 
 _NUMERIC = {PhysicalType.INTEGER, PhysicalType.FLOAT, PhysicalType.DECIMAL}
-_ID_TOKENS = ("id", "key", "code", "number", "no")
+_ID_TOKENS = ("id", "key", "code", "number", "no", "nbr", "nr")
+
+# A column with at most this many distinct values, and under this share of the rows, is a lookup code (an admission type, a status code), not an entity.
+_LOOKUP_MAX_DISTINCT = 100
+_LOOKUP_MAX_SHARE = 0.02
 _TEXTUAL = {PhysicalType.CATEGORICAL, PhysicalType.TEXT}
 _DATES = {PhysicalType.DATE, PhysicalType.DATETIME}
 
@@ -48,6 +52,7 @@ class ColumnResolver:
     def __init__(self, profile: DatasetProfile, entities: Optional[list[DetectedEntity]] = None) -> None:
         self.table = table_for(profile)
         self._columns = list(profile.columns)
+        self._rows = profile.total_rows
         # The detector's verdicts, which win over whatever is stamped on the column profile.
         self._entity_of = {e.column_name: e.entity_type for e in entities or []}
         # Every pick, with the columns weighed and why each lost: the raw material of a KPI's decision trace.
@@ -109,11 +114,19 @@ class ColumnResolver:
         """A column that names an entity (order, customer, patient...), for DISTINCTCOUNT."""
         keywords = tuple(keywords)
         candidates = [c for c in self._columns if c.identifier or any_keyword_matches(c.name, _ID_TOKENS)]
+        # An entity count is over a column with a value per entity. A lookup code ("admission_type_id": 8 values over 20,000 rows) shares a word with the
+        # entity but counts nothing worth counting, so the codes only stand in when no real entity column matches.
+        entities = [c for c in candidates if not self._is_lookup_code(c)]
+        if self._pick(entities, semantic, keywords) is not None:
+            return self._decide(role, semantic, keywords, entities, entities)
         if self._pick(candidates, semantic, keywords) is not None:
             return self._decide(role, semantic, keywords, candidates, candidates)
         # No explicit ID column: fall back to any column of that entity type (e.g. a customer name).
         pool = self._columns if semantic else candidates
         return self._decide(role, semantic, keywords, pool, pool)
+
+    def _is_lookup_code(self, column: ColumnProfile) -> bool:
+        return bool(self._rows) and column.unique_count <= _LOOKUP_MAX_DISTINCT and column.unique_count / self._rows < _LOOKUP_MAX_SHARE
 
     def _refuses_sum(self, column: ColumnProfile) -> Optional[Reason]:
         info = column.additivity

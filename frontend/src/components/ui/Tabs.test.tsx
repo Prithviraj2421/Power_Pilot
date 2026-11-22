@@ -9,24 +9,23 @@ const tabs = [
 ];
 
 describe('Tabs', () => {
-  it('is a single tab list that stacks in a side panel from the lg breakpoint when asked to', () => {
-    render(<Tabs tabs={tabs} activeTab="a" onChange={() => {}} sidePanel />);
-
-    const list = screen.getByRole('tablist');
-    expect(screen.getAllByRole('tablist')).toHaveLength(1); // not one list per layout
-    expect(list.className).toContain('lg:flex-col');
-    expect(screen.getByRole('tab', { name: /Overview/ })).toHaveAttribute('aria-selected', 'true');
-  });
-
-  it('stays a horizontal strip by default', () => {
+  it('marks the active tab and shows a badge', () => {
     render(<Tabs tabs={tabs} activeTab="a" onChange={() => {}} />);
 
-    expect(screen.getByRole('tablist').className).not.toContain('lg:flex-col');
+    expect(screen.getByRole('tab', { name: /Overview/ })).toHaveAttribute('aria-selected', 'true');
+    expect(screen.getByRole('tab', { name: 'Insights' })).toHaveAttribute('aria-selected', 'false');
+    expect(screen.getByRole('tab', { name: /Overview/ })).toHaveTextContent('2');
+  });
+
+  it('takes extra classes, so a page can hide the strip where the sidebar already lists the sections', () => {
+    render(<Tabs tabs={tabs} activeTab="a" onChange={() => {}} className="md:hidden" />);
+
+    expect(screen.getByRole('tablist').className).toContain('md:hidden');
   });
 
   it('reports the tab that was clicked', async () => {
     const onChange = vi.fn();
-    render(<Tabs tabs={tabs} activeTab="a" onChange={onChange} sidePanel />);
+    render(<Tabs tabs={tabs} activeTab="a" onChange={onChange} />);
 
     await userEvent.click(screen.getByRole('tab', { name: 'Insights' }));
 

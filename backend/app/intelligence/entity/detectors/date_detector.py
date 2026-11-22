@@ -9,6 +9,9 @@ from app.models.entity_detection_result import EntityDetectionResult
 from app.common.keyword_match import any_keyword_matches
 
 
+_NUMERIC = {PhysicalType.INTEGER, PhysicalType.FLOAT, PhysicalType.DECIMAL}
+
+
 class DateDetector(BaseEntityDetector):
     """
     Plugin for detecting the DATE semantic type.
@@ -35,7 +38,10 @@ class DateDetector(BaseEntityDetector):
             evidence.append("Physical type is 'time'.")
 
         col_name_lower = column.name.lower()
-        if any_keyword_matches(col_name_lower, self.KEYWORDS):
+        matched = {keyword for keyword in self.KEYWORDS if any_keyword_matches(col_name_lower, (keyword,))}
+        # A number whose name only says "time" is a duration (time_in_hospital, response_time), not a date.
+        duration_not_date = column.physical_type in _NUMERIC and matched <= {"time"}
+        if matched and not duration_not_date:
             confidence += 0.4
             evidence.append(f"Column name '{column.name}' contains date keywords.")
 

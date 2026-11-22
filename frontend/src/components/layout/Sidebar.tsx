@@ -3,6 +3,8 @@ import { NavLink, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { LayoutDashboard, FileText, Settings, ChevronLeft, ChevronRight, Zap, X } from 'lucide-react';
 import { useAppStore } from '../../store/useAppStore';
+import { useAnalysisStore } from '../../store/useAnalysisStore';
+import { WORKSPACE_SECTIONS, workspaceBadges } from '../../pages/workspaceSections';
 import { cn } from '../../utils/cn';
 
 const NAV_ITEMS = [
@@ -13,8 +15,13 @@ const NAV_ITEMS = [
 
 /** The navigation itself. `drawer` is the narrow-screen version: always open and full width, with a close button. */
 const SidebarBody: React.FC<{ drawer?: boolean }> = ({ drawer = false }) => {
-  const { sidebarCollapsed: railCollapsed, toggleSidebar, setMobileNavOpen } = useAppStore();
+  const { sidebarCollapsed: railCollapsed, toggleSidebar, setMobileNavOpen, activeTab, setActiveTab } = useAppStore();
   const sidebarCollapsed = drawer ? false : railCollapsed;
+  const result = useAnalysisStore((s) => s.intelligenceResult);
+  const { pathname } = useLocation();
+  // the workspace's sections live here, under "Intelligence Workspace", once an analysis is open
+  const showSections = pathname.startsWith('/workspace') && !!result?.dataset_profile;
+  const badges = workspaceBadges(result);
 
   return (
     <aside
@@ -44,8 +51,9 @@ const SidebarBody: React.FC<{ drawer?: boolean }> = ({ drawer = false }) => {
         )}
       </div>
 
-      <nav aria-label="Main" className="flex-1 p-3 space-y-1.5">
+      <nav aria-label="Main" className="flex-1 p-3 space-y-1.5 overflow-y-auto">
         {NAV_ITEMS.map((item) => (
+          <React.Fragment key={item.path}>
           <NavLink
             key={item.path}
             to={item.path}
@@ -74,6 +82,40 @@ const SidebarBody: React.FC<{ drawer?: boolean }> = ({ drawer = false }) => {
               </>
             )}
           </NavLink>
+          {item.path === '/workspace' && showSections && (
+            <ul aria-label="Workspace sections" className={cn('space-y-0.5 pb-1', !sidebarCollapsed && 'ml-5 pl-2.5 border-l border-border')}>
+              {WORKSPACE_SECTIONS.map((section) => {
+                const active = activeTab === section.id;
+                const badge = badges[section.id];
+                return (
+                  <li key={section.id}>
+                    <button
+                      type="button"
+                      aria-current={active ? 'page' : undefined}
+                      aria-label={sidebarCollapsed ? section.label : undefined}
+                      title={sidebarCollapsed ? section.label : undefined}
+                      onClick={() => {
+                        setActiveTab(section.id);
+                        setMobileNavOpen(false);
+                      }}
+                      className={cn(
+                        'w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-xs font-medium transition-colors cursor-pointer text-left',
+                        sidebarCollapsed && 'justify-center',
+                        active ? 'bg-primary-muted text-primary font-semibold' : 'text-fg-muted hover:text-fg hover:bg-fg/5'
+                      )}
+                    >
+                      <span className="w-3.5 h-3.5 flex-shrink-0 [&>svg]:w-3.5 [&>svg]:h-3.5">{section.icon}</span>
+                      {!sidebarCollapsed && <span className="truncate">{section.label}</span>}
+                      {!sidebarCollapsed && badge !== undefined && (
+                        <span className={cn('ml-auto px-1.5 py-0.5 text-[10px] rounded-full font-bold', active ? 'bg-primary/20 text-primary' : 'bg-surface text-fg-muted')}>{badge}</span>
+                      )}
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+          </React.Fragment>
         ))}
       </nav>
 

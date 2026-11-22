@@ -136,9 +136,10 @@ class EvidenceDecisionPlugin(BaseDecisionPlugin):
         biggest = c.top_names[0]
         biggest_share = c.top_shares[0] * 100
         note = "An arithmetic what-if on your own numbers, not a forecast"
+        top = f"Your top 1 {c.dimension} value falls" if c.top_count == 1 else f"Your top {c.top_count} {c.dimension} values each fall"
         return [
             ScenarioOption(
-                scenario_name=f"Your top {c.top_count} {c.dimension} values each sell {drop:.0f}% less",
+                scenario_name=f"{top} by {drop:.0f}%",
                 description=f"What happens to the total {c.kpi_name} if the top 20% of {c.dimension} values each fall by {drop:.0f}%.",
                 assumptions=(note, "Everything else stays the same"),
                 projected_impact=f"{c.kpi_name} falls {top_loss:.1f}% ({_fmt(c.total * top_loss / 100)})",

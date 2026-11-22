@@ -1,4 +1,5 @@
 import React from 'react';
+import type { MasterIntelligenceResult } from '../types/master';
 import { LayoutGrid, LayoutDashboard, Lightbulb, Code, Network, Target, Monitor, Sparkles, ShieldCheck, Download, FileSearch } from 'lucide-react';
 
 export interface WorkspaceSection {
@@ -21,3 +22,15 @@ export const WORKSPACE_SECTIONS: readonly WorkspaceSection[] = [
   { id: 'proveit', label: 'Prove-It Migration', icon: <FileSearch /> },
   { id: 'export', label: 'Export Center', icon: <Download /> },
 ];
+
+/** The count shown beside a section, from the analysis. Only the sections that have one appear. */
+export function workspaceBadges(result: MasterIntelligenceResult | null): Record<string, number> {
+  if (!result) return {};
+  return {
+    quality: result.quality_report?.total_issues_count || 0,
+    insights: result.insight_report?.insights?.length || 0,
+    kpis: result.kpi_report?.primary_kpis?.length || 0,
+    relationships: result.relationship_report?.all_relationships?.length || 0,
+    decision: result.decision_report?.primary_decisions?.length || 0,
+  };
+}

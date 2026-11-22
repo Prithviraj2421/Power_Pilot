@@ -24,7 +24,7 @@ import { ConfirmGate } from '../features/confirm/components/ConfirmGate';
 import { OverviewView } from '../features/overview/OverviewView';
 import { ExplainSlideOver } from '../features/kpis/components/ExplainSlideOver';
 import { useAppStore } from '../store/useAppStore';
-import { WORKSPACE_SECTIONS } from './workspaceSections';
+import { WORKSPACE_SECTIONS, workspaceBadges } from './workspaceSections';
 
 export const WorkspacePage: React.FC = () => {
   const navigate = useNavigate();
@@ -91,13 +91,7 @@ export const WorkspacePage: React.FC = () => {
     decision_report,
   } = intelligenceResult;
 
-  const badges: Record<string, number> = {
-    quality: quality_report?.total_issues_count || 0,
-    insights: insight_report?.insights?.length || 0,
-    kpis: kpi_report?.primary_kpis?.length || 0,
-    relationships: relationship_report?.all_relationships?.length || 0,
-    decision: decision_report?.primary_decisions?.length || 0,
-  };
+  const badges = workspaceBadges(intelligenceResult);
   const tabs: TabItem[] = WORKSPACE_SECTIONS.map(({ id, label, icon }) => ({ id, label, icon, badge: badges[id] }));
 
   // The Dashboard Engine recommends a multi-tab layout. This used to render
@@ -128,11 +122,9 @@ export const WorkspacePage: React.FC = () => {
       />
 
       <WorkspaceLayout>
-        {/* The sections: a vertical panel on the left from the lg breakpoint up, a horizontal strip above the content below it */}
-        <div className="flex flex-col lg:flex-row lg:items-start gap-6">
-        <Tabs tabs={tabs} activeTab={activeTab} onChange={setActiveTab} sidePanel />
+        {/* The sections are in the left sidebar from the md breakpoint up; on a phone, where the sidebar is a drawer, they stay here as a strip */}
+        <Tabs tabs={tabs} activeTab={activeTab} onChange={setActiveTab} className="md:hidden" />
 
-        <div className="min-w-0 w-full flex-1 space-y-6">
         {/* Global Filter Bar */}
         {dashboard_report && activeTab !== 'overview' && activeTab !== 'copilot' && activeTab !== 'powerbi' && activeTab !== 'quality' && activeTab !== 'export' && activeTab !== 'proveit' && (
           <FilterControlPanel
@@ -173,8 +165,6 @@ export const WorkspacePage: React.FC = () => {
           {activeTab === 'proveit' && <ReverseStudioView />}
 
           {activeTab === 'export' && <ExportCenterView />}
-        </div>
-        </div>
         </div>
       </WorkspaceLayout>
       </ConfirmGate>
