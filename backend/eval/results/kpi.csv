@@ -39,9 +39,9 @@ full,uci_credit_default,23.0,1.0,1.0,4.0,0.25,
 no_kpi_verifier,uci_credit_default,23.0,1.0,1.0,4.0,0.25,
 no_sensibility_gate,uci_credit_default,23.0,1.0,1.0,4.0,0.25,
 raw_llm,uci_credit_default,,,,,,not_run
-full,uci_diabetes_hospitals,9.0,1.0,1.0,5.0,0.2,
-no_kpi_verifier,uci_diabetes_hospitals,9.0,1.0,1.0,5.0,0.2,
-no_sensibility_gate,uci_diabetes_hospitals,9.0,1.0,1.0,5.0,0.2,
+full,uci_diabetes_hospitals,9.0,1.0,1.0,5.0,0.4,
+no_kpi_verifier,uci_diabetes_hospitals,9.0,1.0,1.0,5.0,0.4,
+no_sensibility_gate,uci_diabetes_hospitals,9.0,1.0,1.0,5.0,0.4,
 raw_llm,uci_diabetes_hospitals,,,,,,not_run
 full,uci_garment_employees,11.0,1.0,1.0,5.0,0.4,
 no_kpi_verifier,uci_garment_employees,11.0,1.0,1.0,5.0,0.4,

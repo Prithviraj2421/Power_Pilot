@@ -68,7 +68,7 @@ full,uci_absenteeism,Day of the week,unknown,unknown,1.0
 full,uci_absenteeism,Seasons,unknown,unknown,1.0
 full,uci_absenteeism,Transportation expense,unknown,cost,0.8
 full,uci_absenteeism,Distance from Residence to Work,unknown,unknown,1.0
-full,uci_absenteeism,Service time,unknown,date,0.4
+full,uci_absenteeism,Service time,unknown,unknown,1.0
 full,uci_absenteeism,Age,unknown,unknown,1.0
 full,uci_absenteeism,Work load Average/day ,unknown,unknown,1.0
 full,uci_absenteeism,Hit target,unknown,unknown,1.0
@@ -81,7 +81,7 @@ full,uci_absenteeism,Pet,unknown,unknown,1.0
 full,uci_absenteeism,Weight,unknown,unknown,1.0
 full,uci_absenteeism,Height,unknown,unknown,1.0
 full,uci_absenteeism,Body mass index,unknown,unknown,1.0
-full,uci_absenteeism,Absenteeism time in hours,unknown,date,0.4
+full,uci_absenteeism,Absenteeism time in hours,unknown,unknown,1.0
 full,uci_bank_marketing,age,unknown,unknown,1.0
 full,uci_bank_marketing,job,unknown,unknown,0.95
 full,uci_bank_marketing,marital,unknown,unknown,0.95
@@ -182,7 +182,7 @@ full,uci_diabetes_hospitals,weight,unknown,unknown,0.95
 full,uci_diabetes_hospitals,admission_type_id,unknown,identifier,0.5
 full,uci_diabetes_hospitals,discharge_disposition_id,unknown,identifier,0.5
 full,uci_diabetes_hospitals,admission_source_id,unknown,identifier,0.5
-full,uci_diabetes_hospitals,time_in_hospital,unknown,date,0.4
+full,uci_diabetes_hospitals,time_in_hospital,unknown,unknown,1.0
 full,uci_diabetes_hospitals,payer_code,unknown,identifier,0.5
 full,uci_diabetes_hospitals,medical_specialty,unknown,unknown,0.5
 full,uci_diabetes_hospitals,num_lab_procedures,unknown,unknown,1.0
@@ -231,9 +231,9 @@ full,uci_garment_employees,team,unknown,unknown,1.0
 full,uci_garment_employees,targeted_productivity,unknown,unknown,1.0
 full,uci_garment_employees,smv,unknown,unknown,1.0
 full,uci_garment_employees,wip,unknown,unknown,1.0
-full,uci_garment_employees,over_time,unknown,date,0.4
+full,uci_garment_employees,over_time,unknown,unknown,1.0
 full,uci_garment_employees,incentive,cost,unknown,1.0
-full,uci_garment_employees,idle_time,unknown,date,0.4
+full,uci_garment_employees,idle_time,unknown,unknown,1.0
 full,uci_garment_employees,idle_men,unknown,unknown,1.0
 full,uci_garment_employees,no_of_style_change,unknown,unknown,1.0
 full,uci_garment_employees,no_of_workers,unknown,unknown,1.0
@@ -298,7 +298,7 @@ full,uci_heart_failure,serum_creatinine,unknown,unknown,1.0
 full,uci_heart_failure,serum_sodium,unknown,unknown,1.0
 full,uci_heart_failure,sex,unknown,unknown,1.0
 full,uci_heart_failure,smoking,unknown,unknown,1.0
-full,uci_heart_failure,time,unknown,date,0.4
+full,uci_heart_failure,time,unknown,unknown,1.0
 full,uci_heart_failure,death_event,unknown,unknown,1.0
 full,uci_metro_traffic,holiday,unknown,unknown,0.95
 full,uci_metro_traffic,temp,unknown,unknown,1.0

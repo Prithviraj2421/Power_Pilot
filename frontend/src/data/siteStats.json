@@ -1,29 +1,29 @@
 {
   "source": "backend/eval/results/summary.md",
   "datasets": 25,
-  "redShare": 0.582,
+  "redShare": 0.573,
   "stats": [
     {
       "id": "kpi-validity",
       "value": 100.0,
       "unit": "percent",
       "label": "of KPI formulas run and match an independent evaluator",
-      "scope": "25 public datasets, 327 KPIs shown. The evaluator is ours."
+      "scope": "25 public datasets, 332 KPIs shown. The evaluator is ours."
     },
     {
       "id": "nonsense-measures",
-      "value": 16.5,
+      "value": 16.3,
       "unit": "percent",
       "label": "of measures are nonsense with the gate, against the rate without it",
-      "scope": "25 public datasets, hand-labelled columns. Without the gate: 58.2%.",
-      "compare": 58.2
+      "scope": "25 public datasets, hand-labelled columns. Without the gate: 57.3%.",
+      "compare": 57.3
     },
     {
       "id": "explanation-numbers",
       "value": 100.0,
       "unit": "percent",
       "label": "of explanation cards trace every number to a recorded fact",
-      "scope": "5,991 numbers in 1,011 cards (English, Hindi, Marathi)."
+      "scope": "6,111 numbers in 1,026 cards (English, Hindi, Marathi)."
     },
     {
       "id": "planted-mistakes",
@@ -50,7 +50,7 @@
     },
     {
       "id": "recovered-kpis",
-      "value": 31.5,
+      "value": 32.9,
       "unit": "percent",
       "label": "of hand-computed KPIs are recovered",
       "scope": "25 public datasets, compared with hand-written pandas."

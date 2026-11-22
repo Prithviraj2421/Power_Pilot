@@ -8,7 +8,7 @@ Column accuracy counts `unknown` as a class; F1 is over the columns that mean so
 
 | system | datasets | column accuracy | F1 (labelled columns) | column ECE | domain accuracy | domain ECE (5 bins) |
 |---|---|---|---|---|---|---|
-| full | 25 | 85.3% | 61.8% | 0.149 | 36.0% | 0.110 |
+| full | 25 | 86.6% | 63.2% | 0.144 | 36.0% | 0.110 |
 | raw_llm | not run |  |  |  |  |  |
 
 ## KPIs
@@ -17,9 +17,9 @@ Validity and value accuracy are checked by an independent DAX evaluator. Recover
 
 | system | datasets | validity (refs exist and executes) | value accuracy | hand-computed KPIs recovered |
 |---|---|---|---|---|
-| full | 25 | 100.0% | 100.0% | 32.1% |
-| no_kpi_verifier | 25 | 100.0% | 100.0% | 32.1% |
-| no_sensibility_gate | 25 | 99.2% | 99.2% | 22.9% |
+| full | 25 | 100.0% | 100.0% | 32.9% |
+| no_kpi_verifier | 25 | 100.0% | 100.0% | 32.9% |
+| no_sensibility_gate | 25 | 99.2% | 99.2% | 23.7% |
 | raw_llm | not run |  |  |  |
 
 ## Nonsense measures
@@ -56,7 +56,7 @@ Four synthetic tables (`eval/metrics/malformed.py`), each with one defect in the
 |---|---|---|---|---|---|
 | control | 332 | 0 | 0 | 0 | 0 |
 | blank_as_zero | 332 | 0 | 0 | 0 | 0 |
-| stale_rows | 332 | 329 | 0 | 329 | 0 |
+| stale_rows | 332 | 330 | 0 | 330 | 0 |
 | raw_upload | 332 | 52 | 0 | 52 | 0 |
 
 ## Additivity classifier (both sides)
@@ -74,7 +74,7 @@ Every number in every sentence of every card (English, Hindi, Marathi; KPIs show
 
 | system | cards (KPI x language) | numbers checked | numbers nothing accounts for | cards with every number accounted for |
 |---|---|---|---|---|
-| full | 1026 | 6102 | 0 | 100.0% |
+| full | 1026 | 6111 | 0 | 100.0% |
 
 ## Insights on shuffled-column (null) data
 
@@ -109,9 +109,9 @@ Pooled over cells. A planted mistake is detected when its cell is reported NOT_R
 
 | system | runs | mean | median | max |
 |---|---|---|---|---|
-| pipeline:full | 25 | 3.20 | 1.83 | 17.38 |
-| pipeline:no_kpi_verifier | 25 | 3.20 | 1.92 | 17.28 |
-| pipeline:no_sensibility_gate | 25 | 1.76 | 0.63 | 12.48 |
-| reverse:full | 24 | 0.37 | 0.13 | 2.44 |
-| reverse:no_reverse_consistency | 24 | 0.43 | 0.13 | 3.05 |
-| reverse:no_reverse_gate | 24 | 0.35 | 0.09 | 2.90 |
+| pipeline:full | 25 | 2.60 | 1.74 | 12.53 |
+| pipeline:no_kpi_verifier | 25 | 2.54 | 1.66 | 12.41 |
+| pipeline:no_sensibility_gate | 25 | 1.53 | 0.60 | 11.93 |
+| reverse:full | 24 | 0.29 | 0.12 | 1.87 |
+| reverse:no_reverse_consistency | 24 | 0.30 | 0.12 | 1.95 |
+| reverse:no_reverse_gate | 24 | 0.27 | 0.09 | 1.92 |

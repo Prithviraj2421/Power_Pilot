@@ -1,9 +1,9 @@
 {
   "datasets": 25,
-  "column_accuracy_mean_of_datasets": 0.8530729310760097,
-  "f1_labelled_mean_of_datasets": 0.6175795570753554,
+  "column_accuracy_mean_of_datasets": 0.8660927112957899,
+  "f1_labelled_mean_of_datasets": 0.6319786500458769,
   "domain_accuracy_mean_of_datasets": 0.36,
-  "hand_kpi_recovery_mean_of_datasets": 0.3213333333333333,
+  "hand_kpi_recovery_mean_of_datasets": 0.3293333333333333,
   "classifier_25_datasets": {
     "non-additive": {
       "columns": 190,

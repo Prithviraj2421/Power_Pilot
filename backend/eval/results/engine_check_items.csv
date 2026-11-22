@@ -439,7 +439,7 @@ uci_credit_default,raw_upload,Total X20,105969570.0,105969570.0,False,False,Fals
 uci_credit_default,raw_upload,Total X21,96483202.0,96483202.0,False,False,False
 uci_credit_default,raw_upload,Total X22,97453265.0,97453265.0,False,False,False
 uci_credit_default,raw_upload,Total X23,104415644.0,104415644.0,False,False,False
-uci_diabetes_hospitals,control,Total Patient Admissions,8.0,8.0,False,False,False
+uci_diabetes_hospitals,control,Total Patient Admissions,17988.0,17988.0,False,False,False
 uci_diabetes_hospitals,control,Total Time In Hospital,88087.0,88087.0,False,False,False
 uci_diabetes_hospitals,control,Total Num Lab Procedures,861145.0,861145.0,False,False,False
 uci_diabetes_hospitals,control,Total Num Procedures,26974.0,26974.0,False,False,False
@@ -448,7 +448,7 @@ uci_diabetes_hospitals,control,Total Number Outpatient,7556.0,7556.0,False,False
 uci_diabetes_hospitals,control,Total Number Emergency,3847.0,3847.0,False,False,False
 uci_diabetes_hospitals,control,Total Number Inpatient,12740.0,12740.0,False,False,False
 uci_diabetes_hospitals,control,Total Number Diagnoses,148379.0,148379.0,False,False,False
-uci_diabetes_hospitals,blank_as_zero,Total Patient Admissions,8.0,8.0,False,False,False
+uci_diabetes_hospitals,blank_as_zero,Total Patient Admissions,17988.0,17988.0,False,False,False
 uci_diabetes_hospitals,blank_as_zero,Total Time In Hospital,88087.0,88087.0,False,False,False
 uci_diabetes_hospitals,blank_as_zero,Total Num Lab Procedures,861145.0,861145.0,False,False,False
 uci_diabetes_hospitals,blank_as_zero,Total Num Procedures,26974.0,26974.0,False,False,False
@@ -457,7 +457,7 @@ uci_diabetes_hospitals,blank_as_zero,Total Number Outpatient,7556.0,7556.0,False
 uci_diabetes_hospitals,blank_as_zero,Total Number Emergency,3847.0,3847.0,False,False,False
 uci_diabetes_hospitals,blank_as_zero,Total Number Inpatient,12740.0,12740.0,False,False,False
 uci_diabetes_hospitals,blank_as_zero,Total Number Diagnoses,148379.0,148379.0,False,False,False
-uci_diabetes_hospitals,stale_rows,Total Patient Admissions,8.0,8.0,False,False,False
+uci_diabetes_hospitals,stale_rows,Total Patient Admissions,17988.0,17638.0,True,True,False
 uci_diabetes_hospitals,stale_rows,Total Time In Hospital,88087.0,86303.0,True,True,False
 uci_diabetes_hospitals,stale_rows,Total Num Lab Procedures,861145.0,843724.0,True,True,False
 uci_diabetes_hospitals,stale_rows,Total Num Procedures,26974.0,26378.0,True,True,False
@@ -466,7 +466,7 @@ uci_diabetes_hospitals,stale_rows,Total Number Outpatient,7556.0,7372.0,True,Tru
 uci_diabetes_hospitals,stale_rows,Total Number Emergency,3847.0,3764.0,True,True,False
 uci_diabetes_hospitals,stale_rows,Total Number Inpatient,12740.0,12501.0,True,True,False
 uci_diabetes_hospitals,stale_rows,Total Number Diagnoses,148379.0,145063.0,True,True,False
-uci_diabetes_hospitals,raw_upload,Total Patient Admissions,8.0,8.0,False,False,False
+uci_diabetes_hospitals,raw_upload,Total Patient Admissions,17988.0,17988.0,False,False,False
 uci_diabetes_hospitals,raw_upload,Total Time In Hospital,88087.0,88087.0,False,False,False
 uci_diabetes_hospitals,raw_upload,Total Num Lab Procedures,861145.0,861145.0,False,False,False
 uci_diabetes_hospitals,raw_upload,Total Num Procedures,26974.0,26974.0,False,False,False

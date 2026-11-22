@@ -120,10 +120,10 @@ From the committed run (rates are means of per-dataset rates unless stated):
 
 | | |
 |---|---|
-| Column meaning, accuracy (`unknown` counts as a class) | 85.3% |
+| Column meaning, accuracy (`unknown` counts as a class) | 86.6% |
 | Domain accuracy (an honest `unknown` counts as wrong when the label is a domain) | 36.0% |
 | KPI validity and value accuracy, checked by an independent DAX evaluator | 100.0% / 100.0% |
-| Hand-computed KPIs recovered | 32.1% |
+| Hand-computed KPIs recovered | 32.9% |
 | Nonsense measures (SUM of a price, rate or id) among emitted KPIs, pooled | 16.3% with the sensibility gate, 57.3% without |
 | Reverse-engineering: correct cells reproduced; planted mistakes found (precision / recall) | 87.1%; 95.2% / 96.8% |
 
