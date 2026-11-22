@@ -29,7 +29,9 @@ from eval.metrics import copilot as copilot_metric
 from eval.metrics import insights as insight_metric
 from eval import aggregation
 from eval.metrics import faithfulness as faithfulness_metric
+from eval.metrics import engine_check as engine_metric
 from eval.metrics import kpi as kpi_metric
+from eval.metrics import malformed as malformed_metric
 from eval.metrics import sensibility as sensibility_metric
 from eval.metrics import reverse as reverse_metric
 from eval.metrics import semantic as semantic_metric
@@ -112,6 +114,10 @@ def run_dataset(ds: Dataset, variants: set[str], llm: CachedLLM, tables: Tables)
     for row in sensibility_metric.classifier_rows(ds.id, labels, full.result):
         tables.add("classifier", system="full", **row)
 
+    # simulated Power BI engine that differs from the analysed table: what the write-back check refuses
+    for row in engine_metric.engine_rows(ds.id, full, ds.frame):
+        tables.add("engine_check_items", **row)
+
     # every number on every explanation card must trace to the decision trace or the computed values
     for row in faithfulness_metric.card_rows(ds.id, full.result, full.cleaned):
         tables.add("faithfulness", system="full", **row)
@@ -171,6 +177,22 @@ def run_adversarial(variants: set[str], tables: Tables) -> None:
                     tables.add("classifier", system="full", **row)
                 for row in faithfulness_metric.card_rows(name, run.result, run.cleaned):
                     tables.add("faithfulness", system="full", **row)
+
+
+def run_malformed(variants: set[str], tables: Tables) -> None:
+    """A table of malformed columns (text in a numeric column, blanks, near-duplicate names, a column that vanishes before export): KPI validity with and without the verifier."""
+    for table_name, (frame, vanished) in malformed_metric.malformed_tables().items():
+        for variant in ("full", "no_kpi_verifier"):
+            if variant != "full" and variant not in variants:
+                continue
+            run = run_pipeline(frame, f"{malformed_metric.NAME}_{table_name}.csv", variant)
+            if run.error:
+                log(f"  malformed-columns run failed ({table_name}, {variant}): {run.error}")
+                continue
+            rows = malformed_metric.malformed_rows(variant, table_name, run, frame, vanished)
+            for row in rows:
+                tables.add("malformed_items", **row)
+            tables.add("malformed", system=variant, table=table_name, rejected=len(run.result.kpi_report.rejected_kpis), **malformed_metric.malformed_score(rows))
 
 
 def run_copilot(ds: Dataset, full: Any, llm: CachedLLM, tables: Tables, variants: set[str]) -> None:
@@ -316,6 +338,25 @@ def summary_markdown(t: Tables, datasets: list[str], variants: set[str]) -> str:
                 "A nonsense measure is a KPI whose DAX is SUM over a column the hand labels (eval/aggregation.py, single annotator) call non-additive or an "
                 "identifier, or over a level over time without its last value. `no_sensibility_gate` is the previous behaviour.")
 
+    mal = t.frame("malformed")
+    if not mal.empty:
+        rows = [[r["system"], r["table"], str(int(r["emitted"])), str(int(r["valid"])), str(int(r["invalid"])), fmt(r["validity_rate"]), fmt(r["value_accuracy"]), str(int(r["rejected"]))]
+                for r in mal.sort_values(["table", "system"]).to_dict("records")]
+        section("Malformed columns (adversarial)", ["system", "table (one defect each)", "KPIs emitted", "valid on the export table", "invalid", "validity", "value accuracy", "KPIs the gate rejected"], rows,
+                "Four synthetic tables (`eval/metrics/malformed.py`), each with one defect in the only column a plugin would use: mostly-text revenue, mostly-blank profit, "
+                "two columns whose names differ only in case and spacing, and a revenue column that is in the analysed file but not in the table the exported measures run against. "
+                "A KPI is valid when its DAX executes on that export table under the independent evaluator. `no_kpi_verifier` is the verification gate removed. "
+                "Synthetic tables written by the person who wrote the gate: they show where the gate can matter, not how often.")
+
+    eng = t.frame("engine_check_items")
+    if not eng.empty:
+        rows = [[s["divergence"], str(s["kpis"]), str(s["wrong_without_check"]), str(s["wrong_with_check"]), str(s["refused"]), str(s["refused_but_engine_agreed"])]
+                for s in engine_metric.summarize(eng.to_dict("records"))]
+        section("Write-back engine check (SIMULATED engine)", ["engine sees", "KPIs", "wrong measures written without the check", "wrong measures written with the check", "refused", "refused although the engine agreed"], rows,
+                "**Simulated engine, not Power BI.** The engine is the independent DAX evaluator run on a table made to differ from the one PowerPilot analysed (`eval/metrics/engine_check.py`); "
+                "the check is the product's own `disagreement()`. It shows the check refuses whenever the engine's value differs for these divergences, and refuses nothing for a correct engine (control). "
+                "It says nothing about how often a real Power BI differs: that needs the manual run on Power BI Desktop. `raw_upload` is the file before cleaning, pooled over the 25 datasets.")
+
     cls = t.frame("classifier")
     if not cls.empty:
         rows = []
@@ -403,6 +444,7 @@ def main(argv: Optional[list[str]] = None) -> int:
         log(f"{ident:28} {time.perf_counter() - t0:6.1f}s")
     if args.datasets == ["all"]:
         run_adversarial(variants, tables)
+        run_malformed(variants, tables)
     from pathlib import Path
 
     out = Path(args.out)

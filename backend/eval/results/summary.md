@@ -33,6 +33,32 @@ A nonsense measure is a KPI whose DAX is SUM over a column the hand labels (eval
 | no_sensibility_gate | 25 datasets | 330 | 192 | 58.2% | 49.6% |
 | no_sensibility_gate | adversarial shop table | 11 | 5 | 45.5% | 35.7% |
 
+## Malformed columns (adversarial)
+
+Four synthetic tables (`eval/metrics/malformed.py`), each with one defect in the only column a plugin would use: mostly-text revenue, mostly-blank profit, two columns whose names differ only in case and spacing, and a revenue column that is in the analysed file but not in the table the exported measures run against. A KPI is valid when its DAX executes on that export table under the independent evaluator. `no_kpi_verifier` is the verification gate removed. Synthetic tables written by the person who wrote the gate: they show where the gate can matter, not how often.
+
+| system | table (one defect each) | KPIs emitted | valid on the export table | invalid | validity | value accuracy | KPIs the gate rejected |
+|---|---|---|---|---|---|---|---|
+| full | blank_profit | 3 | 3 | 0 | 100.0% | 66.7% | 0 |
+| no_kpi_verifier | blank_profit | 3 | 3 | 0 | 100.0% | 66.7% | 0 |
+| full | near_duplicate | 3 | 3 | 0 | 100.0% | 100.0% | 0 |
+| no_kpi_verifier | near_duplicate | 3 | 3 | 0 | 100.0% | 100.0% | 0 |
+| full | text_revenue | 2 | 1 | 1 | 50.0% | 50.0% | 0 |
+| no_kpi_verifier | text_revenue | 2 | 1 | 1 | 50.0% | 50.0% | 0 |
+| full | vanishing | 2 | 1 | 1 | 50.0% | 50.0% | 0 |
+| no_kpi_verifier | vanishing | 2 | 1 | 1 | 50.0% | 50.0% | 0 |
+
+## Write-back engine check (SIMULATED engine)
+
+**Simulated engine, not Power BI.** The engine is the independent DAX evaluator run on a table made to differ from the one PowerPilot analysed (`eval/metrics/engine_check.py`); the check is the product's own `disagreement()`. It shows the check refuses whenever the engine's value differs for these divergences, and refuses nothing for a correct engine (control). It says nothing about how often a real Power BI differs: that needs the manual run on Power BI Desktop. `raw_upload` is the file before cleaning, pooled over the 25 datasets.
+
+| engine sees | KPIs | wrong measures written without the check | wrong measures written with the check | refused | refused although the engine agreed |
+|---|---|---|---|---|---|
+| control | 327 | 0 | 0 | 0 | 0 |
+| blank_as_zero | 327 | 0 | 0 | 0 | 0 |
+| stale_rows | 327 | 324 | 0 | 324 | 0 |
+| raw_upload | 327 | 49 | 0 | 49 | 0 |
+
 ## Additivity classifier (both sides)
 
 A column is refused when the classifier is firm it must not be added up. Pooled over hand-labelled numeric columns (ambiguous ones excluded). The word lists and the few-codes rule were extended after a first run showed which columns slipped through (that run: 97 of 329 emitted KPIs were nonsense measures, 29.5%), so the rates here are tuned on this labelled set and are optimistic for other data.
@@ -83,9 +109,9 @@ Pooled over cells. A planted mistake is detected when its cell is reported NOT_R
 
 | system | runs | mean | median | max |
 |---|---|---|---|---|
-| pipeline:full | 25 | 4.02 | 2.31 | 18.59 |
-| pipeline:no_kpi_verifier | 25 | 3.82 | 1.99 | 20.59 |
-| pipeline:no_sensibility_gate | 25 | 2.21 | 0.97 | 16.69 |
-| reverse:full | 24 | 0.57 | 0.31 | 3.52 |
-| reverse:no_reverse_consistency | 24 | 0.51 | 0.28 | 3.17 |
-| reverse:no_reverse_gate | 24 | 0.45 | 0.17 | 3.21 |
+| pipeline:full | 25 | 2.83 | 1.48 | 16.61 |
+| pipeline:no_kpi_verifier | 25 | 2.74 | 1.44 | 16.53 |
+| pipeline:no_sensibility_gate | 25 | 1.55 | 0.62 | 11.86 |
+| reverse:full | 24 | 0.33 | 0.14 | 2.27 |
+| reverse:no_reverse_consistency | 24 | 0.33 | 0.13 | 2.78 |
+| reverse:no_reverse_gate | 24 | 0.26 | 0.10 | 1.83 |

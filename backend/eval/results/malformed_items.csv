@@ -1,0 +1,21 @@
+system,dataset,kpi,formula,valid,value_matches,problem
+full,adversarial_malformed_columns:text_revenue,Total Qty,SUM('adversarial_malformed_columns_text_revenue'[qty]),True,True,
+full,adversarial_malformed_columns:text_revenue,Total Revenue,SUM('adversarial_malformed_columns_text_revenue'[revenue]),False,False,evaluates to BLANK or a non-finite number
+no_kpi_verifier,adversarial_malformed_columns:text_revenue,Total Qty,SUM('adversarial_malformed_columns_text_revenue'[qty]),True,True,
+no_kpi_verifier,adversarial_malformed_columns:text_revenue,Total Revenue,SUM('adversarial_malformed_columns_text_revenue'[revenue]),False,False,evaluates to BLANK or a non-finite number
+full,adversarial_malformed_columns:blank_profit,Total Profit,SUM('adversarial_malformed_columns_blank_profit'[profit]),True,False,
+full,adversarial_malformed_columns:blank_profit,Total Amount Paid,SUM('adversarial_malformed_columns_blank_profit'[amount_paid]),True,True,
+full,adversarial_malformed_columns:blank_profit,Total Qty,SUM('adversarial_malformed_columns_blank_profit'[qty]),True,True,
+no_kpi_verifier,adversarial_malformed_columns:blank_profit,Total Profit,SUM('adversarial_malformed_columns_blank_profit'[profit]),True,False,
+no_kpi_verifier,adversarial_malformed_columns:blank_profit,Total Amount Paid,SUM('adversarial_malformed_columns_blank_profit'[amount_paid]),True,True,
+no_kpi_verifier,adversarial_malformed_columns:blank_profit,Total Qty,SUM('adversarial_malformed_columns_blank_profit'[qty]),True,True,
+full,adversarial_malformed_columns:near_duplicate,Total Sales Revenue,SUM('adversarial_malformed_columns_near_duplicate'[total_sales]),True,True,
+full,adversarial_malformed_columns:near_duplicate,Average Order Value (AOV),"DIVIDE(SUM('adversarial_malformed_columns_near_duplicate'[total_sales]), DISTINCTCOUNT('adversarial_malformed_columns_near_duplicate'[order_id]))",True,True,
+full,adversarial_malformed_columns:near_duplicate,Total Units Sold,SUM('adversarial_malformed_columns_near_duplicate'[qty]),True,True,
+no_kpi_verifier,adversarial_malformed_columns:near_duplicate,Total Sales Revenue,SUM('adversarial_malformed_columns_near_duplicate'[total_sales]),True,True,
+no_kpi_verifier,adversarial_malformed_columns:near_duplicate,Average Order Value (AOV),"DIVIDE(SUM('adversarial_malformed_columns_near_duplicate'[total_sales]), DISTINCTCOUNT('adversarial_malformed_columns_near_duplicate'[order_id]))",True,True,
+no_kpi_verifier,adversarial_malformed_columns:near_duplicate,Total Units Sold,SUM('adversarial_malformed_columns_near_duplicate'[qty]),True,True,
+full,adversarial_malformed_columns:vanishing,Total Revenue,SUM('adversarial_malformed_columns_vanishing'[revenue]),False,False,missing column(s) ['revenue']
+full,adversarial_malformed_columns:vanishing,Total Qty,SUM('adversarial_malformed_columns_vanishing'[qty]),True,True,
+no_kpi_verifier,adversarial_malformed_columns:vanishing,Total Revenue,SUM('adversarial_malformed_columns_vanishing'[revenue]),False,False,missing column(s) ['revenue']
+no_kpi_verifier,adversarial_malformed_columns:vanishing,Total Qty,SUM('adversarial_malformed_columns_vanishing'[qty]),True,True,

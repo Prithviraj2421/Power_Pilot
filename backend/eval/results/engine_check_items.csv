@@ -1,0 +1,1309 @@
+dataset,divergence,kpi,reported,engine_value,engine_differs,refused,wrong_written_with_check
+golden_superstore,control,Total Sales Revenue,275829.0,275829.0,False,False,False
+golden_superstore,control,Average Order Value (AOV),4597.15,4597.15,False,False,False
+golden_superstore,control,Total Units Sold,760.0,760.0,False,False,False
+golden_superstore,control,Active Customer Count,27.0,27.0,False,False,False
+golden_superstore,blank_as_zero,Total Sales Revenue,275829.0,275829.0,False,False,False
+golden_superstore,blank_as_zero,Average Order Value (AOV),4597.15,4597.15,False,False,False
+golden_superstore,blank_as_zero,Total Units Sold,760.0,760.0,False,False,False
+golden_superstore,blank_as_zero,Active Customer Count,27.0,27.0,False,False,False
+golden_superstore,stale_rows,Total Sales Revenue,275829.0,270653.06,True,True,False
+golden_superstore,stale_rows,Average Order Value (AOV),4597.15,4510.884333333333,True,True,False
+golden_superstore,stale_rows,Total Units Sold,760.0,745.0,True,True,False
+golden_superstore,stale_rows,Active Customer Count,27.0,27.0,False,False,False
+golden_superstore,raw_upload,Total Sales Revenue,275829.0,275829.0,False,False,False
+golden_superstore,raw_upload,Average Order Value (AOV),4597.15,4597.15,False,False,False
+golden_superstore,raw_upload,Total Units Sold,760.0,760.0,False,False,False
+golden_superstore,raw_upload,Active Customer Count,27.0,27.0,False,False,False
+synthetic_finance,control,Gross Operating Revenue,8988678.589999998,8988678.59,False,False,False
+synthetic_finance,control,Operating Expense Ratio,51.985027534508845,51.98502753450883,False,False,False
+synthetic_finance,control,Net EBITDA Profit,4315911.549999998,4315911.55,False,False,False
+synthetic_finance,blank_as_zero,Gross Operating Revenue,8988678.589999998,8988678.59,False,False,False
+synthetic_finance,blank_as_zero,Operating Expense Ratio,51.985027534508845,51.98502753450883,False,False,False
+synthetic_finance,blank_as_zero,Net EBITDA Profit,4315911.549999998,4315911.55,False,False,False
+synthetic_finance,stale_rows,Gross Operating Revenue,8988678.589999998,8968828.91,True,True,False
+synthetic_finance,stale_rows,Operating Expense Ratio,51.985027534508845,51.94843448072866,True,True,False
+synthetic_finance,stale_rows,Net EBITDA Profit,4315911.549999998,4309662.7,True,True,False
+synthetic_finance,raw_upload,Gross Operating Revenue,8988678.589999998,9124729.28,True,True,False
+synthetic_finance,raw_upload,Operating Expense Ratio,51.985027534508845,51.450753287444385,True,True,False
+synthetic_finance,raw_upload,Net EBITDA Profit,4315911.549999998,4429987.329999999,True,True,False
+synthetic_healthcare,control,Total Treatment Expenditure,1477443.4300000002,1477443.43,False,False,False
+synthetic_healthcare,control,Total Patient Admissions,60.0,60.0,False,False,False
+synthetic_healthcare,control,Average Length of Stay (ALOS),10.983333333333333,10.983333333333333,False,False,False
+synthetic_healthcare,blank_as_zero,Total Treatment Expenditure,1477443.4300000002,1477443.43,False,False,False
+synthetic_healthcare,blank_as_zero,Total Patient Admissions,60.0,60.0,False,False,False
+synthetic_healthcare,blank_as_zero,Average Length of Stay (ALOS),10.983333333333333,10.983333333333333,False,False,False
+synthetic_healthcare,stale_rows,Total Treatment Expenditure,1477443.4300000002,1469737.67,True,True,False
+synthetic_healthcare,stale_rows,Total Patient Admissions,60.0,59.0,True,True,False
+synthetic_healthcare,stale_rows,Average Length of Stay (ALOS),10.983333333333333,11.101694915254237,True,True,False
+synthetic_healthcare,raw_upload,Total Treatment Expenditure,1477443.4300000002,1497142.94,True,True,False
+synthetic_healthcare,raw_upload,Total Patient Admissions,60.0,60.0,False,False,False
+synthetic_healthcare,raw_upload,Average Length of Stay (ALOS),10.983333333333333,11.01639344262295,True,True,False
+synthetic_hr,control,Total Payroll Expenditure,5067224.86,5067224.86,False,False,False
+synthetic_hr,control,Total Active Headcount,60.0,60.0,False,False,False
+synthetic_hr,control,Average Employee Tenure (Years),8.126666666666667,8.126666666666667,False,False,False
+synthetic_hr,blank_as_zero,Total Payroll Expenditure,5067224.86,5067224.86,False,False,False
+synthetic_hr,blank_as_zero,Total Active Headcount,60.0,60.0,False,False,False
+synthetic_hr,blank_as_zero,Average Employee Tenure (Years),8.126666666666667,8.126666666666667,False,False,False
+synthetic_hr,stale_rows,Total Payroll Expenditure,5067224.86,5009366.0,True,True,False
+synthetic_hr,stale_rows,Total Active Headcount,60.0,59.0,True,True,False
+synthetic_hr,stale_rows,Average Employee Tenure (Years),8.126666666666667,8.189830508474577,True,True,False
+synthetic_hr,raw_upload,Total Payroll Expenditure,5067224.86,5153391.19,True,True,False
+synthetic_hr,raw_upload,Total Active Headcount,60.0,60.0,False,False,False
+synthetic_hr,raw_upload,Average Employee Tenure (Years),8.126666666666667,8.180327868852459,True,True,False
+synthetic_retail,control,Total Sales Revenue,621399.9899999999,621399.99,False,False,False
+synthetic_retail,control,Total Units Sold,251.0,251.0,False,False,False
+synthetic_retail,control,Active Customer Count,21.0,21.0,False,False,False
+synthetic_retail,control,Average Order Value (AOV),10356.666499999998,10356.6665,False,False,False
+synthetic_retail,blank_as_zero,Total Sales Revenue,621399.9899999999,621399.99,False,False,False
+synthetic_retail,blank_as_zero,Total Units Sold,251.0,251.0,False,False,False
+synthetic_retail,blank_as_zero,Active Customer Count,21.0,21.0,False,False,False
+synthetic_retail,blank_as_zero,Average Order Value (AOV),10356.666499999998,10356.6665,False,False,False
+synthetic_retail,stale_rows,Total Sales Revenue,621399.9899999999,621309.17,True,True,False
+synthetic_retail,stale_rows,Total Units Sold,251.0,246.0,True,True,False
+synthetic_retail,stale_rows,Active Customer Count,21.0,20.0,True,True,False
+synthetic_retail,stale_rows,Average Order Value (AOV),10356.666499999998,10530.663898305085,True,True,False
+synthetic_retail,raw_upload,Total Sales Revenue,621399.9899999999,623960.31,True,True,False
+synthetic_retail,raw_upload,Total Units Sold,251.0,255.0,True,True,False
+synthetic_retail,raw_upload,Active Customer Count,21.0,21.0,False,False,False
+synthetic_retail,raw_upload,Average Order Value (AOV),10356.666499999998,10399.338500000002,True,True,False
+uci_absenteeism,control,Total Reason For Absence,13331.0,13331.0,False,False,False
+uci_absenteeism,control,Average Month Of Absence,6.410764872521247,6.410764872521247,False,False,False
+uci_absenteeism,control,Average Day Of The Week,3.8909348441926346,3.8909348441926346,False,False,False
+uci_absenteeism,control,Average Seasons,2.54957507082153,2.54957507082153,False,False,False
+uci_absenteeism,control,Total Transportation Expense,157422.0,157422.0,False,False,False
+uci_absenteeism,control,Total Distance From Residence To Work,20684.0,20684.0,False,False,False
+uci_absenteeism,control,Total Service Time,8822.0,8822.0,False,False,False
+uci_absenteeism,control,Average Age,36.478753541076486,36.478753541076486,False,False,False
+uci_absenteeism,control,Average Work Load Average/Day,272.08998441926343,272.0899844192635,False,False,False
+uci_absenteeism,control,Total Hit Target,66751.0,66751.0,False,False,False
+uci_absenteeism,control,Average Education,1.291784702549575,1.291784702549575,False,False,False
+uci_absenteeism,control,Average Son,1.0609065155807365,1.0609065155807365,False,False,False
+uci_absenteeism,control,Average Pet,0.7691218130311614,0.7691218130311614,False,False,False
+uci_absenteeism,control,Total Weight,55778.0,55778.0,False,False,False
+uci_absenteeism,control,Average Height,172.20254957507083,172.20254957507083,False,False,False
+uci_absenteeism,control,Total Absenteeism Time In Hours,5043.0,5043.0,False,False,False
+uci_absenteeism,blank_as_zero,Total Reason For Absence,13331.0,13331.0,False,False,False
+uci_absenteeism,blank_as_zero,Average Month Of Absence,6.410764872521247,6.410764872521247,False,False,False
+uci_absenteeism,blank_as_zero,Average Day Of The Week,3.8909348441926346,3.8909348441926346,False,False,False
+uci_absenteeism,blank_as_zero,Average Seasons,2.54957507082153,2.54957507082153,False,False,False
+uci_absenteeism,blank_as_zero,Total Transportation Expense,157422.0,157422.0,False,False,False
+uci_absenteeism,blank_as_zero,Total Distance From Residence To Work,20684.0,20684.0,False,False,False
+uci_absenteeism,blank_as_zero,Total Service Time,8822.0,8822.0,False,False,False
+uci_absenteeism,blank_as_zero,Average Age,36.478753541076486,36.478753541076486,False,False,False
+uci_absenteeism,blank_as_zero,Average Work Load Average/Day,272.08998441926343,272.0899844192635,False,False,False
+uci_absenteeism,blank_as_zero,Total Hit Target,66751.0,66751.0,False,False,False
+uci_absenteeism,blank_as_zero,Average Education,1.291784702549575,1.291784702549575,False,False,False
+uci_absenteeism,blank_as_zero,Average Son,1.0609065155807365,1.0609065155807365,False,False,False
+uci_absenteeism,blank_as_zero,Average Pet,0.7691218130311614,0.7691218130311614,False,False,False
+uci_absenteeism,blank_as_zero,Total Weight,55778.0,55778.0,False,False,False
+uci_absenteeism,blank_as_zero,Average Height,172.20254957507083,172.20254957507083,False,False,False
+uci_absenteeism,blank_as_zero,Total Absenteeism Time In Hours,5043.0,5043.0,False,False,False
+uci_absenteeism,stale_rows,Total Reason For Absence,13331.0,13145.0,True,True,False
+uci_absenteeism,stale_rows,Average Month Of Absence,6.410764872521247,6.429190751445087,True,True,False
+uci_absenteeism,stale_rows,Average Day Of The Week,3.8909348441926346,3.898843930635838,True,True,False
+uci_absenteeism,stale_rows,Average Seasons,2.54957507082153,2.5765895953757227,True,True,False
+uci_absenteeism,stale_rows,Total Transportation Expense,157422.0,154301.0,True,True,False
+uci_absenteeism,stale_rows,Total Distance From Residence To Work,20684.0,20320.0,True,True,False
+uci_absenteeism,stale_rows,Total Service Time,8822.0,8664.0,True,True,False
+uci_absenteeism,stale_rows,Average Age,36.478753541076486,36.43208092485549,True,True,False
+uci_absenteeism,stale_rows,Average Work Load Average/Day,272.08998441926343,272.2127572254335,True,True,False
+uci_absenteeism,stale_rows,Total Hit Target,66751.0,65443.0,True,True,False
+uci_absenteeism,stale_rows,Average Education,1.291784702549575,1.2933526011560694,True,True,False
+uci_absenteeism,stale_rows,Average Son,1.0609065155807365,1.0549132947976878,True,True,False
+uci_absenteeism,stale_rows,Average Pet,0.7691218130311614,0.7398843930635838,True,True,False
+uci_absenteeism,stale_rows,Total Weight,55778.0,54673.0,True,True,False
+uci_absenteeism,stale_rows,Average Height,172.20254957507083,172.21531791907515,True,True,False
+uci_absenteeism,stale_rows,Total Absenteeism Time In Hours,5043.0,4783.0,True,True,False
+uci_absenteeism,raw_upload,Total Reason For Absence,13331.0,14220.0,True,True,False
+uci_absenteeism,raw_upload,Average Month Of Absence,6.410764872521247,6.324324324324325,True,True,False
+uci_absenteeism,raw_upload,Average Day Of The Week,3.8909348441926346,3.9148648648648647,True,True,False
+uci_absenteeism,raw_upload,Average Seasons,2.54957507082153,2.5445945945945945,True,True,False
+uci_absenteeism,raw_upload,Total Transportation Expense,157422.0,163784.0,True,True,False
+uci_absenteeism,raw_upload,Total Distance From Residence To Work,20684.0,21927.0,True,True,False
+uci_absenteeism,raw_upload,Total Service Time,8822.0,9290.0,True,True,False
+uci_absenteeism,raw_upload,Average Age,36.478753541076486,36.45,True,True,False
+uci_absenteeism,raw_upload,Average Work Load Average/Day,272.08998441926343,271.49023513513515,True,True,False
+uci_absenteeism,raw_upload,Total Hit Target,66751.0,69995.0,True,True,False
+uci_absenteeism,raw_upload,Average Education,1.291784702549575,1.2918918918918918,True,True,False
+uci_absenteeism,raw_upload,Average Son,1.0609065155807365,1.018918918918919,True,True,False
+uci_absenteeism,raw_upload,Average Pet,0.7691218130311614,0.745945945945946,True,True,False
+uci_absenteeism,raw_upload,Total Weight,55778.0,58486.0,True,True,False
+uci_absenteeism,raw_upload,Average Height,172.20254957507083,172.11486486486487,True,True,False
+uci_absenteeism,raw_upload,Total Absenteeism Time In Hours,5043.0,5124.0,True,True,False
+uci_bank_marketing,control,Total Balance,27130860.0,27130860.0,False,False,False
+uci_bank_marketing,control,Total Duration,5205688.0,5205688.0,False,False,False
+uci_bank_marketing,control,Total Previous,11681.0,11681.0,False,False,False
+uci_bank_marketing,control,Average Day Of Week,15.8311,15.8311,False,False,False
+uci_bank_marketing,control,Average Age,40.87115,40.87115,False,False,False
+uci_bank_marketing,control,Total Campaign,55201.0,55201.0,False,False,False
+uci_bank_marketing,control,Total Pdays,802832.0,802832.0,False,False,False
+uci_bank_marketing,blank_as_zero,Total Balance,27130860.0,27130860.0,False,False,False
+uci_bank_marketing,blank_as_zero,Total Duration,5205688.0,5205688.0,False,False,False
+uci_bank_marketing,blank_as_zero,Total Previous,11681.0,11681.0,False,False,False
+uci_bank_marketing,blank_as_zero,Average Day Of Week,15.8311,15.8311,False,False,False
+uci_bank_marketing,blank_as_zero,Average Age,40.87115,40.87115,False,False,False
+uci_bank_marketing,blank_as_zero,Total Campaign,55201.0,55201.0,False,False,False
+uci_bank_marketing,blank_as_zero,Total Pdays,802832.0,802832.0,False,False,False
+uci_bank_marketing,stale_rows,Total Balance,27130860.0,26487372.0,True,True,False
+uci_bank_marketing,stale_rows,Total Duration,5205688.0,5080703.0,True,True,False
+uci_bank_marketing,stale_rows,Total Previous,11681.0,10526.0,True,True,False
+uci_bank_marketing,stale_rows,Average Day Of Week,15.8311,15.890408163265306,True,True,False
+uci_bank_marketing,stale_rows,Average Age,40.87115,40.830510204081634,True,True,False
+uci_bank_marketing,stale_rows,Total Campaign,55201.0,54473.0,True,True,False
+uci_bank_marketing,stale_rows,Total Pdays,802832.0,739598.0,True,True,False
+uci_bank_marketing,raw_upload,Total Balance,27130860.0,27130860.0,False,False,False
+uci_bank_marketing,raw_upload,Total Duration,5205688.0,5205688.0,False,False,False
+uci_bank_marketing,raw_upload,Total Previous,11681.0,11681.0,False,False,False
+uci_bank_marketing,raw_upload,Average Day Of Week,15.8311,15.8311,False,False,False
+uci_bank_marketing,raw_upload,Average Age,40.87115,40.87115,False,False,False
+uci_bank_marketing,raw_upload,Total Campaign,55201.0,55201.0,False,False,False
+uci_bank_marketing,raw_upload,Total Pdays,802832.0,802832.0,False,False,False
+uci_bike_sharing,control,Average Mnth,6.537775476149376,6.537775476149376,False,False,False
+uci_bike_sharing,control,Total Casual,620017.0,620017.0,False,False,False
+uci_bike_sharing,control,Average Season,2.5016399102364923,2.5016399102364923,False,False,False
+uci_bike_sharing,control,Total Registered,2672662.0,2672662.0,False,False,False
+uci_bike_sharing,control,Average Temp,0.4969871684216583,0.4969871684216583,False,False,False
+uci_bike_sharing,control,Average Windspeed,0.1900976063064618,0.1900976063064618,False,False,False
+uci_bike_sharing,control,Average Weekday,3.003682605443351,3.003682605443351,False,False,False
+uci_bike_sharing,control,Average Hum,0.6272288394038782,0.6272288394038783,False,False,False
+uci_bike_sharing,control,Average Weathersit,1.425283387997008,1.425283387997008,False,False,False
+uci_bike_sharing,control,Average Hr,11.546751826917545,11.546751826917545,False,False,False
+uci_bike_sharing,control,Total Cnt,3292679.0,3292679.0,False,False,False
+uci_bike_sharing,control,Average Atemp,0.4757751021347604,0.47577510213476026,False,False,False
+uci_bike_sharing,blank_as_zero,Average Mnth,6.537775476149376,6.537775476149376,False,False,False
+uci_bike_sharing,blank_as_zero,Total Casual,620017.0,620017.0,False,False,False
+uci_bike_sharing,blank_as_zero,Average Season,2.5016399102364923,2.5016399102364923,False,False,False
+uci_bike_sharing,blank_as_zero,Total Registered,2672662.0,2672662.0,False,False,False
+uci_bike_sharing,blank_as_zero,Average Temp,0.4969871684216583,0.4969871684216583,False,False,False
+uci_bike_sharing,blank_as_zero,Average Windspeed,0.1900976063064618,0.1900976063064618,False,False,False
+uci_bike_sharing,blank_as_zero,Average Weekday,3.003682605443351,3.003682605443351,False,False,False
+uci_bike_sharing,blank_as_zero,Average Hum,0.6272288394038782,0.6272288394038783,False,False,False
+uci_bike_sharing,blank_as_zero,Average Weathersit,1.425283387997008,1.425283387997008,False,False,False
+uci_bike_sharing,blank_as_zero,Average Hr,11.546751826917545,11.546751826917545,False,False,False
+uci_bike_sharing,blank_as_zero,Total Cnt,3292679.0,3292679.0,False,False,False
+uci_bike_sharing,blank_as_zero,Average Atemp,0.4757751021347604,0.47577510213476026,False,False,False
+uci_bike_sharing,stale_rows,Average Mnth,6.537775476149376,6.426491310474401,True,True,False
+uci_bike_sharing,stale_rows,Total Casual,620017.0,615463.0,True,True,False
+uci_bike_sharing,stale_rows,Average Season,2.5016399102364923,2.517261625176139,True,True,False
+uci_bike_sharing,stale_rows,Total Registered,2672662.0,2638587.0,True,True,False
+uci_bike_sharing,stale_rows,Average Temp,0.4969871684216583,0.5013210427430719,True,True,False
+uci_bike_sharing,stale_rows,Average Windspeed,0.1900976063064618,0.189439913104744,True,True,False
+uci_bike_sharing,stale_rows,Average Weekday,3.003682605443351,3.0051080319398777,True,True,False
+uci_bike_sharing,stale_rows,Average Hum,0.6272288394038782,0.6268917332080789,True,True,False
+uci_bike_sharing,stale_rows,Average Weathersit,1.425283387997008,1.4206200093940817,True,True,False
+uci_bike_sharing,stale_rows,Average Hr,11.546751826917545,11.542566932832315,True,True,False
+uci_bike_sharing,stale_rows,Total Cnt,3292679.0,3254050.0,True,True,False
+uci_bike_sharing,stale_rows,Average Atemp,0.4757751021347604,0.47977583959605447,True,True,False
+uci_bike_sharing,raw_upload,Average Mnth,6.537775476149376,6.537775476149376,False,False,False
+uci_bike_sharing,raw_upload,Total Casual,620017.0,620017.0,False,False,False
+uci_bike_sharing,raw_upload,Average Season,2.5016399102364923,2.5016399102364923,False,False,False
+uci_bike_sharing,raw_upload,Total Registered,2672662.0,2672662.0,False,False,False
+uci_bike_sharing,raw_upload,Average Temp,0.4969871684216583,0.4969871684216583,False,False,False
+uci_bike_sharing,raw_upload,Average Windspeed,0.1900976063064618,0.1900976063064618,False,False,False
+uci_bike_sharing,raw_upload,Average Weekday,3.003682605443351,3.003682605443351,False,False,False
+uci_bike_sharing,raw_upload,Average Hum,0.6272288394038782,0.6272288394038783,False,False,False
+uci_bike_sharing,raw_upload,Average Weathersit,1.425283387997008,1.425283387997008,False,False,False
+uci_bike_sharing,raw_upload,Average Hr,11.546751826917545,11.546751826917545,False,False,False
+uci_bike_sharing,raw_upload,Total Cnt,3292679.0,3292679.0,False,False,False
+uci_bike_sharing,raw_upload,Average Atemp,0.4757751021347604,0.47577510213476026,False,False,False
+uci_breast_cancer,control,Average Concavity1,0.0887993158172232,0.0887993158172232,False,False,False
+uci_breast_cancer,control,Average Concave Points1,0.04891914586994728,0.04891914586994728,False,False,False
+uci_breast_cancer,control,Average Radius2,0.40517205623901575,0.4051720562390158,False,False,False
+uci_breast_cancer,control,Average Perimeter2,2.8660592267135327,2.8660592267135327,False,False,False
+uci_breast_cancer,control,Average Concave Points3,0.11460622319859401,0.11460622319859404,False,False,False
+uci_breast_cancer,control,Total Area2,22951.798000000003,22951.798,False,False,False
+uci_breast_cancer,control,Average Compactness1,0.10434098418277679,0.10434098418277679,False,False,False
+uci_breast_cancer,control,Total Texture2,692.3896,692.3896,False,False,False
+uci_breast_cancer,control,Average Perimeter3,107.26121265377857,107.26121265377856,False,False,False
+uci_breast_cancer,control,Average Concavity2,0.03189371634446397,0.031893716344463974,False,False,False
+uci_breast_cancer,control,Total Concavity3,154.875247,154.875247,False,False,False
+uci_breast_cancer,control,Average Radius3,16.269189806678387,16.269189806678384,False,False,False
+uci_breast_cancer,control,Average Concave Points2,0.011796137082601054,0.011796137082601054,False,False,False
+uci_breast_cancer,control,Average Radius1,14.127291739894552,14.127291739894552,False,False,False
+uci_breast_cancer,control,Total Area3,501051.8,501051.8,False,False,False
+uci_breast_cancer,control,Average Compactness2,0.025478138840070295,0.0254781388400703,False,False,False
+uci_breast_cancer,control,Average Perimeter1,91.96903339191564,91.96903339191563,False,False,False
+uci_breast_cancer,control,Total Texture1,10975.81,10975.81,False,False,False
+uci_breast_cancer,control,Total Texture3,14610.34,14610.34,False,False,False
+uci_breast_cancer,control,Total Area1,372631.9,372631.9,False,False,False
+uci_breast_cancer,control,Total Compactness3,144.67681000000002,144.67681,False,False,False
+uci_breast_cancer,control,Average Smoothness2,0.007040978910369069,0.007040978910369069,False,False,False
+uci_breast_cancer,control,Average Symmetry3,0.2900755711775044,0.2900755711775044,False,False,False
+uci_breast_cancer,control,Average Smoothness3,0.13236859402460457,0.13236859402460457,False,False,False
+uci_breast_cancer,control,Average Fractal Dimension3,0.0839458172231986,0.08394581722319859,False,False,False
+uci_breast_cancer,control,Average Fractal Dimension2,0.0037949038664323374,0.0037949038664323374,False,False,False
+uci_breast_cancer,control,Average Smoothness1,0.0963602811950791,0.09636028119507908,False,False,False
+uci_breast_cancer,control,Average Symmetry1,0.18116186291739894,0.18116186291739897,False,False,False
+uci_breast_cancer,control,Average Symmetry2,0.02054229876977153,0.02054229876977153,False,False,False
+uci_breast_cancer,control,Average Fractal Dimension1,0.06279760984182776,0.06279760984182776,False,False,False
+uci_breast_cancer,blank_as_zero,Average Concavity1,0.0887993158172232,0.0887993158172232,False,False,False
+uci_breast_cancer,blank_as_zero,Average Concave Points1,0.04891914586994728,0.04891914586994728,False,False,False
+uci_breast_cancer,blank_as_zero,Average Radius2,0.40517205623901575,0.4051720562390158,False,False,False
+uci_breast_cancer,blank_as_zero,Average Perimeter2,2.8660592267135327,2.8660592267135327,False,False,False
+uci_breast_cancer,blank_as_zero,Average Concave Points3,0.11460622319859401,0.11460622319859404,False,False,False
+uci_breast_cancer,blank_as_zero,Total Area2,22951.798000000003,22951.798,False,False,False
+uci_breast_cancer,blank_as_zero,Average Compactness1,0.10434098418277679,0.10434098418277679,False,False,False
+uci_breast_cancer,blank_as_zero,Total Texture2,692.3896,692.3896,False,False,False
+uci_breast_cancer,blank_as_zero,Average Perimeter3,107.26121265377857,107.26121265377856,False,False,False
+uci_breast_cancer,blank_as_zero,Average Concavity2,0.03189371634446397,0.031893716344463974,False,False,False
+uci_breast_cancer,blank_as_zero,Total Concavity3,154.875247,154.875247,False,False,False
+uci_breast_cancer,blank_as_zero,Average Radius3,16.269189806678387,16.269189806678384,False,False,False
+uci_breast_cancer,blank_as_zero,Average Concave Points2,0.011796137082601054,0.011796137082601054,False,False,False
+uci_breast_cancer,blank_as_zero,Average Radius1,14.127291739894552,14.127291739894552,False,False,False
+uci_breast_cancer,blank_as_zero,Total Area3,501051.8,501051.8,False,False,False
+uci_breast_cancer,blank_as_zero,Average Compactness2,0.025478138840070295,0.0254781388400703,False,False,False
+uci_breast_cancer,blank_as_zero,Average Perimeter1,91.96903339191564,91.96903339191563,False,False,False
+uci_breast_cancer,blank_as_zero,Total Texture1,10975.81,10975.81,False,False,False
+uci_breast_cancer,blank_as_zero,Total Texture3,14610.34,14610.34,False,False,False
+uci_breast_cancer,blank_as_zero,Total Area1,372631.9,372631.9,False,False,False
+uci_breast_cancer,blank_as_zero,Total Compactness3,144.67681000000002,144.67681,False,False,False
+uci_breast_cancer,blank_as_zero,Average Smoothness2,0.007040978910369069,0.007040978910369069,False,False,False
+uci_breast_cancer,blank_as_zero,Average Symmetry3,0.2900755711775044,0.2900755711775044,False,False,False
+uci_breast_cancer,blank_as_zero,Average Smoothness3,0.13236859402460457,0.13236859402460457,False,False,False
+uci_breast_cancer,blank_as_zero,Average Fractal Dimension3,0.0839458172231986,0.08394581722319859,False,False,False
+uci_breast_cancer,blank_as_zero,Average Fractal Dimension2,0.0037949038664323374,0.0037949038664323374,False,False,False
+uci_breast_cancer,blank_as_zero,Average Smoothness1,0.0963602811950791,0.09636028119507908,False,False,False
+uci_breast_cancer,blank_as_zero,Average Symmetry1,0.18116186291739894,0.18116186291739897,False,False,False
+uci_breast_cancer,blank_as_zero,Average Symmetry2,0.02054229876977153,0.02054229876977153,False,False,False
+uci_breast_cancer,blank_as_zero,Average Fractal Dimension1,0.06279760984182776,0.06279760984182776,False,False,False
+uci_breast_cancer,stale_rows,Average Concavity1,0.0887993158172232,0.08756967867383512,True,True,False
+uci_breast_cancer,stale_rows,Average Concave Points1,0.04891914586994728,0.04844090322580645,True,True,False
+uci_breast_cancer,stale_rows,Average Radius2,0.40517205623901575,0.40263100358422943,True,True,False
+uci_breast_cancer,stale_rows,Average Perimeter2,2.8660592267135327,2.842218100358423,True,True,False
+uci_breast_cancer,stale_rows,Average Concave Points3,0.11460622319859401,0.11401095161290323,True,True,False
+uci_breast_cancer,stale_rows,Total Area2,22951.798000000003,22309.528,True,True,False
+uci_breast_cancer,stale_rows,Average Compactness1,0.10434098418277679,0.10378534050179211,True,True,False
+uci_breast_cancer,stale_rows,Total Texture2,692.3896,672.9416,True,True,False
+uci_breast_cancer,stale_rows,Average Perimeter3,107.26121265377857,106.9331541218638,True,True,False
+uci_breast_cancer,stale_rows,Average Concavity2,0.03189371634446397,0.031615886379928314,True,True,False
+uci_breast_cancer,stale_rows,Total Concavity3,154.875247,150.172347,True,True,False
+uci_breast_cancer,stale_rows,Average Radius3,16.269189806678387,16.230937275985664,True,True,False
+uci_breast_cancer,stale_rows,Average Concave Points2,0.011796137082601054,0.011740433691756272,True,True,False
+uci_breast_cancer,stale_rows,Average Radius1,14.127291739894552,14.093707885304658,True,True,False
+uci_breast_cancer,stale_rows,Total Area3,501051.8,488992.2,True,True,False
+uci_breast_cancer,stale_rows,Average Compactness2,0.025478138840070295,0.025335059139784944,True,True,False
+uci_breast_cancer,stale_rows,Average Perimeter1,91.96903339191564,91.72311827956989,True,True,False
+uci_breast_cancer,stale_rows,Total Texture1,10975.81,10684.38,True,True,False
+uci_breast_cancer,stale_rows,Total Texture3,14610.34,14233.68,True,True,False
+uci_breast_cancer,stale_rows,Total Area1,372631.9,363476.9,True,True,False
+uci_breast_cancer,stale_rows,Total Compactness3,144.67681000000002,140.97093,True,True,False
+uci_breast_cancer,stale_rows,Average Smoothness2,0.007040978910369069,0.0070471648745519715,True,True,False
+uci_breast_cancer,stale_rows,Average Symmetry3,0.2900755711775044,0.290594623655914,True,True,False
+uci_breast_cancer,stale_rows,Average Smoothness3,0.13236859402460457,0.1325442652329749,True,True,False
+uci_breast_cancer,stale_rows,Average Fractal Dimension3,0.0839458172231986,0.08388137992831542,True,True,False
+uci_breast_cancer,stale_rows,Average Fractal Dimension2,0.0037949038664323374,0.0037833822580645164,True,True,False
+uci_breast_cancer,stale_rows,Average Smoothness1,0.0963602811950791,0.09641469534050179,True,True,False
+uci_breast_cancer,stale_rows,Average Symmetry1,0.18116186291739894,0.18136971326164875,True,True,False
+uci_breast_cancer,stale_rows,Average Symmetry2,0.02054229876977153,0.020575946236559138,True,True,False
+uci_breast_cancer,stale_rows,Average Fractal Dimension1,0.06279760984182776,0.06281467741935484,True,True,False
+uci_breast_cancer,raw_upload,Average Concavity1,0.0887993158172232,0.0887993158172232,False,False,False
+uci_breast_cancer,raw_upload,Average Concave Points1,0.04891914586994728,0.04891914586994728,False,False,False
+uci_breast_cancer,raw_upload,Average Radius2,0.40517205623901575,0.4051720562390158,False,False,False
+uci_breast_cancer,raw_upload,Average Perimeter2,2.8660592267135327,2.8660592267135327,False,False,False
+uci_breast_cancer,raw_upload,Average Concave Points3,0.11460622319859401,0.11460622319859404,False,False,False
+uci_breast_cancer,raw_upload,Total Area2,22951.798000000003,22951.798,False,False,False
+uci_breast_cancer,raw_upload,Average Compactness1,0.10434098418277679,0.10434098418277679,False,False,False
+uci_breast_cancer,raw_upload,Total Texture2,692.3896,692.3896,False,False,False
+uci_breast_cancer,raw_upload,Average Perimeter3,107.26121265377857,107.26121265377856,False,False,False
+uci_breast_cancer,raw_upload,Average Concavity2,0.03189371634446397,0.031893716344463974,False,False,False
+uci_breast_cancer,raw_upload,Total Concavity3,154.875247,154.875247,False,False,False
+uci_breast_cancer,raw_upload,Average Radius3,16.269189806678387,16.269189806678384,False,False,False
+uci_breast_cancer,raw_upload,Average Concave Points2,0.011796137082601054,0.011796137082601054,False,False,False
+uci_breast_cancer,raw_upload,Average Radius1,14.127291739894552,14.127291739894552,False,False,False
+uci_breast_cancer,raw_upload,Total Area3,501051.8,501051.8,False,False,False
+uci_breast_cancer,raw_upload,Average Compactness2,0.025478138840070295,0.0254781388400703,False,False,False
+uci_breast_cancer,raw_upload,Average Perimeter1,91.96903339191564,91.96903339191563,False,False,False
+uci_breast_cancer,raw_upload,Total Texture1,10975.81,10975.81,False,False,False
+uci_breast_cancer,raw_upload,Total Texture3,14610.34,14610.34,False,False,False
+uci_breast_cancer,raw_upload,Total Area1,372631.9,372631.9,False,False,False
+uci_breast_cancer,raw_upload,Total Compactness3,144.67681000000002,144.67681,False,False,False
+uci_breast_cancer,raw_upload,Average Smoothness2,0.007040978910369069,0.007040978910369069,False,False,False
+uci_breast_cancer,raw_upload,Average Symmetry3,0.2900755711775044,0.2900755711775044,False,False,False
+uci_breast_cancer,raw_upload,Average Smoothness3,0.13236859402460457,0.13236859402460457,False,False,False
+uci_breast_cancer,raw_upload,Average Fractal Dimension3,0.0839458172231986,0.08394581722319859,False,False,False
+uci_breast_cancer,raw_upload,Average Fractal Dimension2,0.0037949038664323374,0.0037949038664323374,False,False,False
+uci_breast_cancer,raw_upload,Average Smoothness1,0.0963602811950791,0.09636028119507908,False,False,False
+uci_breast_cancer,raw_upload,Average Symmetry1,0.18116186291739894,0.18116186291739897,False,False,False
+uci_breast_cancer,raw_upload,Average Symmetry2,0.02054229876977153,0.02054229876977153,False,False,False
+uci_breast_cancer,raw_upload,Average Fractal Dimension1,0.06279760984182776,0.06279760984182776,False,False,False
+uci_credit_default,control,Total X1,3359109680.0,3359109680.0,False,False,False
+uci_credit_default,control,Average X2,1.6038,1.6038,False,False,False
+uci_credit_default,control,Average X3,1.85485,1.85485,False,False,False
+uci_credit_default,control,Average X4,1.55395,1.55395,False,False,False
+uci_credit_default,control,Total X5,709156.0,709156.0,False,False,False
+uci_credit_default,control,Average X6,-0.0106,-0.0106,False,False,False
+uci_credit_default,control,Average X7,-0.1255,-0.1255,False,False,False
+uci_credit_default,control,Average X8,-0.15595,-0.15595,False,False,False
+uci_credit_default,control,Average X9,-0.2129,-0.2129,False,False,False
+uci_credit_default,control,Average X10,-0.25885,-0.25885,False,False,False
+uci_credit_default,control,Average X11,-0.28405,-0.28405,False,False,False
+uci_credit_default,control,Total X12,1032970678.0,1032970678.0,False,False,False
+uci_credit_default,control,Total X13,991667080.0,991667080.0,False,False,False
+uci_credit_default,control,Total X14,948172674.0,948172674.0,False,False,False
+uci_credit_default,control,Total X15,873952018.0,873952018.0,False,False,False
+uci_credit_default,control,Total X16,814977231.0,814977231.0,False,False,False
+uci_credit_default,control,Total X17,785152708.0,785152708.0,False,False,False
+uci_credit_default,control,Total X18,114557932.0,114557932.0,False,False,False
+uci_credit_default,control,Total X19,119081056.0,119081056.0,False,False,False
+uci_credit_default,control,Total X20,105969570.0,105969570.0,False,False,False
+uci_credit_default,control,Total X21,96483202.0,96483202.0,False,False,False
+uci_credit_default,control,Total X22,97453265.0,97453265.0,False,False,False
+uci_credit_default,control,Total X23,104415644.0,104415644.0,False,False,False
+uci_credit_default,blank_as_zero,Total X1,3359109680.0,3359109680.0,False,False,False
+uci_credit_default,blank_as_zero,Average X2,1.6038,1.6038,False,False,False
+uci_credit_default,blank_as_zero,Average X3,1.85485,1.85485,False,False,False
+uci_credit_default,blank_as_zero,Average X4,1.55395,1.55395,False,False,False
+uci_credit_default,blank_as_zero,Total X5,709156.0,709156.0,False,False,False
+uci_credit_default,blank_as_zero,Average X6,-0.0106,-0.0106,False,False,False
+uci_credit_default,blank_as_zero,Average X7,-0.1255,-0.1255,False,False,False
+uci_credit_default,blank_as_zero,Average X8,-0.15595,-0.15595,False,False,False
+uci_credit_default,blank_as_zero,Average X9,-0.2129,-0.2129,False,False,False
+uci_credit_default,blank_as_zero,Average X10,-0.25885,-0.25885,False,False,False
+uci_credit_default,blank_as_zero,Average X11,-0.28405,-0.28405,False,False,False
+uci_credit_default,blank_as_zero,Total X12,1032970678.0,1032970678.0,False,False,False
+uci_credit_default,blank_as_zero,Total X13,991667080.0,991667080.0,False,False,False
+uci_credit_default,blank_as_zero,Total X14,948172674.0,948172674.0,False,False,False
+uci_credit_default,blank_as_zero,Total X15,873952018.0,873952018.0,False,False,False
+uci_credit_default,blank_as_zero,Total X16,814977231.0,814977231.0,False,False,False
+uci_credit_default,blank_as_zero,Total X17,785152708.0,785152708.0,False,False,False
+uci_credit_default,blank_as_zero,Total X18,114557932.0,114557932.0,False,False,False
+uci_credit_default,blank_as_zero,Total X19,119081056.0,119081056.0,False,False,False
+uci_credit_default,blank_as_zero,Total X20,105969570.0,105969570.0,False,False,False
+uci_credit_default,blank_as_zero,Total X21,96483202.0,96483202.0,False,False,False
+uci_credit_default,blank_as_zero,Total X22,97453265.0,97453265.0,False,False,False
+uci_credit_default,blank_as_zero,Total X23,104415644.0,104415644.0,False,False,False
+uci_credit_default,stale_rows,Total X1,3359109680.0,3293719680.0,True,True,False
+uci_credit_default,stale_rows,Average X2,1.6038,1.6161224489795918,True,True,False
+uci_credit_default,stale_rows,Average X3,1.85485,1.8533163265306123,True,True,False
+uci_credit_default,stale_rows,Average X4,1.55395,1.5548979591836736,True,True,False
+uci_credit_default,stale_rows,Total X5,709156.0,694491.0,True,True,False
+uci_credit_default,stale_rows,Average X6,-0.0106,-0.011989795918367347,True,True,False
+uci_credit_default,stale_rows,Average X7,-0.1255,-0.1285204081632653,True,True,False
+uci_credit_default,stale_rows,Average X8,-0.15595,-0.1586734693877551,True,True,False
+uci_credit_default,stale_rows,Average X9,-0.2129,-0.21551020408163266,True,True,False
+uci_credit_default,stale_rows,Average X10,-0.25885,-0.2596428571428571,True,True,False
+uci_credit_default,stale_rows,Average X11,-0.28405,-0.2851530612244898,True,True,False
+uci_credit_default,stale_rows,Total X12,1032970678.0,1009584362.0,True,True,False
+uci_credit_default,stale_rows,Total X13,991667080.0,969423970.0,True,True,False
+uci_credit_default,stale_rows,Total X14,948172674.0,926730366.0,True,True,False
+uci_credit_default,stale_rows,Total X15,873952018.0,854277580.0,True,True,False
+uci_credit_default,stale_rows,Total X16,814977231.0,798139091.0,True,True,False
+uci_credit_default,stale_rows,Total X17,785152708.0,768085163.0,True,True,False
+uci_credit_default,stale_rows,Total X18,114557932.0,111615607.0,True,True,False
+uci_credit_default,stale_rows,Total X19,119081056.0,116756970.0,True,True,False
+uci_credit_default,stale_rows,Total X20,105969570.0,103723303.0,True,True,False
+uci_credit_default,stale_rows,Total X21,96483202.0,95193453.0,True,True,False
+uci_credit_default,stale_rows,Total X22,97453265.0,95025071.0,True,True,False
+uci_credit_default,stale_rows,Total X23,104415644.0,102198420.0,True,True,False
+uci_credit_default,raw_upload,Total X1,3359109680.0,3359109680.0,False,False,False
+uci_credit_default,raw_upload,Average X2,1.6038,1.6038,False,False,False
+uci_credit_default,raw_upload,Average X3,1.85485,1.85485,False,False,False
+uci_credit_default,raw_upload,Average X4,1.55395,1.55395,False,False,False
+uci_credit_default,raw_upload,Total X5,709156.0,709156.0,False,False,False
+uci_credit_default,raw_upload,Average X6,-0.0106,-0.0106,False,False,False
+uci_credit_default,raw_upload,Average X7,-0.1255,-0.1255,False,False,False
+uci_credit_default,raw_upload,Average X8,-0.15595,-0.15595,False,False,False
+uci_credit_default,raw_upload,Average X9,-0.2129,-0.2129,False,False,False
+uci_credit_default,raw_upload,Average X10,-0.25885,-0.25885,False,False,False
+uci_credit_default,raw_upload,Average X11,-0.28405,-0.28405,False,False,False
+uci_credit_default,raw_upload,Total X12,1032970678.0,1032970678.0,False,False,False
+uci_credit_default,raw_upload,Total X13,991667080.0,991667080.0,False,False,False
+uci_credit_default,raw_upload,Total X14,948172674.0,948172674.0,False,False,False
+uci_credit_default,raw_upload,Total X15,873952018.0,873952018.0,False,False,False
+uci_credit_default,raw_upload,Total X16,814977231.0,814977231.0,False,False,False
+uci_credit_default,raw_upload,Total X17,785152708.0,785152708.0,False,False,False
+uci_credit_default,raw_upload,Total X18,114557932.0,114557932.0,False,False,False
+uci_credit_default,raw_upload,Total X19,119081056.0,119081056.0,False,False,False
+uci_credit_default,raw_upload,Total X20,105969570.0,105969570.0,False,False,False
+uci_credit_default,raw_upload,Total X21,96483202.0,96483202.0,False,False,False
+uci_credit_default,raw_upload,Total X22,97453265.0,97453265.0,False,False,False
+uci_credit_default,raw_upload,Total X23,104415644.0,104415644.0,False,False,False
+uci_diabetes_hospitals,control,Total Patient Admissions,8.0,8.0,False,False,False
+uci_diabetes_hospitals,control,Total Time In Hospital,88087.0,88087.0,False,False,False
+uci_diabetes_hospitals,control,Total Num Lab Procedures,861145.0,861145.0,False,False,False
+uci_diabetes_hospitals,control,Total Num Procedures,26974.0,26974.0,False,False,False
+uci_diabetes_hospitals,control,Total Num Medications,321571.0,321571.0,False,False,False
+uci_diabetes_hospitals,control,Total Number Outpatient,7556.0,7556.0,False,False,False
+uci_diabetes_hospitals,control,Total Number Emergency,3847.0,3847.0,False,False,False
+uci_diabetes_hospitals,control,Total Number Inpatient,12740.0,12740.0,False,False,False
+uci_diabetes_hospitals,control,Total Number Diagnoses,148379.0,148379.0,False,False,False
+uci_diabetes_hospitals,blank_as_zero,Total Patient Admissions,8.0,8.0,False,False,False
+uci_diabetes_hospitals,blank_as_zero,Total Time In Hospital,88087.0,88087.0,False,False,False
+uci_diabetes_hospitals,blank_as_zero,Total Num Lab Procedures,861145.0,861145.0,False,False,False
+uci_diabetes_hospitals,blank_as_zero,Total Num Procedures,26974.0,26974.0,False,False,False
+uci_diabetes_hospitals,blank_as_zero,Total Num Medications,321571.0,321571.0,False,False,False
+uci_diabetes_hospitals,blank_as_zero,Total Number Outpatient,7556.0,7556.0,False,False,False
+uci_diabetes_hospitals,blank_as_zero,Total Number Emergency,3847.0,3847.0,False,False,False
+uci_diabetes_hospitals,blank_as_zero,Total Number Inpatient,12740.0,12740.0,False,False,False
+uci_diabetes_hospitals,blank_as_zero,Total Number Diagnoses,148379.0,148379.0,False,False,False
+uci_diabetes_hospitals,stale_rows,Total Patient Admissions,8.0,8.0,False,False,False
+uci_diabetes_hospitals,stale_rows,Total Time In Hospital,88087.0,86303.0,True,True,False
+uci_diabetes_hospitals,stale_rows,Total Num Lab Procedures,861145.0,843724.0,True,True,False
+uci_diabetes_hospitals,stale_rows,Total Num Procedures,26974.0,26378.0,True,True,False
+uci_diabetes_hospitals,stale_rows,Total Num Medications,321571.0,314558.0,True,True,False
+uci_diabetes_hospitals,stale_rows,Total Number Outpatient,7556.0,7372.0,True,True,False
+uci_diabetes_hospitals,stale_rows,Total Number Emergency,3847.0,3764.0,True,True,False
+uci_diabetes_hospitals,stale_rows,Total Number Inpatient,12740.0,12501.0,True,True,False
+uci_diabetes_hospitals,stale_rows,Total Number Diagnoses,148379.0,145063.0,True,True,False
+uci_diabetes_hospitals,raw_upload,Total Patient Admissions,8.0,8.0,False,False,False
+uci_diabetes_hospitals,raw_upload,Total Time In Hospital,88087.0,88087.0,False,False,False
+uci_diabetes_hospitals,raw_upload,Total Num Lab Procedures,861145.0,861145.0,False,False,False
+uci_diabetes_hospitals,raw_upload,Total Num Procedures,26974.0,26974.0,False,False,False
+uci_diabetes_hospitals,raw_upload,Total Num Medications,321571.0,321571.0,False,False,False
+uci_diabetes_hospitals,raw_upload,Total Number Outpatient,7556.0,7556.0,False,False,False
+uci_diabetes_hospitals,raw_upload,Total Number Emergency,3847.0,3847.0,False,False,False
+uci_diabetes_hospitals,raw_upload,Total Number Inpatient,12740.0,12740.0,False,False,False
+uci_diabetes_hospitals,raw_upload,Total Number Diagnoses,148379.0,148379.0,False,False,False
+uci_garment_employees,control,Total Smv,18029.42,18029.42,False,False,False
+uci_garment_employees,control,Total Wip,1348346.0,1348346.0,False,False,False
+uci_garment_employees,control,Total Incentive,45738.0,45738.0,False,False,False
+uci_garment_employees,control,Total Idle Time,874.0,874.0,False,False,False
+uci_garment_employees,control,Average Idle Men,0.3692564745196324,0.3692564745196324,False,False,False
+uci_garment_employees,control,Average No Of Style Change,0.15037593984962405,0.15037593984962405,False,False,False
+uci_garment_employees,control,Average Team,6.426900584795321,6.426900584795321,False,False,False
+uci_garment_employees,control,Average Targeted Productivity,0.7296324143692565,0.7296324143692565,False,False,False
+uci_garment_employees,control,Total Over Time,5467250.0,5467250.0,False,False,False
+uci_garment_employees,control,Total No Of Workers,41428.0,41428.0,False,False,False
+uci_garment_employees,control,Total Actual Productivity,879.904043084,879.904043084,False,False,False
+uci_garment_employees,blank_as_zero,Total Smv,18029.42,18029.42,False,False,False
+uci_garment_employees,blank_as_zero,Total Wip,1348346.0,1348346.0,False,False,False
+uci_garment_employees,blank_as_zero,Total Incentive,45738.0,45738.0,False,False,False
+uci_garment_employees,blank_as_zero,Total Idle Time,874.0,874.0,False,False,False
+uci_garment_employees,blank_as_zero,Average Idle Men,0.3692564745196324,0.3692564745196324,False,False,False
+uci_garment_employees,blank_as_zero,Average No Of Style Change,0.15037593984962405,0.15037593984962405,False,False,False
+uci_garment_employees,blank_as_zero,Average Team,6.426900584795321,6.426900584795321,False,False,False
+uci_garment_employees,blank_as_zero,Average Targeted Productivity,0.7296324143692565,0.7296324143692565,False,False,False
+uci_garment_employees,blank_as_zero,Total Over Time,5467250.0,5467250.0,False,False,False
+uci_garment_employees,blank_as_zero,Total No Of Workers,41428.0,41428.0,False,False,False
+uci_garment_employees,blank_as_zero,Total Actual Productivity,879.904043084,879.904043084,False,False,False
+uci_garment_employees,stale_rows,Total Smv,18029.42,17711.39,True,True,False
+uci_garment_employees,stale_rows,Total Wip,1348346.0,1325872.0,True,True,False
+uci_garment_employees,stale_rows,Total Incentive,45738.0,45222.0,True,True,False
+uci_garment_employees,stale_rows,Total Idle Time,874.0,874.0,False,False,False
+uci_garment_employees,stale_rows,Average Idle Men,0.3692564745196324,0.37649063032367974,True,True,False
+uci_garment_employees,stale_rows,Average No Of Style Change,0.15037593984962405,0.14821124361158433,True,True,False
+uci_garment_employees,stale_rows,Average Team,6.426900584795321,6.4301533219761495,True,True,False
+uci_garment_employees,stale_rows,Average Targeted Productivity,0.7296324143692565,0.7294463373083475,True,True,False
+uci_garment_employees,stale_rows,Total Over Time,5467250.0,5380070.0,True,True,False
+uci_garment_employees,stale_rows,Total No Of Workers,41428.0,40704.0,True,True,False
+uci_garment_employees,stale_rows,Total Actual Productivity,879.904043084,863.355522844,True,True,False
+uci_garment_employees,raw_upload,Total Smv,18029.42,18029.42,False,False,False
+uci_garment_employees,raw_upload,Total Wip,1348346.0,822612.0,True,True,False
+uci_garment_employees,raw_upload,Total Incentive,45738.0,45738.0,False,False,False
+uci_garment_employees,raw_upload,Total Idle Time,874.0,874.0,False,False,False
+uci_garment_employees,raw_upload,Average Idle Men,0.3692564745196324,0.3692564745196324,False,False,False
+uci_garment_employees,raw_upload,Average No Of Style Change,0.15037593984962405,0.15037593984962405,False,False,False
+uci_garment_employees,raw_upload,Average Team,6.426900584795321,6.426900584795321,False,False,False
+uci_garment_employees,raw_upload,Average Targeted Productivity,0.7296324143692565,0.7296324143692565,False,False,False
+uci_garment_employees,raw_upload,Total Over Time,5467250.0,5467250.0,False,False,False
+uci_garment_employees,raw_upload,Total No Of Workers,41428.0,41428.0,False,False,False
+uci_garment_employees,raw_upload,Total Actual Productivity,879.904043084,879.904043084,False,False,False
+uci_german_credit,control,Total Attribute2,20903.0,20903.0,False,False,False
+uci_german_credit,control,Total Attribute5,3271258.0,3271258.0,False,False,False
+uci_german_credit,control,Total Attribute13,35546.0,35546.0,False,False,False
+uci_german_credit,control,Average Attribute16,1.407,1.407,False,False,False
+uci_german_credit,control,Average Class,1.3,1.3,False,False,False
+uci_german_credit,control,Average Attribute8,2.973,2.973,False,False,False
+uci_german_credit,control,Average Attribute18,1.155,1.155,False,False,False
+uci_german_credit,control,Average Attribute11,2.845,2.845,False,False,False
+uci_german_credit,blank_as_zero,Total Attribute2,20903.0,20903.0,False,False,False
+uci_german_credit,blank_as_zero,Total Attribute5,3271258.0,3271258.0,False,False,False
+uci_german_credit,blank_as_zero,Total Attribute13,35546.0,35546.0,False,False,False
+uci_german_credit,blank_as_zero,Average Attribute16,1.407,1.407,False,False,False
+uci_german_credit,blank_as_zero,Average Class,1.3,1.3,False,False,False
+uci_german_credit,blank_as_zero,Average Attribute8,2.973,2.973,False,False,False
+uci_german_credit,blank_as_zero,Average Attribute18,1.155,1.155,False,False,False
+uci_german_credit,blank_as_zero,Average Attribute11,2.845,2.845,False,False,False
+uci_german_credit,stale_rows,Total Attribute2,20903.0,20389.0,True,True,False
+uci_german_credit,stale_rows,Total Attribute5,3271258.0,3201158.0,True,True,False
+uci_german_credit,stale_rows,Total Attribute13,35546.0,34848.0,True,True,False
+uci_german_credit,stale_rows,Average Attribute16,1.407,1.4091836734693877,True,True,False
+uci_german_credit,stale_rows,Average Class,1.3,1.3020408163265307,True,True,False
+uci_german_credit,stale_rows,Average Attribute8,2.973,2.9724489795918365,True,True,False
+uci_german_credit,stale_rows,Average Attribute18,1.155,1.1551020408163266,True,True,False
+uci_german_credit,stale_rows,Average Attribute11,2.845,2.845918367346939,True,True,False
+uci_german_credit,raw_upload,Total Attribute2,20903.0,20903.0,False,False,False
+uci_german_credit,raw_upload,Total Attribute5,3271258.0,3271258.0,False,False,False
+uci_german_credit,raw_upload,Total Attribute13,35546.0,35546.0,False,False,False
+uci_german_credit,raw_upload,Average Attribute16,1.407,1.407,False,False,False
+uci_german_credit,raw_upload,Average Class,1.3,1.3,False,False,False
+uci_german_credit,raw_upload,Average Attribute8,2.973,2.973,False,False,False
+uci_german_credit,raw_upload,Average Attribute18,1.155,1.155,False,False,False
+uci_german_credit,raw_upload,Average Attribute11,2.845,2.845,False,False,False
+uci_hcv,control,Total Alt,17491.8,17491.8,False,False,False
+uci_hcv,control,Total Bil,7009.0,7009.0,False,False,False
+uci_hcv,control,Total Cgt,24312.9,24312.9,False,False,False
+uci_hcv,control,Total Ast,21393.6,21393.6,False,False,False
+uci_hcv,control,Total Crea,49992.0,49992.0,False,False,False
+uci_hcv,control,Total Che,5040.93,5040.93,False,False,False
+uci_hcv,control,Total Alb,25596.75,25596.75,False,False,False
+uci_hcv,control,Total Prot,44307.3,44307.3,False,False,False
+uci_hcv,control,Total Chol,3300.7,3300.7,False,False,False
+uci_hcv,control,Total Alp,41957.100000000006,41957.1,False,False,False
+uci_hcv,control,Average Age,47.40813008130081,47.40813008130081,False,False,False
+uci_hcv,blank_as_zero,Total Alt,17491.8,17491.8,False,False,False
+uci_hcv,blank_as_zero,Total Bil,7009.0,7009.0,False,False,False
+uci_hcv,blank_as_zero,Total Cgt,24312.9,24312.9,False,False,False
+uci_hcv,blank_as_zero,Total Ast,21393.6,21393.6,False,False,False
+uci_hcv,blank_as_zero,Total Crea,49992.0,49992.0,False,False,False
+uci_hcv,blank_as_zero,Total Che,5040.93,5040.93,False,False,False
+uci_hcv,blank_as_zero,Total Alb,25596.75,25596.75,False,False,False
+uci_hcv,blank_as_zero,Total Prot,44307.3,44307.3,False,False,False
+uci_hcv,blank_as_zero,Total Chol,3300.7,3300.7,False,False,False
+uci_hcv,blank_as_zero,Total Alp,41957.100000000006,41957.1,False,False,False
+uci_hcv,blank_as_zero,Average Age,47.40813008130081,47.40813008130081,False,False,False
+uci_hcv,stale_rows,Total Alt,17491.8,17257.6,True,True,False
+uci_hcv,stale_rows,Total Bil,7009.0,6548.0,True,True,False
+uci_hcv,stale_rows,Total Cgt,24312.9,22772.5,True,True,False
+uci_hcv,stale_rows,Total Ast,21393.6,20295.3,True,True,False
+uci_hcv,stale_rows,Total Crea,49992.0,48641.3,True,True,False
+uci_hcv,stale_rows,Total Che,5040.93,4982.53,True,True,False
+uci_hcv,stale_rows,Total Alb,25596.75,25199.8,True,True,False
+uci_hcv,stale_rows,Total Prot,44307.3,43448.2,True,True,False
+uci_hcv,stale_rows,Total Chol,3300.7,3248.41,True,True,False
+uci_hcv,stale_rows,Total Alp,41957.100000000006,40713.3,True,True,False
+uci_hcv,stale_rows,Average Age,47.40813008130081,47.20066334991708,True,True,False
+uci_hcv,raw_upload,Total Alt,17491.8,17468.8,True,True,False
+uci_hcv,raw_upload,Total Bil,7009.0,7009.0,False,False,False
+uci_hcv,raw_upload,Total Cgt,24312.9,24312.9,False,False,False
+uci_hcv,raw_upload,Total Ast,21393.6,21393.6,False,False,False
+uci_hcv,raw_upload,Total Crea,49992.0,49992.0,False,False,False
+uci_hcv,raw_upload,Total Che,5040.93,5040.93,False,False,False
+uci_hcv,raw_upload,Total Alb,25596.75,25554.8,True,True,False
+uci_hcv,raw_upload,Total Prot,44307.3,44235.1,True,True,False
+uci_hcv,raw_upload,Total Chol,3300.7,3247.7,True,True,False
+uci_hcv,raw_upload,Total Alp,41957.100000000006,40765.5,True,True,False
+uci_hcv,raw_upload,Average Age,47.40813008130081,47.40813008130081,False,False,False
+uci_heart_disease,control,Average Age,54.43894389438944,54.43894389438944,False,False,False
+uci_heart_disease,control,Average Cp,3.1584158415841586,3.1584158415841586,False,False,False
+uci_heart_disease,control,Total Trestbps,39902.0,39902.0,False,False,False
+uci_heart_disease,control,Total Chol,74748.0,74748.0,False,False,False
+uci_heart_disease,control,Average Restecg,0.9900990099009901,0.9900990099009901,False,False,False
+uci_heart_disease,control,Total Thalach,45331.0,45331.0,False,False,False
+uci_heart_disease,control,Total Oldpeak,315.0,315.0,False,False,False
+uci_heart_disease,control,Average Slope,1.6006600660066006,1.6006600660066006,False,False,False
+uci_heart_disease,control,Average Ca,0.6633663366336634,0.6633663366336634,False,False,False
+uci_heart_disease,control,Average Thal,4.7227722772277225,4.7227722772277225,False,False,False
+uci_heart_disease,control,Total Num,284.0,284.0,False,False,False
+uci_heart_disease,blank_as_zero,Average Age,54.43894389438944,54.43894389438944,False,False,False
+uci_heart_disease,blank_as_zero,Average Cp,3.1584158415841586,3.1584158415841586,False,False,False
+uci_heart_disease,blank_as_zero,Total Trestbps,39902.0,39902.0,False,False,False
+uci_heart_disease,blank_as_zero,Total Chol,74748.0,74748.0,False,False,False
+uci_heart_disease,blank_as_zero,Average Restecg,0.9900990099009901,0.9900990099009901,False,False,False
+uci_heart_disease,blank_as_zero,Total Thalach,45331.0,45331.0,False,False,False
+uci_heart_disease,blank_as_zero,Total Oldpeak,315.0,315.0,False,False,False
+uci_heart_disease,blank_as_zero,Average Slope,1.6006600660066006,1.6006600660066006,False,False,False
+uci_heart_disease,blank_as_zero,Average Ca,0.6633663366336634,0.6633663366336634,False,False,False
+uci_heart_disease,blank_as_zero,Average Thal,4.7227722772277225,4.7227722772277225,False,False,False
+uci_heart_disease,blank_as_zero,Total Num,284.0,284.0,False,False,False
+uci_heart_disease,stale_rows,Average Age,54.43894389438944,54.45454545454545,True,True,False
+uci_heart_disease,stale_rows,Average Cp,3.1584158415841586,3.1616161616161618,True,True,False
+uci_heart_disease,stale_rows,Total Trestbps,39902.0,39110.0,True,True,False
+uci_heart_disease,stale_rows,Total Chol,74748.0,73508.0,True,True,False
+uci_heart_disease,stale_rows,Average Restecg,0.9900990099009901,1.0033670033670035,True,True,False
+uci_heart_disease,stale_rows,Total Thalach,45331.0,44473.0,True,True,False
+uci_heart_disease,stale_rows,Total Oldpeak,315.0,309.0,True,True,False
+uci_heart_disease,stale_rows,Average Slope,1.6006600660066006,1.595959595959596,True,True,False
+uci_heart_disease,stale_rows,Average Ca,0.6633663366336634,0.6632996632996633,True,True,False
+uci_heart_disease,stale_rows,Average Thal,4.7227722772277225,4.703703703703703,True,True,False
+uci_heart_disease,stale_rows,Total Num,284.0,276.0,True,True,False
+uci_heart_disease,raw_upload,Average Age,54.43894389438944,54.43894389438944,False,False,False
+uci_heart_disease,raw_upload,Average Cp,3.1584158415841586,3.1584158415841586,False,False,False
+uci_heart_disease,raw_upload,Total Trestbps,39902.0,39902.0,False,False,False
+uci_heart_disease,raw_upload,Total Chol,74748.0,74748.0,False,False,False
+uci_heart_disease,raw_upload,Average Restecg,0.9900990099009901,0.9900990099009901,False,False,False
+uci_heart_disease,raw_upload,Total Thalach,45331.0,45331.0,False,False,False
+uci_heart_disease,raw_upload,Total Oldpeak,315.0,315.0,False,False,False
+uci_heart_disease,raw_upload,Average Slope,1.6006600660066006,1.6006600660066006,False,False,False
+uci_heart_disease,raw_upload,Average Ca,0.6633663366336634,0.6722408026755853,True,True,False
+uci_heart_disease,raw_upload,Average Thal,4.7227722772277225,4.73421926910299,True,True,False
+uci_heart_disease,raw_upload,Total Num,284.0,284.0,False,False,False
+uci_heart_failure,control,Average Age,60.83389297658862,60.83389297658862,False,False,False
+uci_heart_failure,control,Total Creatinine Phosphokinase,173970.0,173970.0,False,False,False
+uci_heart_failure,control,Total Ejection Fraction,11387.0,11387.0,False,False,False
+uci_heart_failure,control,Total Platelets,78744050.75,78744050.75,False,False,False
+uci_heart_failure,control,Total Serum Creatinine,416.77,416.77,False,False,False
+uci_heart_failure,control,Total Serum Sodium,40851.0,40851.0,False,False,False
+uci_heart_failure,control,Total Time,38948.0,38948.0,False,False,False
+uci_heart_failure,blank_as_zero,Average Age,60.83389297658862,60.83389297658862,False,False,False
+uci_heart_failure,blank_as_zero,Total Creatinine Phosphokinase,173970.0,173970.0,False,False,False
+uci_heart_failure,blank_as_zero,Total Ejection Fraction,11387.0,11387.0,False,False,False
+uci_heart_failure,blank_as_zero,Total Platelets,78744050.75,78744050.75,False,False,False
+uci_heart_failure,blank_as_zero,Total Serum Creatinine,416.77,416.77,False,False,False
+uci_heart_failure,blank_as_zero,Total Serum Sodium,40851.0,40851.0,False,False,False
+uci_heart_failure,blank_as_zero,Total Time,38948.0,38948.0,False,False,False
+uci_heart_failure,stale_rows,Average Age,60.83389297658862,60.99433333333333,True,True,False
+uci_heart_failure,stale_rows,Total Creatinine Phosphokinase,173970.0,167420.0,True,True,False
+uci_heart_failure,stale_rows,Total Ejection Fraction,11387.0,11168.0,True,True,False
+uci_heart_failure,stale_rows,Total Platelets,78744050.75,77042050.75,True,True,False
+uci_heart_failure,stale_rows,Total Serum Creatinine,416.77,410.67,True,True,False
+uci_heart_failure,stale_rows,Total Serum Sodium,40851.0,40155.0,True,True,False
+uci_heart_failure,stale_rows,Total Time,38948.0,37564.0,True,True,False
+uci_heart_failure,raw_upload,Average Age,60.83389297658862,60.83389297658862,False,False,False
+uci_heart_failure,raw_upload,Total Creatinine Phosphokinase,173970.0,173970.0,False,False,False
+uci_heart_failure,raw_upload,Total Ejection Fraction,11387.0,11387.0,False,False,False
+uci_heart_failure,raw_upload,Total Platelets,78744050.75,78744050.75,False,False,False
+uci_heart_failure,raw_upload,Total Serum Creatinine,416.77,416.77,False,False,False
+uci_heart_failure,raw_upload,Total Serum Sodium,40851.0,40851.0,False,False,False
+uci_heart_failure,raw_upload,Total Time,38948.0,38948.0,False,False,False
+uci_metro_traffic,control,Total Rain 1H,12596.82,12596.82,False,False,False
+uci_metro_traffic,control,Average Temp,281.23406280628063,281.23406280628063,False,False,False
+uci_metro_traffic,control,Average Snow 1H,0.000276027602760276,0.0002760276027602761,False,False,False
+uci_metro_traffic,control,Total Clouds All,988162.0,988162.0,False,False,False
+uci_metro_traffic,control,Total Traffic Volume,65539627.0,65539627.0,False,False,False
+uci_metro_traffic,blank_as_zero,Total Rain 1H,12596.82,12596.82,False,False,False
+uci_metro_traffic,blank_as_zero,Average Temp,281.23406280628063,281.23406280628063,False,False,False
+uci_metro_traffic,blank_as_zero,Average Snow 1H,0.000276027602760276,0.0002760276027602761,False,False,False
+uci_metro_traffic,blank_as_zero,Total Clouds All,988162.0,988162.0,False,False,False
+uci_metro_traffic,blank_as_zero,Total Traffic Volume,65539627.0,65539627.0,False,False,False
+uci_metro_traffic,stale_rows,Total Rain 1H,12596.82,12346.99,True,True,False
+uci_metro_traffic,stale_rows,Average Temp,281.23406280628063,281.0353869074953,True,True,False
+uci_metro_traffic,stale_rows,Average Snow 1H,0.000276027602760276,0.0002816470228072861,True,True,False
+uci_metro_traffic,stale_rows,Total Clouds All,988162.0,966380.0,True,True,False
+uci_metro_traffic,stale_rows,Total Traffic Volume,65539627.0,64195119.0,True,True,False
+uci_metro_traffic,raw_upload,Total Rain 1H,12596.82,12596.82,False,False,False
+uci_metro_traffic,raw_upload,Average Temp,281.23406280628063,281.2325864,True,True,False
+uci_metro_traffic,raw_upload,Average Snow 1H,0.000276027602760276,0.00027600000000000004,True,True,False
+uci_metro_traffic,raw_upload,Total Clouds All,988162.0,988253.0,True,True,False
+uci_metro_traffic,raw_upload,Total Traffic Volume,65539627.0,65540676.0,True,True,False
+uci_online_retail,control,Total Units Sold,106825.0,106825.0,False,False,False
+uci_online_retail,control,Active Customer Count,2841.0,2841.0,False,False,False
+uci_online_retail,control,Average Unitprice,4.546156754864203,4.546156754864203,False,False,False
+uci_online_retail,blank_as_zero,Total Units Sold,106825.0,106825.0,False,False,False
+uci_online_retail,blank_as_zero,Active Customer Count,2841.0,2841.0,False,False,False
+uci_online_retail,blank_as_zero,Average Unitprice,4.546156754864203,4.546156754864203,False,False,False
+uci_online_retail,stale_rows,Total Units Sold,106825.0,183736.0,True,True,False
+uci_online_retail,stale_rows,Active Customer Count,2841.0,2828.0,True,True,False
+uci_online_retail,stale_rows,Average Unitprice,4.546156754864203,4.481196386648975,True,True,False
+uci_online_retail,raw_upload,Total Units Sold,106825.0,106835.0,True,True,False
+uci_online_retail,raw_upload,Active Customer Count,2841.0,2873.0,True,True,False
+uci_online_retail,raw_upload,Average Unitprice,4.546156754864203,4.5452101,True,True,False
+uci_online_shoppers,control,Total Administrative,28546.0,28546.0,False,False,False
+uci_online_shoppers,control,Total Productrelated,391117.0,391117.0,False,False,False
+uci_online_shoppers,control,Average Bouncerates,0.020370317181810736,0.020370317181810732,False,False,False
+uci_online_shoppers,control,Average Specialday,0.06194182712003277,0.06194182712003277,False,False,False
+uci_online_shoppers,control,Average Operatingsystems,2.124211388775092,2.124211388775092,False,False,False
+uci_online_shoppers,control,Total Browser,28777.0,28777.0,False,False,False
+uci_online_shoppers,control,Average Region,3.1532978287587055,3.1532978287587055,False,False,False
+uci_online_shoppers,control,Total Administrative Duration,996493.467950012,996493.467950012,False,False,False
+uci_online_shoppers,control,Total Informational,6209.0,6209.0,False,False,False
+uci_online_shoppers,control,Total Informational Duration,425044.66644882504,425044.666448825,False,False,False
+uci_online_shoppers,control,Total Productrelated Duration,14731220.892215634,14731220.892215634,False,False,False
+uci_online_shoppers,control,Total Pagevalues,72614.549447012,72614.549447012,False,False,False
+uci_online_shoppers,control,Total Traffictype,49722.0,49722.0,False,False,False
+uci_online_shoppers,control,Average Exitrates,0.041465595777222454,0.041465595777222454,False,False,False
+uci_online_shoppers,blank_as_zero,Total Administrative,28546.0,28546.0,False,False,False
+uci_online_shoppers,blank_as_zero,Total Productrelated,391117.0,391117.0,False,False,False
+uci_online_shoppers,blank_as_zero,Average Bouncerates,0.020370317181810736,0.020370317181810732,False,False,False
+uci_online_shoppers,blank_as_zero,Average Specialday,0.06194182712003277,0.06194182712003277,False,False,False
+uci_online_shoppers,blank_as_zero,Average Operatingsystems,2.124211388775092,2.124211388775092,False,False,False
+uci_online_shoppers,blank_as_zero,Total Browser,28777.0,28777.0,False,False,False
+uci_online_shoppers,blank_as_zero,Average Region,3.1532978287587055,3.1532978287587055,False,False,False
+uci_online_shoppers,blank_as_zero,Total Administrative Duration,996493.467950012,996493.467950012,False,False,False
+uci_online_shoppers,blank_as_zero,Total Informational,6209.0,6209.0,False,False,False
+uci_online_shoppers,blank_as_zero,Total Informational Duration,425044.66644882504,425044.666448825,False,False,False
+uci_online_shoppers,blank_as_zero,Total Productrelated Duration,14731220.892215634,14731220.892215634,False,False,False
+uci_online_shoppers,blank_as_zero,Total Pagevalues,72614.549447012,72614.549447012,False,False,False
+uci_online_shoppers,blank_as_zero,Total Traffictype,49722.0,49722.0,False,False,False
+uci_online_shoppers,blank_as_zero,Average Exitrates,0.041465595777222454,0.041465595777222454,False,False,False
+uci_online_shoppers,stale_rows,Total Administrative,28546.0,27944.0,True,True,False
+uci_online_shoppers,stale_rows,Total Productrelated,391117.0,380857.0,True,True,False
+uci_online_shoppers,stale_rows,Average Bouncerates,0.020370317181810736,0.02045250500066884,True,True,False
+uci_online_shoppers,stale_rows,Average Specialday,0.06194182712003277,0.06320541760722348,True,True,False
+uci_online_shoppers,stale_rows,Average Operatingsystems,2.124211388775092,2.1197224312348464,True,True,False
+uci_online_shoppers,stale_rows,Total Browser,28777.0,28127.0,True,True,False
+uci_online_shoppers,stale_rows,Average Region,3.1532978287587055,3.1542513167795336,True,True,False
+uci_online_shoppers,stale_rows,Total Administrative Duration,996493.467950012,973379.460196302,True,True,False
+uci_online_shoppers,stale_rows,Total Informational,6209.0,6048.0,True,True,False
+uci_online_shoppers,stale_rows,Total Informational Duration,425044.66644882504,415165.627559925,True,True,False
+uci_online_shoppers,stale_rows,Total Productrelated Duration,14731220.892215634,14331956.522924863,True,True,False
+uci_online_shoppers,stale_rows,Total Pagevalues,72614.549447012,70661.963504917,True,True,False
+uci_online_shoppers,stale_rows,Total Traffictype,49722.0,48672.0,True,True,False
+uci_online_shoppers,stale_rows,Average Exitrates,0.041465595777222454,0.04153345237563749,True,True,False
+uci_online_shoppers,raw_upload,Total Administrative,28546.0,28546.0,False,False,False
+uci_online_shoppers,raw_upload,Total Productrelated,391117.0,391249.0,True,True,False
+uci_online_shoppers,raw_upload,Average Bouncerates,0.020370317181810736,0.02219138047072182,True,True,False
+uci_online_shoppers,raw_upload,Average Specialday,0.06194182712003277,0.06142741281427413,True,True,False
+uci_online_shoppers,raw_upload,Average Operatingsystems,2.124211388775092,2.124006488240065,True,True,False
+uci_online_shoppers,raw_upload,Total Browser,28777.0,29063.0,True,True,False
+uci_online_shoppers,raw_upload,Average Region,3.1532978287587055,3.1473641524736413,True,True,False
+uci_online_shoppers,raw_upload,Total Administrative Duration,996493.467950012,996493.467950012,False,False,False
+uci_online_shoppers,raw_upload,Total Informational,6209.0,6209.0,False,False,False
+uci_online_shoppers,raw_upload,Total Informational Duration,425044.66644882504,425044.666448825,False,False,False
+uci_online_shoppers,raw_upload,Total Productrelated Duration,14731220.892215634,14731220.892215634,False,False,False
+uci_online_shoppers,raw_upload,Total Pagevalues,72614.549447012,72614.549447012,False,False,False
+uci_online_shoppers,raw_upload,Total Traffictype,49722.0,50178.0,True,True,False
+uci_online_shoppers,raw_upload,Average Exitrates,0.041465595777222454,0.04307279776650446,True,True,False
+uci_power_tetouan,control,Average Wind Speed,1.97534925,1.97534925,False,False,False
+uci_power_tetouan,control,Total General Diffuse Flows,3680572.54,3680572.54,False,False,False
+uci_power_tetouan,control,Total Diffuse Flows,1503062.147,1503062.147,False,False,False
+uci_power_tetouan,control,Average Temperature,18.85566095,18.85566095,False,False,False
+uci_power_tetouan,control,Total Zone 3  Power Consumption,356203526.72459,356203526.72459,False,False,False
+uci_power_tetouan,control,Total Zone 2  Power Consumption,420505843.06509304,420505843.065093,False,False,False
+uci_power_tetouan,control,Total Zone 1 Power Consumption,647099423.61241,647099423.61241,False,False,False
+uci_power_tetouan,control,Average Humidity,68.19389050000001,68.19389050000001,False,False,False
+uci_power_tetouan,blank_as_zero,Average Wind Speed,1.97534925,1.97534925,False,False,False
+uci_power_tetouan,blank_as_zero,Total General Diffuse Flows,3680572.54,3680572.54,False,False,False
+uci_power_tetouan,blank_as_zero,Total Diffuse Flows,1503062.147,1503062.147,False,False,False
+uci_power_tetouan,blank_as_zero,Average Temperature,18.85566095,18.85566095,False,False,False
+uci_power_tetouan,blank_as_zero,Total Zone 3  Power Consumption,356203526.72459,356203526.72459,False,False,False
+uci_power_tetouan,blank_as_zero,Total Zone 2  Power Consumption,420505843.06509304,420505843.065093,False,False,False
+uci_power_tetouan,blank_as_zero,Total Zone 1 Power Consumption,647099423.61241,647099423.61241,False,False,False
+uci_power_tetouan,blank_as_zero,Average Humidity,68.19389050000001,68.19389050000001,False,False,False
+uci_power_tetouan,stale_rows,Average Wind Speed,1.97534925,2.0140064285714283,True,True,False
+uci_power_tetouan,stale_rows,Total General Diffuse Flows,3680572.54,3634548.108,True,True,False
+uci_power_tetouan,stale_rows,Total Diffuse Flows,1503062.147,1488815.549,True,True,False
+uci_power_tetouan,stale_rows,Average Temperature,18.85566095,18.98181780612245,True,True,False
+uci_power_tetouan,stale_rows,Total Zone 3  Power Consumption,356203526.72459,351700544.731812,True,True,False
+uci_power_tetouan,stale_rows,Total Zone 2  Power Consumption,420505843.06509304,410781888.477863,True,True,False
+uci_power_tetouan,stale_rows,Total Zone 1 Power Consumption,647099423.61241,635347910.30445,True,True,False
+uci_power_tetouan,stale_rows,Average Humidity,68.19389050000001,68.26720969387755,True,True,False
+uci_power_tetouan,raw_upload,Average Wind Speed,1.97534925,1.97534925,False,False,False
+uci_power_tetouan,raw_upload,Total General Diffuse Flows,3680572.54,3680572.54,False,False,False
+uci_power_tetouan,raw_upload,Total Diffuse Flows,1503062.147,1503062.147,False,False,False
+uci_power_tetouan,raw_upload,Average Temperature,18.85566095,18.85566095,False,False,False
+uci_power_tetouan,raw_upload,Total Zone 3  Power Consumption,356203526.72459,356203526.72459,False,False,False
+uci_power_tetouan,raw_upload,Total Zone 2  Power Consumption,420505843.06509304,420505843.065093,False,False,False
+uci_power_tetouan,raw_upload,Total Zone 1 Power Consumption,647099423.61241,647099423.61241,False,False,False
+uci_power_tetouan,raw_upload,Average Humidity,68.19389050000001,68.19389050000001,False,False,False
+uci_predictive_maintenance,control,Total Torque,399869.1,399869.1,False,False,False
+uci_predictive_maintenance,control,Total Tool Wear,1079510.0,1079510.0,False,False,False
+uci_predictive_maintenance,control,Average Air Temperature,300.00493,300.00493,False,False,False
+uci_predictive_maintenance,control,Average Rotational Speed,1538.7761,1538.7761,False,False,False
+uci_predictive_maintenance,control,Average Process Temperature,310.00555999999995,310.00556,False,False,False
+uci_predictive_maintenance,blank_as_zero,Total Torque,399869.1,399869.1,False,False,False
+uci_predictive_maintenance,blank_as_zero,Total Tool Wear,1079510.0,1079510.0,False,False,False
+uci_predictive_maintenance,blank_as_zero,Average Air Temperature,300.00493,300.00493,False,False,False
+uci_predictive_maintenance,blank_as_zero,Average Rotational Speed,1538.7761,1538.7761,False,False,False
+uci_predictive_maintenance,blank_as_zero,Average Process Temperature,310.00555999999995,310.00556,False,False,False
+uci_predictive_maintenance,stale_rows,Total Torque,399869.1,391798.0,True,True,False
+uci_predictive_maintenance,stale_rows,Total Tool Wear,1079510.0,1057424.0,True,True,False
+uci_predictive_maintenance,stale_rows,Average Air Temperature,300.00493,300.0349591836735,True,True,False
+uci_predictive_maintenance,stale_rows,Average Rotational Speed,1538.7761,1538.8985714285714,True,True,False
+uci_predictive_maintenance,stale_rows,Average Process Temperature,310.00555999999995,310.02823469387755,True,True,False
+uci_predictive_maintenance,raw_upload,Total Torque,399869.1,399869.1,False,False,False
+uci_predictive_maintenance,raw_upload,Total Tool Wear,1079510.0,1079510.0,False,False,False
+uci_predictive_maintenance,raw_upload,Average Air Temperature,300.00493,300.00493,False,False,False
+uci_predictive_maintenance,raw_upload,Average Rotational Speed,1538.7761,1538.7761,False,False,False
+uci_predictive_maintenance,raw_upload,Average Process Temperature,310.00555999999995,310.00556,False,False,False
+uci_real_estate,control,Total X1 Transaction Date,833443.674,833443.674,False,False,False
+uci_real_estate,control,Average X2 House Age,17.71256038647343,17.71256038647343,False,False,False
+uci_real_estate,control,Total X3 Distance To The Nearest Mrt Station,448728.67521,448728.67521,False,False,False
+uci_real_estate,control,Total X4 Number Of Convenience Stores,1695.0,1695.0,False,False,False
+uci_real_estate,control,Total X5 Latitude,10337.17845,10337.17845,False,False,False
+uci_real_estate,control,Total X6 Longitude,50314.81149000001,50314.81149,False,False,False
+uci_real_estate,control,Average Y House Price Of Unit Area,37.980193236714975,37.980193236714975,False,False,False
+uci_real_estate,blank_as_zero,Total X1 Transaction Date,833443.674,833443.674,False,False,False
+uci_real_estate,blank_as_zero,Average X2 House Age,17.71256038647343,17.71256038647343,False,False,False
+uci_real_estate,blank_as_zero,Total X3 Distance To The Nearest Mrt Station,448728.67521,448728.67521,False,False,False
+uci_real_estate,blank_as_zero,Total X4 Number Of Convenience Stores,1695.0,1695.0,False,False,False
+uci_real_estate,blank_as_zero,Total X5 Latitude,10337.17845,10337.17845,False,False,False
+uci_real_estate,blank_as_zero,Total X6 Longitude,50314.81149000001,50314.81149,False,False,False
+uci_real_estate,blank_as_zero,Average Y House Price Of Unit Area,37.980193236714975,37.980193236714975,False,False,False
+uci_real_estate,stale_rows,Total X1 Transaction Date,833443.674,817338.673,True,True,False
+uci_real_estate,stale_rows,Average X2 House Age,17.71256038647343,17.86871921182266,True,True,False
+uci_real_estate,stale_rows,Total X3 Distance To The Nearest Mrt Station,448728.67521,439013.09279,True,True,False
+uci_real_estate,stale_rows,Total X4 Number Of Convenience Stores,1695.0,1655.0,True,True,False
+uci_real_estate,stale_rows,Total X5 Latitude,10337.17845,10137.45099,True,True,False
+uci_real_estate,stale_rows,Total X6 Longitude,50314.81149000001,49342.52862,True,True,False
+uci_real_estate,stale_rows,Average Y House Price Of Unit Area,37.980193236714975,37.956896551724135,True,True,False
+uci_real_estate,raw_upload,Total X1 Transaction Date,833443.674,833443.674,False,False,False
+uci_real_estate,raw_upload,Average X2 House Age,17.71256038647343,17.71256038647343,False,False,False
+uci_real_estate,raw_upload,Total X3 Distance To The Nearest Mrt Station,448728.67521,448728.67521,False,False,False
+uci_real_estate,raw_upload,Total X4 Number Of Convenience Stores,1695.0,1695.0,False,False,False
+uci_real_estate,raw_upload,Total X5 Latitude,10337.17845,10337.17845,False,False,False
+uci_real_estate,raw_upload,Total X6 Longitude,50314.81149000001,50314.81149,False,False,False
+uci_real_estate,raw_upload,Average Y House Price Of Unit Area,37.980193236714975,37.980193236714975,False,False,False
+uci_sales_weekly,control,Total W0,7220.0,7220.0,False,False,False
+uci_sales_weekly,control,Total W1,7404.0,7404.0,False,False,False
+uci_sales_weekly,control,Total W2,7615.0,7615.0,False,False,False
+uci_sales_weekly,control,Total W3,7881.0,7881.0,False,False,False
+uci_sales_weekly,control,Total W4,7765.0,7765.0,False,False,False
+uci_sales_weekly,control,Total W5,7677.0,7677.0,False,False,False
+uci_sales_weekly,control,Total W6,7883.0,7883.0,False,False,False
+uci_sales_weekly,control,Total W7,7774.0,7774.0,False,False,False
+uci_sales_weekly,control,Total W8,7935.0,7935.0,False,False,False
+uci_sales_weekly,control,Total W9,7852.0,7852.0,False,False,False
+uci_sales_weekly,control,Total W10,7940.0,7940.0,False,False,False
+uci_sales_weekly,control,Total W11,7849.0,7849.0,False,False,False
+uci_sales_weekly,control,Total W12,7970.0,7970.0,False,False,False
+uci_sales_weekly,control,Total W13,7856.0,7856.0,False,False,False
+uci_sales_weekly,control,Total W14,8035.0,8035.0,False,False,False
+uci_sales_weekly,control,Total W15,8147.0,8147.0,False,False,False
+uci_sales_weekly,control,Total W16,8137.0,8137.0,False,False,False
+uci_sales_weekly,control,Total W17,8033.0,8033.0,False,False,False
+uci_sales_weekly,control,Total W18,8116.0,8116.0,False,False,False
+uci_sales_weekly,control,Total W19,7822.0,7822.0,False,False,False
+uci_sales_weekly,control,Total W20,7988.0,7988.0,False,False,False
+uci_sales_weekly,control,Total W21,7875.0,7875.0,False,False,False
+uci_sales_weekly,control,Total W22,8031.0,8031.0,False,False,False
+uci_sales_weekly,control,Total W23,7998.0,7998.0,False,False,False
+uci_sales_weekly,control,Total W24,8245.0,8245.0,False,False,False
+uci_sales_weekly,control,Total W25,7212.0,7212.0,False,False,False
+uci_sales_weekly,control,Total W26,5637.0,5637.0,False,False,False
+uci_sales_weekly,control,Total W27,5834.0,5834.0,False,False,False
+uci_sales_weekly,control,Total W28,5988.0,5988.0,False,False,False
+uci_sales_weekly,control,Total W29,5952.0,5952.0,False,False,False
+uci_sales_weekly,control,Total W30,6170.0,6170.0,False,False,False
+uci_sales_weekly,control,Total W31,6172.0,6172.0,False,False,False
+uci_sales_weekly,control,Total W32,6293.0,6293.0,False,False,False
+uci_sales_weekly,control,Total W33,6412.0,6412.0,False,False,False
+uci_sales_weekly,control,Total W34,6482.0,6482.0,False,False,False
+uci_sales_weekly,control,Total W35,6486.0,6486.0,False,False,False
+uci_sales_weekly,control,Total W36,6500.0,6500.0,False,False,False
+uci_sales_weekly,control,Total W37,6548.0,6548.0,False,False,False
+uci_sales_weekly,control,Total W38,6692.0,6692.0,False,False,False
+uci_sales_weekly,control,Total W39,6460.0,6460.0,False,False,False
+uci_sales_weekly,control,Total W40,6636.0,6636.0,False,False,False
+uci_sales_weekly,control,Total W41,6683.0,6683.0,False,False,False
+uci_sales_weekly,control,Total W42,6808.0,6808.0,False,False,False
+uci_sales_weekly,control,Total W43,6746.0,6746.0,False,False,False
+uci_sales_weekly,control,Total W44,6840.0,6840.0,False,False,False
+uci_sales_weekly,control,Total W45,6939.0,6939.0,False,False,False
+uci_sales_weekly,control,Total W46,7072.0,7072.0,False,False,False
+uci_sales_weekly,control,Total W47,7032.0,7032.0,False,False,False
+uci_sales_weekly,control,Total W48,7035.0,7035.0,False,False,False
+uci_sales_weekly,control,Total W49,7214.0,7214.0,False,False,False
+uci_sales_weekly,control,Total W50,7187.0,7187.0,False,False,False
+uci_sales_weekly,control,Total W51,7209.0,7209.0,False,False,False
+uci_sales_weekly,control,Total Min,3066.0,3066.0,False,False,False
+uci_sales_weekly,control,Total Max,13226.0,13226.0,False,False,False
+uci_sales_weekly,control,Average Normalized 0,0.2893958076448829,0.2893958076448829,False,False,False
+uci_sales_weekly,control,Average Normalized 1,0.29909987669543775,0.29909987669543775,False,False,False
+uci_sales_weekly,control,Average Normalized 2,0.3067324290998767,0.3067324290998767,False,False,False
+uci_sales_weekly,control,Average Normalized 3,0.3198520345252774,0.3198520345252774,False,False,False
+uci_sales_weekly,control,Average Normalized 4,0.326905055487053,0.326905055487053,False,False,False
+uci_sales_weekly,control,Average Normalized 5,0.3194204685573366,0.31942046855733663,False,False,False
+uci_sales_weekly,control,Average Normalized 6,0.33284833538840936,0.33284833538840936,False,False,False
+uci_sales_weekly,control,Average Normalized 7,0.3265721331689273,0.3265721331689273,False,False,False
+uci_sales_weekly,control,Average Normalized 8,0.3243403205918619,0.3243403205918619,False,False,False
+uci_sales_weekly,control,Average Normalized 9,0.3268434032059187,0.3268434032059186,False,False,False
+uci_sales_weekly,control,Average Normalized 10,0.3311344019728729,0.331134401972873,False,False,False
+uci_sales_weekly,control,Average Normalized 11,0.3314549938347719,0.3314549938347719,False,False,False
+uci_sales_weekly,control,Average Normalized 12,0.33887792848335385,0.33887792848335385,False,False,False
+uci_sales_weekly,control,Average Normalized 13,0.33159062885326757,0.33159062885326757,False,False,False
+uci_sales_weekly,control,Average Normalized 14,0.35577065351417997,0.3557706535141801,False,False,False
+uci_sales_weekly,control,Average Normalized 15,0.3448212083847102,0.3448212083847102,False,False,False
+uci_sales_weekly,control,Average Normalized 16,0.3359186189889025,0.3359186189889026,False,False,False
+uci_sales_weekly,control,Average Normalized 17,0.34525277435265106,0.34525277435265106,False,False,False
+uci_sales_weekly,control,Average Normalized 18,0.3549938347718865,0.3549938347718865,False,False,False
+uci_sales_weekly,control,Average Normalized 19,0.330209617755857,0.330209617755857,False,False,False
+uci_sales_weekly,control,Average Normalized 20,0.3402712700369914,0.34027127003699137,False,False,False
+uci_sales_weekly,control,Average Normalized 21,0.3535511713933416,0.3535511713933416,False,False,False
+uci_sales_weekly,control,Average Normalized 22,0.36601726263871764,0.3660172626387176,False,False,False
+uci_sales_weekly,control,Average Normalized 23,0.37062885326757095,0.3706288532675709,False,False,False
+uci_sales_weekly,control,Average Normalized 24,0.4176942046855734,0.4176942046855734,False,False,False
+uci_sales_weekly,control,Average Normalized 25,0.38961775585696673,0.38961775585696673,False,False,False
+uci_sales_weekly,control,Average Normalized 26,0.2075955610357583,0.20759556103575835,False,False,False
+uci_sales_weekly,control,Average Normalized 27,0.22304562268803943,0.22304562268803949,False,False,False
+uci_sales_weekly,control,Average Normalized 28,0.2296054254007398,0.22960542540073983,False,False,False
+uci_sales_weekly,control,Average Normalized 29,0.22436498150431564,0.22436498150431566,False,False,False
+uci_sales_weekly,control,Average Normalized 30,0.2404932182490752,0.2404932182490752,False,False,False
+uci_sales_weekly,control,Average Normalized 31,0.2503945745992602,0.2503945745992602,False,False,False
+uci_sales_weekly,control,Average Normalized 32,0.24832305795314424,0.24832305795314427,False,False,False
+uci_sales_weekly,control,Average Normalized 33,0.2593711467324291,0.2593711467324291,False,False,False
+uci_sales_weekly,control,Average Normalized 34,0.2622564734895191,0.2622564734895191,False,False,False
+uci_sales_weekly,control,Average Normalized 35,0.26890258939580763,0.26890258939580763,False,False,False
+uci_sales_weekly,control,Average Normalized 36,0.2701726263871763,0.2701726263871763,False,False,False
+uci_sales_weekly,control,Average Normalized 37,0.2731442663378545,0.2731442663378545,False,False,False
+uci_sales_weekly,control,Average Normalized 38,0.2774969173859433,0.2774969173859433,False,False,False
+uci_sales_weekly,control,Average Normalized 39,0.2649938347718866,0.26499383477188654,False,False,False
+uci_sales_weekly,control,Average Normalized 40,0.2863748458692972,0.2863748458692972,False,False,False
+uci_sales_weekly,control,Average Normalized 41,0.27939580764488287,0.27939580764488287,False,False,False
+uci_sales_weekly,control,Average Normalized 42,0.29914919852034527,0.29914919852034527,False,False,False
+uci_sales_weekly,control,Average Normalized 43,0.28757090012330455,0.28757090012330455,False,False,False
+uci_sales_weekly,control,Average Normalized 44,0.304845869297164,0.304845869297164,False,False,False
+uci_sales_weekly,control,Average Normalized 45,0.3160172626387176,0.31601726263871766,False,False,False
+uci_sales_weekly,control,Average Normalized 46,0.33475955610357583,0.33475955610357583,False,False,False
+uci_sales_weekly,control,Average Normalized 47,0.31463625154130703,0.31463625154130703,False,False,False
+uci_sales_weekly,control,Average Normalized 48,0.33815043156596797,0.33815043156596797,False,False,False
+uci_sales_weekly,control,Average Normalized 49,0.35890258939580766,0.35890258939580766,False,False,False
+uci_sales_weekly,control,Average Normalized 50,0.3730086313193588,0.3730086313193588,False,False,False
+uci_sales_weekly,control,Average Normalized 51,0.4279408138101109,0.42794081381011095,False,False,False
+uci_sales_weekly,blank_as_zero,Total W0,7220.0,7220.0,False,False,False
+uci_sales_weekly,blank_as_zero,Total W1,7404.0,7404.0,False,False,False
+uci_sales_weekly,blank_as_zero,Total W2,7615.0,7615.0,False,False,False
+uci_sales_weekly,blank_as_zero,Total W3,7881.0,7881.0,False,False,False
+uci_sales_weekly,blank_as_zero,Total W4,7765.0,7765.0,False,False,False
+uci_sales_weekly,blank_as_zero,Total W5,7677.0,7677.0,False,False,False
+uci_sales_weekly,blank_as_zero,Total W6,7883.0,7883.0,False,False,False
+uci_sales_weekly,blank_as_zero,Total W7,7774.0,7774.0,False,False,False
+uci_sales_weekly,blank_as_zero,Total W8,7935.0,7935.0,False,False,False
+uci_sales_weekly,blank_as_zero,Total W9,7852.0,7852.0,False,False,False
+uci_sales_weekly,blank_as_zero,Total W10,7940.0,7940.0,False,False,False
+uci_sales_weekly,blank_as_zero,Total W11,7849.0,7849.0,False,False,False
+uci_sales_weekly,blank_as_zero,Total W12,7970.0,7970.0,False,False,False
+uci_sales_weekly,blank_as_zero,Total W13,7856.0,7856.0,False,False,False
+uci_sales_weekly,blank_as_zero,Total W14,8035.0,8035.0,False,False,False
+uci_sales_weekly,blank_as_zero,Total W15,8147.0,8147.0,False,False,False
+uci_sales_weekly,blank_as_zero,Total W16,8137.0,8137.0,False,False,False
+uci_sales_weekly,blank_as_zero,Total W17,8033.0,8033.0,False,False,False
+uci_sales_weekly,blank_as_zero,Total W18,8116.0,8116.0,False,False,False
+uci_sales_weekly,blank_as_zero,Total W19,7822.0,7822.0,False,False,False
+uci_sales_weekly,blank_as_zero,Total W20,7988.0,7988.0,False,False,False
+uci_sales_weekly,blank_as_zero,Total W21,7875.0,7875.0,False,False,False
+uci_sales_weekly,blank_as_zero,Total W22,8031.0,8031.0,False,False,False
+uci_sales_weekly,blank_as_zero,Total W23,7998.0,7998.0,False,False,False
+uci_sales_weekly,blank_as_zero,Total W24,8245.0,8245.0,False,False,False
+uci_sales_weekly,blank_as_zero,Total W25,7212.0,7212.0,False,False,False
+uci_sales_weekly,blank_as_zero,Total W26,5637.0,5637.0,False,False,False
+uci_sales_weekly,blank_as_zero,Total W27,5834.0,5834.0,False,False,False
+uci_sales_weekly,blank_as_zero,Total W28,5988.0,5988.0,False,False,False
+uci_sales_weekly,blank_as_zero,Total W29,5952.0,5952.0,False,False,False
+uci_sales_weekly,blank_as_zero,Total W30,6170.0,6170.0,False,False,False
+uci_sales_weekly,blank_as_zero,Total W31,6172.0,6172.0,False,False,False
+uci_sales_weekly,blank_as_zero,Total W32,6293.0,6293.0,False,False,False
+uci_sales_weekly,blank_as_zero,Total W33,6412.0,6412.0,False,False,False
+uci_sales_weekly,blank_as_zero,Total W34,6482.0,6482.0,False,False,False
+uci_sales_weekly,blank_as_zero,Total W35,6486.0,6486.0,False,False,False
+uci_sales_weekly,blank_as_zero,Total W36,6500.0,6500.0,False,False,False
+uci_sales_weekly,blank_as_zero,Total W37,6548.0,6548.0,False,False,False
+uci_sales_weekly,blank_as_zero,Total W38,6692.0,6692.0,False,False,False
+uci_sales_weekly,blank_as_zero,Total W39,6460.0,6460.0,False,False,False
+uci_sales_weekly,blank_as_zero,Total W40,6636.0,6636.0,False,False,False
+uci_sales_weekly,blank_as_zero,Total W41,6683.0,6683.0,False,False,False
+uci_sales_weekly,blank_as_zero,Total W42,6808.0,6808.0,False,False,False
+uci_sales_weekly,blank_as_zero,Total W43,6746.0,6746.0,False,False,False
+uci_sales_weekly,blank_as_zero,Total W44,6840.0,6840.0,False,False,False
+uci_sales_weekly,blank_as_zero,Total W45,6939.0,6939.0,False,False,False
+uci_sales_weekly,blank_as_zero,Total W46,7072.0,7072.0,False,False,False
+uci_sales_weekly,blank_as_zero,Total W47,7032.0,7032.0,False,False,False
+uci_sales_weekly,blank_as_zero,Total W48,7035.0,7035.0,False,False,False
+uci_sales_weekly,blank_as_zero,Total W49,7214.0,7214.0,False,False,False
+uci_sales_weekly,blank_as_zero,Total W50,7187.0,7187.0,False,False,False
+uci_sales_weekly,blank_as_zero,Total W51,7209.0,7209.0,False,False,False
+uci_sales_weekly,blank_as_zero,Total Min,3066.0,3066.0,False,False,False
+uci_sales_weekly,blank_as_zero,Total Max,13226.0,13226.0,False,False,False
+uci_sales_weekly,blank_as_zero,Average Normalized 0,0.2893958076448829,0.2893958076448829,False,False,False
+uci_sales_weekly,blank_as_zero,Average Normalized 1,0.29909987669543775,0.29909987669543775,False,False,False
+uci_sales_weekly,blank_as_zero,Average Normalized 2,0.3067324290998767,0.3067324290998767,False,False,False
+uci_sales_weekly,blank_as_zero,Average Normalized 3,0.3198520345252774,0.3198520345252774,False,False,False
+uci_sales_weekly,blank_as_zero,Average Normalized 4,0.326905055487053,0.326905055487053,False,False,False
+uci_sales_weekly,blank_as_zero,Average Normalized 5,0.3194204685573366,0.31942046855733663,False,False,False
+uci_sales_weekly,blank_as_zero,Average Normalized 6,0.33284833538840936,0.33284833538840936,False,False,False
+uci_sales_weekly,blank_as_zero,Average Normalized 7,0.3265721331689273,0.3265721331689273,False,False,False
+uci_sales_weekly,blank_as_zero,Average Normalized 8,0.3243403205918619,0.3243403205918619,False,False,False
+uci_sales_weekly,blank_as_zero,Average Normalized 9,0.3268434032059187,0.3268434032059186,False,False,False
+uci_sales_weekly,blank_as_zero,Average Normalized 10,0.3311344019728729,0.331134401972873,False,False,False
+uci_sales_weekly,blank_as_zero,Average Normalized 11,0.3314549938347719,0.3314549938347719,False,False,False
+uci_sales_weekly,blank_as_zero,Average Normalized 12,0.33887792848335385,0.33887792848335385,False,False,False
+uci_sales_weekly,blank_as_zero,Average Normalized 13,0.33159062885326757,0.33159062885326757,False,False,False
+uci_sales_weekly,blank_as_zero,Average Normalized 14,0.35577065351417997,0.3557706535141801,False,False,False
+uci_sales_weekly,blank_as_zero,Average Normalized 15,0.3448212083847102,0.3448212083847102,False,False,False
+uci_sales_weekly,blank_as_zero,Average Normalized 16,0.3359186189889025,0.3359186189889026,False,False,False
+uci_sales_weekly,blank_as_zero,Average Normalized 17,0.34525277435265106,0.34525277435265106,False,False,False
+uci_sales_weekly,blank_as_zero,Average Normalized 18,0.3549938347718865,0.3549938347718865,False,False,False
+uci_sales_weekly,blank_as_zero,Average Normalized 19,0.330209617755857,0.330209617755857,False,False,False
+uci_sales_weekly,blank_as_zero,Average Normalized 20,0.3402712700369914,0.34027127003699137,False,False,False
+uci_sales_weekly,blank_as_zero,Average Normalized 21,0.3535511713933416,0.3535511713933416,False,False,False
+uci_sales_weekly,blank_as_zero,Average Normalized 22,0.36601726263871764,0.3660172626387176,False,False,False
+uci_sales_weekly,blank_as_zero,Average Normalized 23,0.37062885326757095,0.3706288532675709,False,False,False
+uci_sales_weekly,blank_as_zero,Average Normalized 24,0.4176942046855734,0.4176942046855734,False,False,False
+uci_sales_weekly,blank_as_zero,Average Normalized 25,0.38961775585696673,0.38961775585696673,False,False,False
+uci_sales_weekly,blank_as_zero,Average Normalized 26,0.2075955610357583,0.20759556103575835,False,False,False
+uci_sales_weekly,blank_as_zero,Average Normalized 27,0.22304562268803943,0.22304562268803949,False,False,False
+uci_sales_weekly,blank_as_zero,Average Normalized 28,0.2296054254007398,0.22960542540073983,False,False,False
+uci_sales_weekly,blank_as_zero,Average Normalized 29,0.22436498150431564,0.22436498150431566,False,False,False
+uci_sales_weekly,blank_as_zero,Average Normalized 30,0.2404932182490752,0.2404932182490752,False,False,False
+uci_sales_weekly,blank_as_zero,Average Normalized 31,0.2503945745992602,0.2503945745992602,False,False,False
+uci_sales_weekly,blank_as_zero,Average Normalized 32,0.24832305795314424,0.24832305795314427,False,False,False
+uci_sales_weekly,blank_as_zero,Average Normalized 33,0.2593711467324291,0.2593711467324291,False,False,False
+uci_sales_weekly,blank_as_zero,Average Normalized 34,0.2622564734895191,0.2622564734895191,False,False,False
+uci_sales_weekly,blank_as_zero,Average Normalized 35,0.26890258939580763,0.26890258939580763,False,False,False
+uci_sales_weekly,blank_as_zero,Average Normalized 36,0.2701726263871763,0.2701726263871763,False,False,False
+uci_sales_weekly,blank_as_zero,Average Normalized 37,0.2731442663378545,0.2731442663378545,False,False,False
+uci_sales_weekly,blank_as_zero,Average Normalized 38,0.2774969173859433,0.2774969173859433,False,False,False
+uci_sales_weekly,blank_as_zero,Average Normalized 39,0.2649938347718866,0.26499383477188654,False,False,False
+uci_sales_weekly,blank_as_zero,Average Normalized 40,0.2863748458692972,0.2863748458692972,False,False,False
+uci_sales_weekly,blank_as_zero,Average Normalized 41,0.27939580764488287,0.27939580764488287,False,False,False
+uci_sales_weekly,blank_as_zero,Average Normalized 42,0.29914919852034527,0.29914919852034527,False,False,False
+uci_sales_weekly,blank_as_zero,Average Normalized 43,0.28757090012330455,0.28757090012330455,False,False,False
+uci_sales_weekly,blank_as_zero,Average Normalized 44,0.304845869297164,0.304845869297164,False,False,False
+uci_sales_weekly,blank_as_zero,Average Normalized 45,0.3160172626387176,0.31601726263871766,False,False,False
+uci_sales_weekly,blank_as_zero,Average Normalized 46,0.33475955610357583,0.33475955610357583,False,False,False
+uci_sales_weekly,blank_as_zero,Average Normalized 47,0.31463625154130703,0.31463625154130703,False,False,False
+uci_sales_weekly,blank_as_zero,Average Normalized 48,0.33815043156596797,0.33815043156596797,False,False,False
+uci_sales_weekly,blank_as_zero,Average Normalized 49,0.35890258939580766,0.35890258939580766,False,False,False
+uci_sales_weekly,blank_as_zero,Average Normalized 50,0.3730086313193588,0.3730086313193588,False,False,False
+uci_sales_weekly,blank_as_zero,Average Normalized 51,0.4279408138101109,0.42794081381011095,False,False,False
+uci_sales_weekly,stale_rows,Total W0,7220.0,7200.0,True,True,False
+uci_sales_weekly,stale_rows,Total W1,7404.0,7379.0,True,True,False
+uci_sales_weekly,stale_rows,Total W2,7615.0,7587.0,True,True,False
+uci_sales_weekly,stale_rows,Total W3,7881.0,7853.0,True,True,False
+uci_sales_weekly,stale_rows,Total W4,7765.0,7739.0,True,True,False
+uci_sales_weekly,stale_rows,Total W5,7677.0,7651.0,True,True,False
+uci_sales_weekly,stale_rows,Total W6,7883.0,7846.0,True,True,False
+uci_sales_weekly,stale_rows,Total W7,7774.0,7740.0,True,True,False
+uci_sales_weekly,stale_rows,Total W8,7935.0,7912.0,True,True,False
+uci_sales_weekly,stale_rows,Total W9,7852.0,7824.0,True,True,False
+uci_sales_weekly,stale_rows,Total W10,7940.0,7917.0,True,True,False
+uci_sales_weekly,stale_rows,Total W11,7849.0,7815.0,True,True,False
+uci_sales_weekly,stale_rows,Total W12,7970.0,7943.0,True,True,False
+uci_sales_weekly,stale_rows,Total W13,7856.0,7824.0,True,True,False
+uci_sales_weekly,stale_rows,Total W14,8035.0,7997.0,True,True,False
+uci_sales_weekly,stale_rows,Total W15,8147.0,8127.0,True,True,False
+uci_sales_weekly,stale_rows,Total W16,8137.0,8108.0,True,True,False
+uci_sales_weekly,stale_rows,Total W17,8033.0,8013.0,True,True,False
+uci_sales_weekly,stale_rows,Total W18,8116.0,8079.0,True,True,False
+uci_sales_weekly,stale_rows,Total W19,7822.0,7800.0,True,True,False
+uci_sales_weekly,stale_rows,Total W20,7988.0,7958.0,True,True,False
+uci_sales_weekly,stale_rows,Total W21,7875.0,7844.0,True,True,False
+uci_sales_weekly,stale_rows,Total W22,8031.0,8000.0,True,True,False
+uci_sales_weekly,stale_rows,Total W23,7998.0,7939.0,True,True,False
+uci_sales_weekly,stale_rows,Total W24,8245.0,8190.0,True,True,False
+uci_sales_weekly,stale_rows,Total W25,7212.0,7160.0,True,True,False
+uci_sales_weekly,stale_rows,Total W26,5637.0,5610.0,True,True,False
+uci_sales_weekly,stale_rows,Total W27,5834.0,5808.0,True,True,False
+uci_sales_weekly,stale_rows,Total W28,5988.0,5956.0,True,True,False
+uci_sales_weekly,stale_rows,Total W29,5952.0,5929.0,True,True,False
+uci_sales_weekly,stale_rows,Total W30,6170.0,6143.0,True,True,False
+uci_sales_weekly,stale_rows,Total W31,6172.0,6142.0,True,True,False
+uci_sales_weekly,stale_rows,Total W32,6293.0,6270.0,True,True,False
+uci_sales_weekly,stale_rows,Total W33,6412.0,6384.0,True,True,False
+uci_sales_weekly,stale_rows,Total W34,6482.0,6450.0,True,True,False
+uci_sales_weekly,stale_rows,Total W35,6486.0,6449.0,True,True,False
+uci_sales_weekly,stale_rows,Total W36,6500.0,6472.0,True,True,False
+uci_sales_weekly,stale_rows,Total W37,6548.0,6517.0,True,True,False
+uci_sales_weekly,stale_rows,Total W38,6692.0,6663.0,True,True,False
+uci_sales_weekly,stale_rows,Total W39,6460.0,6427.0,True,True,False
+uci_sales_weekly,stale_rows,Total W40,6636.0,6602.0,True,True,False
+uci_sales_weekly,stale_rows,Total W41,6683.0,6644.0,True,True,False
+uci_sales_weekly,stale_rows,Total W42,6808.0,6780.0,True,True,False
+uci_sales_weekly,stale_rows,Total W43,6746.0,6710.0,True,True,False
+uci_sales_weekly,stale_rows,Total W44,6840.0,6805.0,True,True,False
+uci_sales_weekly,stale_rows,Total W45,6939.0,6908.0,True,True,False
+uci_sales_weekly,stale_rows,Total W46,7072.0,7033.0,True,True,False
+uci_sales_weekly,stale_rows,Total W47,7032.0,6989.0,True,True,False
+uci_sales_weekly,stale_rows,Total W48,7035.0,6996.0,True,True,False
+uci_sales_weekly,stale_rows,Total W49,7214.0,7160.0,True,True,False
+uci_sales_weekly,stale_rows,Total W50,7187.0,7126.0,True,True,False
+uci_sales_weekly,stale_rows,Total W51,7209.0,7144.0,True,True,False
+uci_sales_weekly,stale_rows,Total Min,3066.0,3064.0,True,True,False
+uci_sales_weekly,stale_rows,Total Max,13226.0,13115.0,True,True,False
+uci_sales_weekly,stale_rows,Average Normalized 0,0.2893958076448829,0.29245283018867924,True,True,False
+uci_sales_weekly,stale_rows,Average Normalized 1,0.29909987669543775,0.3013459119496855,True,True,False
+uci_sales_weekly,stale_rows,Average Normalized 2,0.3067324290998767,0.30857861635220124,True,True,False
+uci_sales_weekly,stale_rows,Average Normalized 3,0.3198520345252774,0.3222893081761007,True,True,False
+uci_sales_weekly,stale_rows,Average Normalized 4,0.326905055487053,0.3294213836477987,True,True,False
+uci_sales_weekly,stale_rows,Average Normalized 5,0.3194204685573366,0.32172327044025156,True,True,False
+uci_sales_weekly,stale_rows,Average Normalized 6,0.33284833538840936,0.33406289308176096,True,True,False
+uci_sales_weekly,stale_rows,Average Normalized 7,0.3265721331689273,0.32842767295597486,True,True,False
+uci_sales_weekly,stale_rows,Average Normalized 8,0.3243403205918619,0.3273081761006289,True,True,False
+uci_sales_weekly,stale_rows,Average Normalized 9,0.3268434032059187,0.3288176100628931,True,True,False
+uci_sales_weekly,stale_rows,Average Normalized 10,0.3311344019728729,0.3348930817610063,True,True,False
+uci_sales_weekly,stale_rows,Average Normalized 11,0.3314549938347719,0.3333836477987422,True,True,False
+uci_sales_weekly,stale_rows,Average Normalized 12,0.33887792848335385,0.34176100628930817,True,True,False
+uci_sales_weekly,stale_rows,Average Normalized 13,0.33159062885326757,0.33416352201257865,True,True,False
+uci_sales_weekly,stale_rows,Average Normalized 14,0.35577065351417997,0.3573081761006289,True,True,False
+uci_sales_weekly,stale_rows,Average Normalized 15,0.3448212083847102,0.3485786163522013,True,True,False
+uci_sales_weekly,stale_rows,Average Normalized 16,0.3359186189889025,0.3378867924528302,True,True,False
+uci_sales_weekly,stale_rows,Average Normalized 17,0.34525277435265106,0.3493710691823899,True,True,False
+uci_sales_weekly,stale_rows,Average Normalized 18,0.3549938347718865,0.35626415094339625,True,True,False
+uci_sales_weekly,stale_rows,Average Normalized 19,0.330209617755857,0.33325786163522014,True,True,False
+uci_sales_weekly,stale_rows,Average Normalized 20,0.3402712700369914,0.34288050314465407,True,True,False
+uci_sales_weekly,stale_rows,Average Normalized 21,0.3535511713933416,0.3560377358490566,True,True,False
+uci_sales_weekly,stale_rows,Average Normalized 22,0.36601726263871764,0.36768553459119496,True,True,False
+uci_sales_weekly,stale_rows,Average Normalized 23,0.37062885326757095,0.36974842767295596,True,True,False
+uci_sales_weekly,stale_rows,Average Normalized 24,0.4176942046855734,0.41691823899371067,True,True,False
+uci_sales_weekly,stale_rows,Average Normalized 25,0.38961775585696673,0.3898364779874214,True,True,False
+uci_sales_weekly,stale_rows,Average Normalized 26,0.2075955610357583,0.20728301886792452,True,True,False
+uci_sales_weekly,stale_rows,Average Normalized 27,0.22304562268803943,0.22359748427672954,True,True,False
+uci_sales_weekly,stale_rows,Average Normalized 28,0.2296054254007398,0.22779874213836476,True,True,False
+uci_sales_weekly,stale_rows,Average Normalized 29,0.22436498150431564,0.22558490566037737,True,True,False
+uci_sales_weekly,stale_rows,Average Normalized 30,0.2404932182490752,0.24159748427672956,True,True,False
+uci_sales_weekly,stale_rows,Average Normalized 31,0.2503945745992602,0.2509811320754717,True,True,False
+uci_sales_weekly,stale_rows,Average Normalized 32,0.24832305795314424,0.24916981132075472,True,True,False
+uci_sales_weekly,stale_rows,Average Normalized 33,0.2593711467324291,0.26033962264150945,True,True,False
+uci_sales_weekly,stale_rows,Average Normalized 34,0.2622564734895191,0.2629182389937107,True,True,False
+uci_sales_weekly,stale_rows,Average Normalized 35,0.26890258939580763,0.268,True,True,False
+uci_sales_weekly,stale_rows,Average Normalized 36,0.2701726263871763,0.2705408805031447,True,True,False
+uci_sales_weekly,stale_rows,Average Normalized 37,0.2731442663378545,0.274125786163522,True,True,False
+uci_sales_weekly,stale_rows,Average Normalized 38,0.2774969173859433,0.2787169811320755,True,True,False
+uci_sales_weekly,stale_rows,Average Normalized 39,0.2649938347718866,0.2647798742138365,True,True,False
+uci_sales_weekly,stale_rows,Average Normalized 40,0.2863748458692972,0.2867421383647799,True,True,False
+uci_sales_weekly,stale_rows,Average Normalized 41,0.27939580764488287,0.27984905660377357,True,True,False
+uci_sales_weekly,stale_rows,Average Normalized 42,0.29914919852034527,0.3009937106918239,True,True,False
+uci_sales_weekly,stale_rows,Average Normalized 43,0.28757090012330455,0.2881383647798742,True,True,False
+uci_sales_weekly,stale_rows,Average Normalized 44,0.304845869297164,0.3051194968553459,True,True,False
+uci_sales_weekly,stale_rows,Average Normalized 45,0.3160172626387176,0.31752201257861634,True,True,False
+uci_sales_weekly,stale_rows,Average Normalized 46,0.33475955610357583,0.3351320754716981,True,True,False
+uci_sales_weekly,stale_rows,Average Normalized 47,0.31463625154130703,0.3142641509433962,True,True,False
+uci_sales_weekly,stale_rows,Average Normalized 48,0.33815043156596797,0.3390817610062893,True,True,False
+uci_sales_weekly,stale_rows,Average Normalized 49,0.35890258939580766,0.35942138364779874,True,True,False
+uci_sales_weekly,stale_rows,Average Normalized 50,0.3730086313193588,0.36909433962264154,True,True,False
+uci_sales_weekly,stale_rows,Average Normalized 51,0.4279408138101109,0.4267924528301887,True,True,False
+uci_sales_weekly,raw_upload,Total W0,7220.0,7220.0,False,False,False
+uci_sales_weekly,raw_upload,Total W1,7404.0,7404.0,False,False,False
+uci_sales_weekly,raw_upload,Total W2,7615.0,7615.0,False,False,False
+uci_sales_weekly,raw_upload,Total W3,7881.0,7881.0,False,False,False
+uci_sales_weekly,raw_upload,Total W4,7765.0,7765.0,False,False,False
+uci_sales_weekly,raw_upload,Total W5,7677.0,7677.0,False,False,False
+uci_sales_weekly,raw_upload,Total W6,7883.0,7883.0,False,False,False
+uci_sales_weekly,raw_upload,Total W7,7774.0,7774.0,False,False,False
+uci_sales_weekly,raw_upload,Total W8,7935.0,7935.0,False,False,False
+uci_sales_weekly,raw_upload,Total W9,7852.0,7852.0,False,False,False
+uci_sales_weekly,raw_upload,Total W10,7940.0,7940.0,False,False,False
+uci_sales_weekly,raw_upload,Total W11,7849.0,7849.0,False,False,False
+uci_sales_weekly,raw_upload,Total W12,7970.0,7970.0,False,False,False
+uci_sales_weekly,raw_upload,Total W13,7856.0,7856.0,False,False,False
+uci_sales_weekly,raw_upload,Total W14,8035.0,8035.0,False,False,False
+uci_sales_weekly,raw_upload,Total W15,8147.0,8147.0,False,False,False
+uci_sales_weekly,raw_upload,Total W16,8137.0,8137.0,False,False,False
+uci_sales_weekly,raw_upload,Total W17,8033.0,8033.0,False,False,False
+uci_sales_weekly,raw_upload,Total W18,8116.0,8116.0,False,False,False
+uci_sales_weekly,raw_upload,Total W19,7822.0,7822.0,False,False,False
+uci_sales_weekly,raw_upload,Total W20,7988.0,7988.0,False,False,False
+uci_sales_weekly,raw_upload,Total W21,7875.0,7875.0,False,False,False
+uci_sales_weekly,raw_upload,Total W22,8031.0,8031.0,False,False,False
+uci_sales_weekly,raw_upload,Total W23,7998.0,7998.0,False,False,False
+uci_sales_weekly,raw_upload,Total W24,8245.0,8245.0,False,False,False
+uci_sales_weekly,raw_upload,Total W25,7212.0,7212.0,False,False,False
+uci_sales_weekly,raw_upload,Total W26,5637.0,5637.0,False,False,False
+uci_sales_weekly,raw_upload,Total W27,5834.0,5834.0,False,False,False
+uci_sales_weekly,raw_upload,Total W28,5988.0,5988.0,False,False,False
+uci_sales_weekly,raw_upload,Total W29,5952.0,5952.0,False,False,False
+uci_sales_weekly,raw_upload,Total W30,6170.0,6170.0,False,False,False
+uci_sales_weekly,raw_upload,Total W31,6172.0,6172.0,False,False,False
+uci_sales_weekly,raw_upload,Total W32,6293.0,6293.0,False,False,False
+uci_sales_weekly,raw_upload,Total W33,6412.0,6412.0,False,False,False
+uci_sales_weekly,raw_upload,Total W34,6482.0,6482.0,False,False,False
+uci_sales_weekly,raw_upload,Total W35,6486.0,6486.0,False,False,False
+uci_sales_weekly,raw_upload,Total W36,6500.0,6500.0,False,False,False
+uci_sales_weekly,raw_upload,Total W37,6548.0,6548.0,False,False,False
+uci_sales_weekly,raw_upload,Total W38,6692.0,6692.0,False,False,False
+uci_sales_weekly,raw_upload,Total W39,6460.0,6460.0,False,False,False
+uci_sales_weekly,raw_upload,Total W40,6636.0,6636.0,False,False,False
+uci_sales_weekly,raw_upload,Total W41,6683.0,6683.0,False,False,False
+uci_sales_weekly,raw_upload,Total W42,6808.0,6808.0,False,False,False
+uci_sales_weekly,raw_upload,Total W43,6746.0,6746.0,False,False,False
+uci_sales_weekly,raw_upload,Total W44,6840.0,6840.0,False,False,False
+uci_sales_weekly,raw_upload,Total W45,6939.0,6939.0,False,False,False
+uci_sales_weekly,raw_upload,Total W46,7072.0,7072.0,False,False,False
+uci_sales_weekly,raw_upload,Total W47,7032.0,7032.0,False,False,False
+uci_sales_weekly,raw_upload,Total W48,7035.0,7035.0,False,False,False
+uci_sales_weekly,raw_upload,Total W49,7214.0,7214.0,False,False,False
+uci_sales_weekly,raw_upload,Total W50,7187.0,7187.0,False,False,False
+uci_sales_weekly,raw_upload,Total W51,7209.0,7209.0,False,False,False
+uci_sales_weekly,raw_upload,Total Min,3066.0,3066.0,False,False,False
+uci_sales_weekly,raw_upload,Total Max,13226.0,13226.0,False,False,False
+uci_sales_weekly,raw_upload,Average Normalized 0,0.2893958076448829,0.2893958076448829,False,False,False
+uci_sales_weekly,raw_upload,Average Normalized 1,0.29909987669543775,0.29909987669543775,False,False,False
+uci_sales_weekly,raw_upload,Average Normalized 2,0.3067324290998767,0.3067324290998767,False,False,False
+uci_sales_weekly,raw_upload,Average Normalized 3,0.3198520345252774,0.3198520345252774,False,False,False
+uci_sales_weekly,raw_upload,Average Normalized 4,0.326905055487053,0.326905055487053,False,False,False
+uci_sales_weekly,raw_upload,Average Normalized 5,0.3194204685573366,0.31942046855733663,False,False,False
+uci_sales_weekly,raw_upload,Average Normalized 6,0.33284833538840936,0.33284833538840936,False,False,False
+uci_sales_weekly,raw_upload,Average Normalized 7,0.3265721331689273,0.3265721331689273,False,False,False
+uci_sales_weekly,raw_upload,Average Normalized 8,0.3243403205918619,0.3243403205918619,False,False,False
+uci_sales_weekly,raw_upload,Average Normalized 9,0.3268434032059187,0.3268434032059186,False,False,False
+uci_sales_weekly,raw_upload,Average Normalized 10,0.3311344019728729,0.331134401972873,False,False,False
+uci_sales_weekly,raw_upload,Average Normalized 11,0.3314549938347719,0.3314549938347719,False,False,False
+uci_sales_weekly,raw_upload,Average Normalized 12,0.33887792848335385,0.33887792848335385,False,False,False
+uci_sales_weekly,raw_upload,Average Normalized 13,0.33159062885326757,0.33159062885326757,False,False,False
+uci_sales_weekly,raw_upload,Average Normalized 14,0.35577065351417997,0.3557706535141801,False,False,False
+uci_sales_weekly,raw_upload,Average Normalized 15,0.3448212083847102,0.3448212083847102,False,False,False
+uci_sales_weekly,raw_upload,Average Normalized 16,0.3359186189889025,0.3359186189889026,False,False,False
+uci_sales_weekly,raw_upload,Average Normalized 17,0.34525277435265106,0.34525277435265106,False,False,False
+uci_sales_weekly,raw_upload,Average Normalized 18,0.3549938347718865,0.3549938347718865,False,False,False
+uci_sales_weekly,raw_upload,Average Normalized 19,0.330209617755857,0.330209617755857,False,False,False
+uci_sales_weekly,raw_upload,Average Normalized 20,0.3402712700369914,0.34027127003699137,False,False,False
+uci_sales_weekly,raw_upload,Average Normalized 21,0.3535511713933416,0.3535511713933416,False,False,False
+uci_sales_weekly,raw_upload,Average Normalized 22,0.36601726263871764,0.3660172626387176,False,False,False
+uci_sales_weekly,raw_upload,Average Normalized 23,0.37062885326757095,0.3706288532675709,False,False,False
+uci_sales_weekly,raw_upload,Average Normalized 24,0.4176942046855734,0.4176942046855734,False,False,False
+uci_sales_weekly,raw_upload,Average Normalized 25,0.38961775585696673,0.38961775585696673,False,False,False
+uci_sales_weekly,raw_upload,Average Normalized 26,0.2075955610357583,0.20759556103575835,False,False,False
+uci_sales_weekly,raw_upload,Average Normalized 27,0.22304562268803943,0.22304562268803949,False,False,False
+uci_sales_weekly,raw_upload,Average Normalized 28,0.2296054254007398,0.22960542540073983,False,False,False
+uci_sales_weekly,raw_upload,Average Normalized 29,0.22436498150431564,0.22436498150431566,False,False,False
+uci_sales_weekly,raw_upload,Average Normalized 30,0.2404932182490752,0.2404932182490752,False,False,False
+uci_sales_weekly,raw_upload,Average Normalized 31,0.2503945745992602,0.2503945745992602,False,False,False
+uci_sales_weekly,raw_upload,Average Normalized 32,0.24832305795314424,0.24832305795314427,False,False,False
+uci_sales_weekly,raw_upload,Average Normalized 33,0.2593711467324291,0.2593711467324291,False,False,False
+uci_sales_weekly,raw_upload,Average Normalized 34,0.2622564734895191,0.2622564734895191,False,False,False
+uci_sales_weekly,raw_upload,Average Normalized 35,0.26890258939580763,0.26890258939580763,False,False,False
+uci_sales_weekly,raw_upload,Average Normalized 36,0.2701726263871763,0.2701726263871763,False,False,False
+uci_sales_weekly,raw_upload,Average Normalized 37,0.2731442663378545,0.2731442663378545,False,False,False
+uci_sales_weekly,raw_upload,Average Normalized 38,0.2774969173859433,0.2774969173859433,False,False,False
+uci_sales_weekly,raw_upload,Average Normalized 39,0.2649938347718866,0.26499383477188654,False,False,False
+uci_sales_weekly,raw_upload,Average Normalized 40,0.2863748458692972,0.2863748458692972,False,False,False
+uci_sales_weekly,raw_upload,Average Normalized 41,0.27939580764488287,0.27939580764488287,False,False,False
+uci_sales_weekly,raw_upload,Average Normalized 42,0.29914919852034527,0.29914919852034527,False,False,False
+uci_sales_weekly,raw_upload,Average Normalized 43,0.28757090012330455,0.28757090012330455,False,False,False
+uci_sales_weekly,raw_upload,Average Normalized 44,0.304845869297164,0.304845869297164,False,False,False
+uci_sales_weekly,raw_upload,Average Normalized 45,0.3160172626387176,0.31601726263871766,False,False,False
+uci_sales_weekly,raw_upload,Average Normalized 46,0.33475955610357583,0.33475955610357583,False,False,False
+uci_sales_weekly,raw_upload,Average Normalized 47,0.31463625154130703,0.31463625154130703,False,False,False
+uci_sales_weekly,raw_upload,Average Normalized 48,0.33815043156596797,0.33815043156596797,False,False,False
+uci_sales_weekly,raw_upload,Average Normalized 49,0.35890258939580766,0.35890258939580766,False,False,False
+uci_sales_weekly,raw_upload,Average Normalized 50,0.3730086313193588,0.3730086313193588,False,False,False
+uci_sales_weekly,raw_upload,Average Normalized 51,0.4279408138101109,0.42794081381011095,False,False,False
+uci_seoul_bike,control,Total Rented Bike Count,6172314.0,6172314.0,False,False,False
+uci_seoul_bike,control,Average Temperature,12.882922374429223,12.882922374429223,False,False,False
+uci_seoul_bike,control,Total Rainfall,1302.5,1302.5,False,False,False
+uci_seoul_bike,control,Total Snowfall,657.5999999999999,657.6,False,False,False
+uci_seoul_bike,control,Total Solar Radiation,4985.41,4985.41,False,False,False
+uci_seoul_bike,control,Total Visibility,12586594.0,12586594.0,False,False,False
+uci_seoul_bike,control,Average Wind Speed,1.7249086757990868,1.7249086757990868,False,False,False
+uci_seoul_bike,control,Average Humidity,58.226255707762554,58.226255707762554,False,False,False
+uci_seoul_bike,control,Average Dew Point Temperature,4.073812785388128,4.073812785388128,False,False,False
+uci_seoul_bike,control,Average Hour,11.5,11.5,False,False,False
+uci_seoul_bike,blank_as_zero,Total Rented Bike Count,6172314.0,6172314.0,False,False,False
+uci_seoul_bike,blank_as_zero,Average Temperature,12.882922374429223,12.882922374429223,False,False,False
+uci_seoul_bike,blank_as_zero,Total Rainfall,1302.5,1302.5,False,False,False
+uci_seoul_bike,blank_as_zero,Total Snowfall,657.5999999999999,657.6,False,False,False
+uci_seoul_bike,blank_as_zero,Total Solar Radiation,4985.41,4985.41,False,False,False
+uci_seoul_bike,blank_as_zero,Total Visibility,12586594.0,12586594.0,False,False,False
+uci_seoul_bike,blank_as_zero,Average Wind Speed,1.7249086757990868,1.7249086757990868,False,False,False
+uci_seoul_bike,blank_as_zero,Average Humidity,58.226255707762554,58.226255707762554,False,False,False
+uci_seoul_bike,blank_as_zero,Average Dew Point Temperature,4.073812785388128,4.073812785388128,False,False,False
+uci_seoul_bike,blank_as_zero,Average Hour,11.5,11.5,False,False,False
+uci_seoul_bike,stale_rows,Total Rented Bike Count,6172314.0,6065558.0,True,True,False
+uci_seoul_bike,stale_rows,Average Temperature,12.882922374429223,13.053546884100175,True,True,False
+uci_seoul_bike,stale_rows,Total Rainfall,1302.5,1291.6,True,True,False
+uci_seoul_bike,stale_rows,Total Snowfall,657.5999999999999,534.6,True,True,False
+uci_seoul_bike,stale_rows,Total Solar Radiation,4985.41,4936.48,True,True,False
+uci_seoul_bike,stale_rows,Total Visibility,12586594.0,12402136.0,True,True,False
+uci_seoul_bike,stale_rows,Average Wind Speed,1.7249086757990868,1.7328130460104836,True,True,False
+uci_seoul_bike,stale_rows,Average Humidity,58.226255707762554,58.28351776354106,True,True,False
+uci_seoul_bike,stale_rows,Average Dew Point Temperature,4.073812785388128,4.260221316249272,True,True,False
+uci_seoul_bike,stale_rows,Average Hour,11.5,11.493069306930693,True,True,False
+uci_seoul_bike,raw_upload,Total Rented Bike Count,6172314.0,6172314.0,False,False,False
+uci_seoul_bike,raw_upload,Average Temperature,12.882922374429223,12.882922374429223,False,False,False
+uci_seoul_bike,raw_upload,Total Rainfall,1302.5,1302.5,False,False,False
+uci_seoul_bike,raw_upload,Total Snowfall,657.5999999999999,657.6,False,False,False
+uci_seoul_bike,raw_upload,Total Solar Radiation,4985.41,4985.41,False,False,False
+uci_seoul_bike,raw_upload,Total Visibility,12586594.0,12586594.0,False,False,False
+uci_seoul_bike,raw_upload,Average Wind Speed,1.7249086757990868,1.7249086757990868,False,False,False
+uci_seoul_bike,raw_upload,Average Humidity,58.226255707762554,58.226255707762554,False,False,False
+uci_seoul_bike,raw_upload,Average Dew Point Temperature,4.073812785388128,4.073812785388128,False,False,False
+uci_seoul_bike,raw_upload,Average Hour,11.5,11.5,False,False,False
+uci_wholesale,control,Average Channel,1.3227272727272728,1.3227272727272728,False,False,False
+uci_wholesale,control,Average Region,2.543181818181818,2.543181818181818,False,False,False
+uci_wholesale,control,Total Milk,2550357.0,2550357.0,False,False,False
+uci_wholesale,control,Total Grocery,3498562.0,3498562.0,False,False,False
+uci_wholesale,control,Total Frozen,1351650.0,1351650.0,False,False,False
+uci_wholesale,control,Total Detergents Paper,1267857.0,1267857.0,False,False,False
+uci_wholesale,control,Total Delicassen,670943.0,670943.0,False,False,False
+uci_wholesale,blank_as_zero,Average Channel,1.3227272727272728,1.3227272727272728,False,False,False
+uci_wholesale,blank_as_zero,Average Region,2.543181818181818,2.543181818181818,False,False,False
+uci_wholesale,blank_as_zero,Total Milk,2550357.0,2550357.0,False,False,False
+uci_wholesale,blank_as_zero,Total Grocery,3498562.0,3498562.0,False,False,False
+uci_wholesale,blank_as_zero,Total Frozen,1351650.0,1351650.0,False,False,False
+uci_wholesale,blank_as_zero,Total Detergents Paper,1267857.0,1267857.0,False,False,False
+uci_wholesale,blank_as_zero,Total Delicassen,670943.0,670943.0,False,False,False
+uci_wholesale,stale_rows,Average Channel,1.3227272727272728,1.3263888888888888,True,True,False
+uci_wholesale,stale_rows,Average Region,2.543181818181818,2.5347222222222223,True,True,False
+uci_wholesale,stale_rows,Total Milk,2550357.0,2509406.0,True,True,False
+uci_wholesale,stale_rows,Total Grocery,3498562.0,3432545.0,True,True,False
+uci_wholesale,stale_rows,Total Frozen,1351650.0,1329967.0,True,True,False
+uci_wholesale,stale_rows,Total Detergents Paper,1267857.0,1248041.0,True,True,False
+uci_wholesale,stale_rows,Total Delicassen,670943.0,659667.0,True,True,False
+uci_wholesale,raw_upload,Average Channel,1.3227272727272728,1.3227272727272728,False,False,False
+uci_wholesale,raw_upload,Average Region,2.543181818181818,2.543181818181818,False,False,False
+uci_wholesale,raw_upload,Total Milk,2550357.0,2550357.0,False,False,False
+uci_wholesale,raw_upload,Total Grocery,3498562.0,3498562.0,False,False,False
+uci_wholesale,raw_upload,Total Frozen,1351650.0,1351650.0,False,False,False
+uci_wholesale,raw_upload,Total Detergents Paper,1267857.0,1267857.0,False,False,False
+uci_wholesale,raw_upload,Total Delicassen,670943.0,670943.0,False,False,False
