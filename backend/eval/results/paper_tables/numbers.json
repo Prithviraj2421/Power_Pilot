@@ -3,7 +3,7 @@
   "column_accuracy_mean_of_datasets": 0.8530729310760097,
   "f1_labelled_mean_of_datasets": 0.6175795570753554,
   "domain_accuracy_mean_of_datasets": 0.36,
-  "hand_kpi_recovery_mean_of_datasets": 0.3146666666666667,
+  "hand_kpi_recovery_mean_of_datasets": 0.3213333333333333,
   "classifier_25_datasets": {
     "non-additive": {
       "columns": 190,
@@ -29,9 +29,9 @@
   "classifier_adversarial_rows": 18,
   "nonsense": {
     "full/25 datasets": {
-      "emitted": 327,
+      "emitted": 332,
       "nonsense": 54,
-      "pooled_rate": 0.1651376146788991
+      "pooled_rate": 0.16265060240963855
     },
     "full/adversarial shop table": {
       "emitted": 10,
@@ -39,9 +39,9 @@
       "pooled_rate": 0.0
     },
     "no_sensibility_gate/25 datasets": {
-      "emitted": 330,
+      "emitted": 335,
       "nonsense": 192,
-      "pooled_rate": 0.5818181818181818
+      "pooled_rate": 0.573134328358209
     },
     "no_sensibility_gate/adversarial shop table": {
       "emitted": 11,

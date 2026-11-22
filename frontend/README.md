@@ -1,32 +1,17 @@
-# React + TypeScript + Vite
+# PowerPilot frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+React 19, TypeScript and Vite. This folder is the web app; what PowerPilot is, how the backend works and how to run everything together is in the
+[root README](../README.md), and the architecture rules are in [CLAUDE.md](../CLAUDE.md).
 
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev        # http://localhost:3000, proxies /api to the backend on :8000
+npm run test       # vitest
+npm run lint       # oxlint, warnings fail
+npx tsc -b --noEmit    # not plain `tsc --noEmit`: the root tsconfig has files: [], so that checks nothing
+npm run build      # tsc -b, then the production build into dist/
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Design tokens are in `src/theme/tokens.css` (reasoning in `../design-system/powerpilot/MASTER.md`; what was and was not measured is in
+`../design-system/powerpilot/CHECKLIST.md`). 3D lives only in `src/three/` and is lazy-loaded behind a quality tier. `e2e/` holds the Playwright
+and Lighthouse scripts that produce `../docs/screenshots/`.
