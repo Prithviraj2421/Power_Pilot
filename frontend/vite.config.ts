@@ -39,6 +39,8 @@ export default defineConfig({
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src'),
+      // three-render-objects imports three/webgpu (a second, ~600 kB build of three) for an option the galaxy never uses
+      'three/webgpu': path.resolve(__dirname, './src/three/DataGalaxy/webgpuStub.ts'),
     },
   },
   server: {
