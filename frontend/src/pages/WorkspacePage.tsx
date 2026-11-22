@@ -128,9 +128,11 @@ export const WorkspacePage: React.FC = () => {
       />
 
       <WorkspaceLayout>
-        {/* Navigation Tabs */}
-        <Tabs tabs={tabs} activeTab={activeTab} onChange={setActiveTab} />
+        {/* The sections: a vertical panel on the left from the lg breakpoint up, a horizontal strip above the content below it */}
+        <div className="flex flex-col lg:flex-row lg:items-start gap-6">
+        <Tabs tabs={tabs} activeTab={activeTab} onChange={setActiveTab} sidePanel />
 
+        <div className="min-w-0 w-full flex-1 space-y-6">
         {/* Global Filter Bar */}
         {dashboard_report && activeTab !== 'overview' && activeTab !== 'copilot' && activeTab !== 'powerbi' && activeTab !== 'quality' && activeTab !== 'export' && activeTab !== 'proveit' && (
           <FilterControlPanel
@@ -171,6 +173,8 @@ export const WorkspacePage: React.FC = () => {
           {activeTab === 'proveit' && <ReverseStudioView />}
 
           {activeTab === 'export' && <ExportCenterView />}
+        </div>
+        </div>
         </div>
       </WorkspaceLayout>
       </ConfirmGate>
