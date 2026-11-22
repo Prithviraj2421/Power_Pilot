@@ -1,18 +1,18 @@
 system,dataset,truth_kpi,found,value
 full,golden_superstore,Total sales,True,275829.0
-full,golden_superstore,Total profit,False,26414.81
+full,golden_superstore,Total profit,True,26414.81
 full,golden_superstore,Profit margin,False,0.09576516609928616
 full,golden_superstore,Average order value,True,4597.15
 full,golden_superstore,Distinct customers,True,27.0
 full,golden_superstore,Total units sold,True,760.0
 no_kpi_verifier,golden_superstore,Total sales,True,275829.0
-no_kpi_verifier,golden_superstore,Total profit,False,26414.81
+no_kpi_verifier,golden_superstore,Total profit,True,26414.81
 no_kpi_verifier,golden_superstore,Profit margin,False,0.09576516609928616
 no_kpi_verifier,golden_superstore,Average order value,True,4597.15
 no_kpi_verifier,golden_superstore,Distinct customers,True,27.0
 no_kpi_verifier,golden_superstore,Total units sold,True,760.0
 no_sensibility_gate,golden_superstore,Total sales,True,275829.0
-no_sensibility_gate,golden_superstore,Total profit,False,26414.81
+no_sensibility_gate,golden_superstore,Total profit,True,26414.81
 no_sensibility_gate,golden_superstore,Profit margin,False,0.09576516609928616
 no_sensibility_gate,golden_superstore,Average order value,True,4597.15
 no_sensibility_gate,golden_superstore,Distinct customers,True,27.0

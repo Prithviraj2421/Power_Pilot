@@ -38,6 +38,7 @@ class RetailKPIPlugin(BaseKPIPlugin):
         order_id = r.identifier(None, ("order", "transaction", "invoice"))
         quantity = r.measure(SemanticType.QUANTITY, ("quantity", "qty", "units"))
         customer = r.identifier(SemanticType.CUSTOMER, ("customer", "client"))
+        profit = r.measure(SemanticType.PROFIT, ("profit",))
 
         kpis: list[KPICandidate] = []
         if revenue:
@@ -82,6 +83,34 @@ class RetailKPIPlugin(BaseKPIPlugin):
                     example_target='Maintain positive inventory velocity',
                 )
             )
+        if profit and profit != revenue:
+            kpis.append(
+                KPICandidate(
+                    name='Total Profit',
+                    question="How much did we keep after costs?",
+                    roles=r.roles_for(profit),
+                    priority=Priority.HIGH,
+                    confidence=0.9,
+                    reason=f"Sum of '{profit}'.",
+                    expression=total(profit),
+                    business_impact='Shows what the sales actually leave behind.',
+                    example_target='Stay above zero',
+                )
+            )
+            if revenue:
+                kpis.append(
+                    KPICandidate(
+                        name='Profit Margin',
+                        question="Out of every 100 sold, how much is profit?",
+                        roles=r.roles_for(profit, revenue),
+                        priority=Priority.MEDIUM,
+                        confidence=0.88,
+                        reason=f"'{profit}' as a share of '{revenue}'.",
+                        expression=Ratio(total(profit), total(revenue), scale=100),
+                        business_impact='Shows whether growth in sales is growth in profit.',
+                        example_target='Stable or rising month on month',
+                    )
+                )
         if customer:
             kpis.append(
                 KPICandidate(

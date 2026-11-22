@@ -52,7 +52,37 @@ class FinanceKPIPlugin(BaseKPIPlugin):
                     example_target='> Prior Year Quarter',
                 )
             )
-        if revenue and expenses and revenue != expenses:
+        profit = r.measure(SemanticType.PROFIT, ("profit", "net_income"))
+        if profit and profit not in (revenue, expenses):
+            # the data already holds a profit figure: use it rather than a second, different "profit" from revenue less expense
+            kpis.append(
+                KPICandidate(
+                    name='Net Profit',
+                    question="How much money was left after the expenses?",
+                    roles=r.roles_for(profit),
+                    priority=Priority.CRITICAL,
+                    confidence=0.94,
+                    reason=f"Sum of '{profit}'.",
+                    expression=total(profit),
+                    business_impact='Primary measure of operational profitability.',
+                    example_target='> 20% Net Margin',
+                )
+            )
+            if revenue:
+                kpis.append(
+                    KPICandidate(
+                        name='Profit Margin',
+                        question="Out of every 100 that came in, how much is profit?",
+                        roles=r.roles_for(profit, revenue),
+                        priority=Priority.HIGH,
+                        confidence=0.9,
+                        reason=f"'{profit}' as a share of '{revenue}'.",
+                        expression=Ratio(total(profit), total(revenue), scale=100),
+                        business_impact='Shows how much of each unit of revenue is kept.',
+                        example_target='> 20%',
+                    )
+                )
+        elif revenue and expenses and revenue != expenses:
             kpis.append(
                 KPICandidate(
                     name='Net EBITDA Profit',

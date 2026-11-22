@@ -29,6 +29,8 @@ EXPECTED_FORMULAS = {
     "Total Sales Revenue": f"SUM('{TABLE}'[Sales])",
     "Average Order Value (AOV)": f"DIVIDE(SUM('{TABLE}'[Sales]), DISTINCTCOUNT('{TABLE}'[Order ID]))",
     "Total Units Sold": f"SUM('{TABLE}'[Quantity])",
+    "Total Profit": f"SUM('{TABLE}'[Profit])",
+    "Profit Margin": f"DIVIDE(SUM('{TABLE}'[Profit]), SUM('{TABLE}'[Sales])) * 100",
     "Active Customer Count": f"DISTINCTCOUNT('{TABLE}'[Customer ID])",
 }
 
@@ -106,6 +108,8 @@ def test_computed_values_match_an_independent_calculation_on_the_raw_file(result
         "Total Sales Revenue": dataset["Sales"].sum(),
         "Average Order Value (AOV)": dataset["Sales"].sum() / dataset["Order ID"].nunique(),
         "Total Units Sold": dataset["Quantity"].sum(),
+        "Total Profit": dataset["Profit"].sum(),
+        "Profit Margin": dataset["Profit"].sum() / dataset["Sales"].sum() * 100,
         "Active Customer Count": dataset["Customer ID"].nunique(),
     }
     produced = {k.name: k.computed_value for k in result.kpi_report.all_kpis}

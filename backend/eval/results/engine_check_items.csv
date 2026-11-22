@@ -2,31 +2,43 @@ dataset,divergence,kpi,reported,engine_value,engine_differs,refused,wrong_writte
 golden_superstore,control,Total Sales Revenue,275829.0,275829.0,False,False,False
 golden_superstore,control,Average Order Value (AOV),4597.15,4597.15,False,False,False
 golden_superstore,control,Total Units Sold,760.0,760.0,False,False,False
+golden_superstore,control,Total Profit,26414.81,26414.81,False,False,False
+golden_superstore,control,Profit Margin,9.576516609928616,9.576516609928616,False,False,False
 golden_superstore,control,Active Customer Count,27.0,27.0,False,False,False
 golden_superstore,blank_as_zero,Total Sales Revenue,275829.0,275829.0,False,False,False
 golden_superstore,blank_as_zero,Average Order Value (AOV),4597.15,4597.15,False,False,False
 golden_superstore,blank_as_zero,Total Units Sold,760.0,760.0,False,False,False
+golden_superstore,blank_as_zero,Total Profit,26414.81,26414.81,False,False,False
+golden_superstore,blank_as_zero,Profit Margin,9.576516609928616,9.576516609928616,False,False,False
 golden_superstore,blank_as_zero,Active Customer Count,27.0,27.0,False,False,False
 golden_superstore,stale_rows,Total Sales Revenue,275829.0,270653.06,True,True,False
 golden_superstore,stale_rows,Average Order Value (AOV),4597.15,4510.884333333333,True,True,False
 golden_superstore,stale_rows,Total Units Sold,760.0,745.0,True,True,False
+golden_superstore,stale_rows,Total Profit,26414.81,25406.56,True,True,False
+golden_superstore,stale_rows,Profit Margin,9.576516609928616,9.387131998433714,True,True,False
 golden_superstore,stale_rows,Active Customer Count,27.0,27.0,False,False,False
 golden_superstore,raw_upload,Total Sales Revenue,275829.0,275829.0,False,False,False
 golden_superstore,raw_upload,Average Order Value (AOV),4597.15,4597.15,False,False,False
 golden_superstore,raw_upload,Total Units Sold,760.0,760.0,False,False,False
+golden_superstore,raw_upload,Total Profit,26414.81,26414.81,False,False,False
+golden_superstore,raw_upload,Profit Margin,9.576516609928616,9.576516609928616,False,False,False
 golden_superstore,raw_upload,Active Customer Count,27.0,27.0,False,False,False
 synthetic_finance,control,Gross Operating Revenue,8988678.589999998,8988678.59,False,False,False
 synthetic_finance,control,Operating Expense Ratio,51.985027534508845,51.98502753450883,False,False,False
-synthetic_finance,control,Net EBITDA Profit,4315911.549999998,4315911.55,False,False,False
+synthetic_finance,control,Profit Margin,19.16004085312389,19.160040853123885,False,False,False
+synthetic_finance,control,Net Profit,1722234.49,1722234.49,False,False,False
 synthetic_finance,blank_as_zero,Gross Operating Revenue,8988678.589999998,8988678.59,False,False,False
 synthetic_finance,blank_as_zero,Operating Expense Ratio,51.985027534508845,51.98502753450883,False,False,False
-synthetic_finance,blank_as_zero,Net EBITDA Profit,4315911.549999998,4315911.55,False,False,False
+synthetic_finance,blank_as_zero,Profit Margin,19.16004085312389,19.160040853123885,False,False,False
+synthetic_finance,blank_as_zero,Net Profit,1722234.49,1722234.49,False,False,False
 synthetic_finance,stale_rows,Gross Operating Revenue,8988678.589999998,8968828.91,True,True,False
 synthetic_finance,stale_rows,Operating Expense Ratio,51.985027534508845,51.94843448072866,True,True,False
-synthetic_finance,stale_rows,Net EBITDA Profit,4315911.549999998,4309662.7,True,True,False
+synthetic_finance,stale_rows,Profit Margin,19.16004085312389,19.132772597398112,True,True,False
+synthetic_finance,stale_rows,Net Profit,1722234.49,1715985.64,True,True,False
 synthetic_finance,raw_upload,Gross Operating Revenue,8988678.589999998,9124729.28,True,True,False
 synthetic_finance,raw_upload,Operating Expense Ratio,51.985027534508845,51.450753287444385,True,True,False
-synthetic_finance,raw_upload,Net EBITDA Profit,4315911.549999998,4429987.329999999,True,True,False
+synthetic_finance,raw_upload,Profit Margin,19.16004085312389,19.19072551377656,True,True,False
+synthetic_finance,raw_upload,Net Profit,1722234.49,1751101.75,True,True,False
 synthetic_healthcare,control,Total Treatment Expenditure,1477443.4300000002,1477443.43,False,False,False
 synthetic_healthcare,control,Total Patient Admissions,60.0,60.0,False,False,False
 synthetic_healthcare,control,Average Length of Stay (ALOS),10.983333333333333,10.983333333333333,False,False,False
@@ -52,19 +64,27 @@ synthetic_hr,raw_upload,Total Payroll Expenditure,5067224.86,5153391.19,True,Tru
 synthetic_hr,raw_upload,Total Active Headcount,60.0,60.0,False,False,False
 synthetic_hr,raw_upload,Average Employee Tenure (Years),8.126666666666667,8.180327868852459,True,True,False
 synthetic_retail,control,Total Sales Revenue,621399.9899999999,621399.99,False,False,False
+synthetic_retail,control,Total Profit,30808.860000000004,30808.86,False,False,False
 synthetic_retail,control,Total Units Sold,251.0,251.0,False,False,False
+synthetic_retail,control,Profit Margin,4.957975618892433,4.95797561889243,False,False,False
 synthetic_retail,control,Active Customer Count,21.0,21.0,False,False,False
 synthetic_retail,control,Average Order Value (AOV),10356.666499999998,10356.6665,False,False,False
 synthetic_retail,blank_as_zero,Total Sales Revenue,621399.9899999999,621399.99,False,False,False
+synthetic_retail,blank_as_zero,Total Profit,30808.860000000004,30808.86,False,False,False
 synthetic_retail,blank_as_zero,Total Units Sold,251.0,251.0,False,False,False
+synthetic_retail,blank_as_zero,Profit Margin,4.957975618892433,4.95797561889243,False,False,False
 synthetic_retail,blank_as_zero,Active Customer Count,21.0,21.0,False,False,False
 synthetic_retail,blank_as_zero,Average Order Value (AOV),10356.666499999998,10356.6665,False,False,False
 synthetic_retail,stale_rows,Total Sales Revenue,621399.9899999999,621309.17,True,True,False
+synthetic_retail,stale_rows,Total Profit,30808.860000000004,30781.78,True,True,False
 synthetic_retail,stale_rows,Total Units Sold,251.0,246.0,True,True,False
+synthetic_retail,stale_rows,Profit Margin,4.957975618892433,4.954341813432433,True,True,False
 synthetic_retail,stale_rows,Active Customer Count,21.0,20.0,True,True,False
 synthetic_retail,stale_rows,Average Order Value (AOV),10356.666499999998,10530.663898305085,True,True,False
 synthetic_retail,raw_upload,Total Sales Revenue,621399.9899999999,623960.31,True,True,False
+synthetic_retail,raw_upload,Total Profit,30808.860000000004,30748.84,True,True,False
 synthetic_retail,raw_upload,Total Units Sold,251.0,255.0,True,True,False
+synthetic_retail,raw_upload,Profit Margin,4.957975618892433,4.928012167953439,True,True,False
 synthetic_retail,raw_upload,Active Customer Count,21.0,21.0,False,False,False
 synthetic_retail,raw_upload,Average Order Value (AOV),10356.666499999998,10399.338500000002,True,True,False
 uci_absenteeism,control,Total Reason For Absence,13331.0,13331.0,False,False,False
