@@ -1,7 +1,7 @@
 // Screenshots of every screen at 375 and 1440 px, dark and light, into docs/screenshots/. Usage (from frontend/):
 //   backend:  cd backend && POWERPILOT_DATA_DIR=../private/demo_data .venv/Scripts/python.exe -m uvicorn app.main:app --port 8000
 //   frontend: npm run dev                                   (the dev server talks to the backend on :8000)
-//   then:     node e2e/screenshots.mjs [baseUrl]
+//   then:     node e2e/screenshots.mjs [baseUrl]      (SHOT_SIZES=768,1024 for tablet widths, SHOT_REDUCED=1 for prefers-reduced-motion)
 // Drives the installed Chrome with Playwright. It needs the demo files in private/demo_files (a shop CSV and a legacy report); a shot that cannot be taken
 // is skipped and listed at the end. The Power BI window is shot against fixture responses, because no Power BI Desktop is attached: those images show the
 // layout, not a real model.
@@ -32,7 +32,13 @@ function watch(page, label) {
   page.on('console', (message) => message.type() === 'error' && consoleErrors.add(`${label}: ${message.text().slice(0, 160)}`));
 }
 
-const viewports = { '375': { width: 375, height: 812 }, '1440': { width: 1440, height: 900 } };
+// SHOT_SIZES=768,1024 takes those widths instead of the default 375 and 1440 (heights: 1024 / 768 for tablets). SHOT_REDUCED=1 emulates
+// prefers-reduced-motion and adds "-reduced" to the file names, so the default shots are never overwritten.
+const allViewports = { '375': { width: 375, height: 812 }, '768': { width: 768, height: 1024 }, '1024': { width: 1024, height: 768 }, '1440': { width: 1440, height: 900 } };
+const wanted = (process.env.SHOT_SIZES ?? '375,1440').split(',').map((s) => s.trim());
+const viewports = Object.fromEntries(wanted.map((size) => [size, allViewports[size]]));
+const reduced = process.env.SHOT_REDUCED === '1';
+const reducedMotion = reduced ? 'reduce' : 'no-preference';
 const themes = ['dark', 'light'];
 
 // Fixtures for the Power BI window.
@@ -58,8 +64,8 @@ async function shot(page, name, tag, fn) {
 
 for (const theme of themes) {
   for (const [size, viewport] of Object.entries(viewports)) {
-    const tag = `${size}-${theme}`;
-    const context = await browser.newContext({ viewport, colorScheme: theme, deviceScaleFactor: 1 });
+    const tag = `${size}-${theme}${reduced ? "-reduced" : ""}`;
+    const context = await browser.newContext({ viewport, colorScheme: theme, reducedMotion, deviceScaleFactor: 1 });
     await context.addInitScript((t) => {
       try {
         localStorage.setItem('powerpilot.theme', t);
@@ -127,13 +133,14 @@ for (const theme of themes) {
       await page.setInputFiles('input[aria-label="Legacy report file"]', legacy);
       await page.getByRole('button', { name: 'Find the formulas' }).click();
       await page.waitForSelector('[data-testid=reverse-results]', { timeout: 120000 });
-      await page.locator('[data-testid=proof-wall]').scrollIntoViewIfNeeded();
+      // with reduced motion the wall is replaced by the report table, so that is what is shot
+      await page.locator(reduced ? '[data-testid=reverse-results]' : '[data-testid=proof-wall]').scrollIntoViewIfNeeded();
       await page.waitForTimeout(2500);
     });
     await context.close();
 
     // the Power BI window, against fixtures
-    const live = await browser.newContext({ viewport, colorScheme: theme });
+    const live = await browser.newContext({ viewport, colorScheme: theme, reducedMotion });
     await live.addInitScript((t) => localStorage.setItem('powerpilot.theme', t), theme);
     await live.route('**/api/v1/powerbi-live/status', (route) => route.fulfill({ json: liveStatus }));
     await live.route('**/api/v1/powerbi-live/analyze', (route) => route.fulfill({ json: liveAnalysis }));

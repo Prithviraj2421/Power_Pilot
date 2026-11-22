@@ -1,0 +1,45 @@
+{
+  "measuredWith": {
+    "gpu": "ANGLE (AMD, AMD Radeon(TM) Vega 8 Graphics (0x000015D8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "chrome": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+    "viewport": "1440x900",
+    "windowSeconds": 10,
+    "headed": true
+  },
+  "results": [
+    {
+      "scene": "landing 3D",
+      "frames": 569,
+      "medianFps": 57.5,
+      "p5Fps": 54.6,
+      "framesOver50ms": 0,
+      "seconds": 10
+    },
+    {
+      "scene": "pipeline theatre",
+      "frames": 566,
+      "medianFps": 57.1,
+      "p5Fps": 54.6,
+      "framesOver50ms": 0,
+      "seconds": 10
+    },
+    {
+      "scene": "data galaxy",
+      "frames": 569,
+      "medianFps": 57.5,
+      "p5Fps": 54.6,
+      "framesOver50ms": 0,
+      "seconds": 10
+    },
+    {
+      "scene": "proof wall",
+      "frames": 571,
+      "medianFps": 57.5,
+      "p5Fps": 54.6,
+      "framesOver50ms": 0,
+      "seconds": 10
+    }
+  ],
+  "skipped": [],
+  "pageErrors": []
+}
