@@ -17,9 +17,9 @@ Validity and value accuracy are checked by an independent DAX evaluator. Recover
 
 | system | datasets | validity (refs exist and executes) | value accuracy | hand-computed KPIs recovered |
 |---|---|---|---|---|
-| full | 25 | 100.0% | 100.0% | 32.9% |
-| no_kpi_verifier | 25 | 100.0% | 100.0% | 32.9% |
-| no_sensibility_gate | 25 | 99.2% | 99.2% | 23.7% |
+| full | 25 | 100.0% | 100.0% | 43.5% |
+| no_kpi_verifier | 25 | 100.0% | 100.0% | 43.5% |
+| no_sensibility_gate | 25 | 99.2% | 99.2% | 32.0% |
 | raw_llm | not run |  |  |  |
 
 ## Nonsense measures
@@ -39,12 +39,12 @@ Four synthetic tables (`eval/metrics/malformed.py`), each with one defect in the
 
 | system | table (one defect each) | KPIs emitted | valid on the export table | invalid | validity | value accuracy | KPIs the gate rejected |
 |---|---|---|---|---|---|---|---|
-| full | blank_profit | 3 | 3 | 0 | 100.0% | 66.7% | 0 |
-| no_kpi_verifier | blank_profit | 3 | 3 | 0 | 100.0% | 66.7% | 0 |
+| full | blank_profit | 2 | 2 | 0 | 100.0% | 100.0% | 2 |
+| no_kpi_verifier | blank_profit | 3 | 3 | 0 | 100.0% | 100.0% | 0 |
 | full | near_duplicate | 3 | 3 | 0 | 100.0% | 100.0% | 0 |
 | no_kpi_verifier | near_duplicate | 3 | 3 | 0 | 100.0% | 100.0% | 0 |
-| full | text_revenue | 2 | 1 | 1 | 50.0% | 50.0% | 0 |
-| no_kpi_verifier | text_revenue | 2 | 1 | 1 | 50.0% | 50.0% | 0 |
+| full | text_revenue | 2 | 2 | 0 | 100.0% | 100.0% | 0 |
+| no_kpi_verifier | text_revenue | 2 | 2 | 0 | 100.0% | 100.0% | 0 |
 | full | vanishing | 2 | 1 | 1 | 50.0% | 50.0% | 0 |
 | no_kpi_verifier | vanishing | 2 | 1 | 1 | 50.0% | 50.0% | 0 |
 
@@ -55,9 +55,9 @@ Four synthetic tables (`eval/metrics/malformed.py`), each with one defect in the
 | engine sees | KPIs | wrong measures written without the check | wrong measures written with the check | refused | refused although the engine agreed |
 |---|---|---|---|---|---|
 | control | 332 | 0 | 0 | 0 | 0 |
-| blank_as_zero | 332 | 0 | 0 | 0 | 0 |
-| stale_rows | 332 | 330 | 0 | 330 | 0 |
-| raw_upload | 332 | 52 | 0 | 52 | 0 |
+| blank_as_zero | 332 | 2 | 0 | 2 | 0 |
+| stale_rows | 332 | 327 | 0 | 327 | 0 |
+| raw_upload | 332 | 1 | 0 | 1 | 0 |
 
 ## Additivity classifier (both sides)
 
@@ -74,7 +74,7 @@ Every number in every sentence of every card (English, Hindi, Marathi; KPIs show
 
 | system | cards (KPI x language) | numbers checked | numbers nothing accounts for | cards with every number accounted for |
 |---|---|---|---|---|
-| full | 1026 | 6111 | 0 | 100.0% |
+| full | 1026 | 6189 | 0 | 100.0% |
 
 ## Insights on shuffled-column (null) data
 
@@ -109,9 +109,9 @@ Pooled over cells. A planted mistake is detected when its cell is reported NOT_R
 
 | system | runs | mean | median | max |
 |---|---|---|---|---|
-| pipeline:full | 25 | 2.60 | 1.74 | 12.53 |
-| pipeline:no_kpi_verifier | 25 | 2.54 | 1.66 | 12.41 |
-| pipeline:no_sensibility_gate | 25 | 1.53 | 0.60 | 11.93 |
-| reverse:full | 24 | 0.29 | 0.12 | 1.87 |
-| reverse:no_reverse_consistency | 24 | 0.30 | 0.12 | 1.95 |
-| reverse:no_reverse_gate | 24 | 0.27 | 0.09 | 1.92 |
+| pipeline:full | 25 | 3.51 | 2.02 | 17.09 |
+| pipeline:no_kpi_verifier | 25 | 3.42 | 1.86 | 16.63 |
+| pipeline:no_sensibility_gate | 25 | 2.05 | 0.77 | 16.40 |
+| reverse:full | 24 | 0.37 | 0.17 | 2.45 |
+| reverse:no_reverse_consistency | 24 | 0.40 | 0.17 | 2.70 |
+| reverse:no_reverse_gate | 24 | 0.33 | 0.14 | 2.26 |

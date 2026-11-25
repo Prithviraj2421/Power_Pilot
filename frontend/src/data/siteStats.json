@@ -23,7 +23,7 @@
       "value": 100.0,
       "unit": "percent",
       "label": "of explanation cards trace every number to a recorded fact",
-      "scope": "6,111 numbers in 1,026 cards (English, Hindi, Marathi)."
+      "scope": "6,189 numbers in 1,026 cards (English, Hindi, Marathi)."
     },
     {
       "id": "planted-mistakes",
@@ -50,7 +50,7 @@
     },
     {
       "id": "recovered-kpis",
-      "value": 32.9,
+      "value": 43.5,
       "unit": "percent",
       "label": "of hand-computed KPIs are recovered",
       "scope": "25 public datasets, compared with hand-written pandas."

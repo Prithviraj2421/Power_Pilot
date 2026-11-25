@@ -123,7 +123,7 @@ From the committed run (rates are means of per-dataset rates unless stated):
 | Column meaning, accuracy (`unknown` counts as a class) | 86.6% |
 | Domain accuracy (an honest `unknown` counts as wrong when the label is a domain) | 36.0% |
 | KPI validity and value accuracy, checked by an independent DAX evaluator | 100.0% / 100.0% |
-| Hand-computed KPIs recovered | 32.9% |
+| Hand-computed KPIs recovered | 43.5% |
 | Nonsense measures (SUM of a price, rate or id) among emitted KPIs, pooled | 16.3% with the sensibility gate, 57.3% without |
 | Reverse-engineering: correct cells reproduced; planted mistakes found (precision / recall) | 87.1%; 95.2% / 96.8% |
 
@@ -144,8 +144,9 @@ checklist and what it did not measure: [design-system/powerpilot/CHECKLIST.md](d
 ## Known limits
 
 - One table at a time: no multi-table KPIs, and no DirectQuery, composite or row-level-security models in the External Tool. Scanned PDFs are not read.
-- KPIs are computed on the *cleaned* data. Where cleaning fills or coerces values (text in a numeric column, blanks), the number can differ from what DAX
-  gives on the file as uploaded; the benchmark measures this (52 of 332 KPIs differ on the raw upload, in a simulated-engine check) and the live write-back check refuses such measures.
+- Totals, charts and decision figures are computed on the *analysed* table: your data as read (numbers, dates and categories parsed), with nothing filled in and
+  no row dropped, so they trace to your own values. Cells that cannot be read as numbers are left blank and reported. Statistics (correlations, trends) use a cleaned
+  copy that fills blanks and removes duplicates. In a simulated-engine check, 1 of 332 KPIs differs when the engine sees the file as uploaded.
 - The domain classifier says `unknown` rather than guess; on non-business data that is most of the time.
 - The 3D scenes were measured for frame rate on one integrated GPU only. Text-field borders are below the 3:1 non-text contrast guideline (recorded in the
   checklist, not fixed).

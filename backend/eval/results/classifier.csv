@@ -173,7 +173,7 @@ full,uci_metro_traffic,clouds_all,non_additive,additive,0.4,False
 full,uci_metro_traffic,traffic_volume,additive,additive,0.333,False
 full,uci_online_retail,Quantity,additive,additive,0.778,False
 full,uci_online_retail,UnitPrice,non_additive,non_additive,0.75,True
-full,uci_online_retail,CustomerID,identifier,identifier,0.75,True
+full,uci_online_retail,CustomerID,identifier,identifier,0.846,True
 full,uci_online_shoppers,Administrative,additive,additive,0.4,False
 full,uci_online_shoppers,Administrative_Duration,additive,additive,0.4,False
 full,uci_online_shoppers,Informational,additive,additive,0.4,False

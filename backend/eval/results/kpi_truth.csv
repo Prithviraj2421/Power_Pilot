@@ -17,33 +17,33 @@ no_sensibility_gate,golden_superstore,Profit margin,False,0.09576516609928616
 no_sensibility_gate,golden_superstore,Average order value,True,4597.15
 no_sensibility_gate,golden_superstore,Distinct customers,True,27.0
 no_sensibility_gate,golden_superstore,Total units sold,True,760.0
-full,synthetic_finance,Total revenue,False,9124729.279999997
+full,synthetic_finance,Total revenue,True,9124729.279999997
 full,synthetic_finance,Total expense,False,4694741.949999999
-full,synthetic_finance,Total profit,False,1751101.75
+full,synthetic_finance,Total profit,True,1751101.75
 full,synthetic_finance,Profit margin,False,0.19190725513776563
 full,synthetic_finance,Total budget,False,6805911.41
-no_kpi_verifier,synthetic_finance,Total revenue,False,9124729.279999997
+no_kpi_verifier,synthetic_finance,Total revenue,True,9124729.279999997
 no_kpi_verifier,synthetic_finance,Total expense,False,4694741.949999999
-no_kpi_verifier,synthetic_finance,Total profit,False,1751101.75
+no_kpi_verifier,synthetic_finance,Total profit,True,1751101.75
 no_kpi_verifier,synthetic_finance,Profit margin,False,0.19190725513776563
 no_kpi_verifier,synthetic_finance,Total budget,False,6805911.41
-no_sensibility_gate,synthetic_finance,Total revenue,False,9124729.279999997
+no_sensibility_gate,synthetic_finance,Total revenue,True,9124729.279999997
 no_sensibility_gate,synthetic_finance,Total expense,False,4694741.949999999
-no_sensibility_gate,synthetic_finance,Total profit,False,1751101.75
+no_sensibility_gate,synthetic_finance,Total profit,True,1751101.75
 no_sensibility_gate,synthetic_finance,Profit margin,False,0.19190725513776563
 no_sensibility_gate,synthetic_finance,Total budget,False,6805911.41
-full,synthetic_healthcare,Total treatment cost,False,1497142.9400000002
-full,synthetic_healthcare,Average length of stay,False,11.01639344262295
+full,synthetic_healthcare,Total treatment cost,True,1497142.9400000002
+full,synthetic_healthcare,Average length of stay,True,11.01639344262295
 full,synthetic_healthcare,Readmission rate,False,0.21311475409836064
 full,synthetic_healthcare,Patients,True,60.0
 full,synthetic_healthcare,Average age,False,51.0655737704918
-no_kpi_verifier,synthetic_healthcare,Total treatment cost,False,1497142.9400000002
-no_kpi_verifier,synthetic_healthcare,Average length of stay,False,11.01639344262295
+no_kpi_verifier,synthetic_healthcare,Total treatment cost,True,1497142.9400000002
+no_kpi_verifier,synthetic_healthcare,Average length of stay,True,11.01639344262295
 no_kpi_verifier,synthetic_healthcare,Readmission rate,False,0.21311475409836064
 no_kpi_verifier,synthetic_healthcare,Patients,True,60.0
 no_kpi_verifier,synthetic_healthcare,Average age,False,51.0655737704918
-no_sensibility_gate,synthetic_healthcare,Total treatment cost,False,1497142.9400000002
-no_sensibility_gate,synthetic_healthcare,Average length of stay,False,11.01639344262295
+no_sensibility_gate,synthetic_healthcare,Total treatment cost,True,1497142.9400000002
+no_sensibility_gate,synthetic_healthcare,Average length of stay,True,11.01639344262295
 no_sensibility_gate,synthetic_healthcare,Readmission rate,False,0.21311475409836064
 no_sensibility_gate,synthetic_healthcare,Patients,True,60.0
 no_sensibility_gate,synthetic_healthcare,Average age,False,51.0655737704918
@@ -51,46 +51,46 @@ full,synthetic_hr,Headcount,True,60.0
 full,synthetic_hr,Average salary,False,84481.82278688526
 full,synthetic_hr,Total bonus,False,613446.09
 full,synthetic_hr,Attrition rate,False,0.18032786885245902
-full,synthetic_hr,Average tenure (years),False,8.180327868852459
+full,synthetic_hr,Average tenure (years),True,8.180327868852459
 no_kpi_verifier,synthetic_hr,Headcount,True,60.0
 no_kpi_verifier,synthetic_hr,Average salary,False,84481.82278688526
 no_kpi_verifier,synthetic_hr,Total bonus,False,613446.09
 no_kpi_verifier,synthetic_hr,Attrition rate,False,0.18032786885245902
-no_kpi_verifier,synthetic_hr,Average tenure (years),False,8.180327868852459
+no_kpi_verifier,synthetic_hr,Average tenure (years),True,8.180327868852459
 no_sensibility_gate,synthetic_hr,Headcount,True,60.0
 no_sensibility_gate,synthetic_hr,Average salary,False,84481.82278688526
 no_sensibility_gate,synthetic_hr,Total bonus,False,613446.09
 no_sensibility_gate,synthetic_hr,Attrition rate,False,0.18032786885245902
-no_sensibility_gate,synthetic_hr,Average tenure (years),False,8.180327868852459
-full,synthetic_retail,Total sales,False,623960.3099999998
-full,synthetic_retail,Total profit,False,30748.84
+no_sensibility_gate,synthetic_hr,Average tenure (years),True,8.180327868852459
+full,synthetic_retail,Total sales,True,623960.3099999998
+full,synthetic_retail,Total profit,True,30748.84
 full,synthetic_retail,Profit margin,False,0.049280121679534404
-full,synthetic_retail,Average order value,False,10399.338499999996
-full,synthetic_retail,Total units sold,False,255.0
+full,synthetic_retail,Average order value,True,10399.338499999996
+full,synthetic_retail,Total units sold,True,255.0
 full,synthetic_retail,Distinct customers,True,21.0
-no_kpi_verifier,synthetic_retail,Total sales,False,623960.3099999998
-no_kpi_verifier,synthetic_retail,Total profit,False,30748.84
+no_kpi_verifier,synthetic_retail,Total sales,True,623960.3099999998
+no_kpi_verifier,synthetic_retail,Total profit,True,30748.84
 no_kpi_verifier,synthetic_retail,Profit margin,False,0.049280121679534404
-no_kpi_verifier,synthetic_retail,Average order value,False,10399.338499999996
-no_kpi_verifier,synthetic_retail,Total units sold,False,255.0
+no_kpi_verifier,synthetic_retail,Average order value,True,10399.338499999996
+no_kpi_verifier,synthetic_retail,Total units sold,True,255.0
 no_kpi_verifier,synthetic_retail,Distinct customers,True,21.0
-no_sensibility_gate,synthetic_retail,Total sales,False,623960.3099999998
-no_sensibility_gate,synthetic_retail,Total profit,False,30748.84
+no_sensibility_gate,synthetic_retail,Total sales,True,623960.3099999998
+no_sensibility_gate,synthetic_retail,Total profit,True,30748.84
 no_sensibility_gate,synthetic_retail,Profit margin,False,0.049280121679534404
-no_sensibility_gate,synthetic_retail,Average order value,False,10399.338499999996
-no_sensibility_gate,synthetic_retail,Total units sold,False,255.0
+no_sensibility_gate,synthetic_retail,Average order value,True,10399.338499999996
+no_sensibility_gate,synthetic_retail,Total units sold,True,255.0
 no_sensibility_gate,synthetic_retail,Distinct customers,True,21.0
-full,uci_absenteeism,Total absence hours,False,5124.0
+full,uci_absenteeism,Total absence hours,True,5124.0
 full,uci_absenteeism,Average absence hours,False,6.924324324324324
 full,uci_absenteeism,Employees,False,36.0
-full,uci_absenteeism,Average age,False,36.45
+full,uci_absenteeism,Average age,True,36.45
 full,uci_absenteeism,Average service time,False,12.554054054054054
-no_kpi_verifier,uci_absenteeism,Total absence hours,False,5124.0
+no_kpi_verifier,uci_absenteeism,Total absence hours,True,5124.0
 no_kpi_verifier,uci_absenteeism,Average absence hours,False,6.924324324324324
 no_kpi_verifier,uci_absenteeism,Employees,False,36.0
-no_kpi_verifier,uci_absenteeism,Average age,False,36.45
+no_kpi_verifier,uci_absenteeism,Average age,True,36.45
 no_kpi_verifier,uci_absenteeism,Average service time,False,12.554054054054054
-no_sensibility_gate,uci_absenteeism,Total absence hours,False,5124.0
+no_sensibility_gate,uci_absenteeism,Total absence hours,True,5124.0
 no_sensibility_gate,uci_absenteeism,Average absence hours,False,6.924324324324324
 no_sensibility_gate,uci_absenteeism,Employees,False,36.0
 no_sensibility_gate,uci_absenteeism,Average age,False,36.45
@@ -235,13 +235,13 @@ full,uci_online_retail,Line items,False,20000.0
 full,uci_online_retail,Distinct customers,False,3066.0
 full,uci_online_retail,Distinct invoices,False,9369.0
 full,uci_online_retail,Gross revenue (Quantity x UnitPrice),False,178596.92200000002
-full,uci_online_retail,Average unit price,False,4.545210099999999
+full,uci_online_retail,Average unit price,True,4.545210099999999
 no_kpi_verifier,uci_online_retail,Total units sold,True,106835.0
 no_kpi_verifier,uci_online_retail,Line items,False,20000.0
 no_kpi_verifier,uci_online_retail,Distinct customers,False,3066.0
 no_kpi_verifier,uci_online_retail,Distinct invoices,False,9369.0
 no_kpi_verifier,uci_online_retail,Gross revenue (Quantity x UnitPrice),False,178596.92200000002
-no_kpi_verifier,uci_online_retail,Average unit price,False,4.545210099999999
+no_kpi_verifier,uci_online_retail,Average unit price,True,4.545210099999999
 no_sensibility_gate,uci_online_retail,Total units sold,True,106835.0
 no_sensibility_gate,uci_online_retail,Line items,False,20000.0
 no_sensibility_gate,uci_online_retail,Distinct customers,False,3066.0
@@ -250,17 +250,17 @@ no_sensibility_gate,uci_online_retail,Gross revenue (Quantity x UnitPrice),False
 no_sensibility_gate,uci_online_retail,Average unit price,False,4.545210099999999
 full,uci_online_shoppers,Purchase rate,False,0.15474452554744525
 full,uci_online_shoppers,Average product-related duration,False,1194.7462199688268
-full,uci_online_shoppers,Total product-related pages,False,391249.0
-full,uci_online_shoppers,Average bounce rate,False,0.02219138047072182
+full,uci_online_shoppers,Total product-related pages,True,391249.0
+full,uci_online_shoppers,Average bounce rate,True,0.02219138047072182
 full,uci_online_shoppers,Weekend share of sessions,False,0.23260340632603407
 no_kpi_verifier,uci_online_shoppers,Purchase rate,False,0.15474452554744525
 no_kpi_verifier,uci_online_shoppers,Average product-related duration,False,1194.7462199688268
-no_kpi_verifier,uci_online_shoppers,Total product-related pages,False,391249.0
-no_kpi_verifier,uci_online_shoppers,Average bounce rate,False,0.02219138047072182
+no_kpi_verifier,uci_online_shoppers,Total product-related pages,True,391249.0
+no_kpi_verifier,uci_online_shoppers,Average bounce rate,True,0.02219138047072182
 no_kpi_verifier,uci_online_shoppers,Weekend share of sessions,False,0.23260340632603407
 no_sensibility_gate,uci_online_shoppers,Purchase rate,False,0.15474452554744525
 no_sensibility_gate,uci_online_shoppers,Average product-related duration,False,1194.7462199688268
-no_sensibility_gate,uci_online_shoppers,Total product-related pages,False,391249.0
+no_sensibility_gate,uci_online_shoppers,Total product-related pages,True,391249.0
 no_sensibility_gate,uci_online_shoppers,Average bounce rate,False,0.02219138047072182
 no_sensibility_gate,uci_online_shoppers,Weekend share of sessions,False,0.23260340632603407
 full,uci_power_tetouan,Total zone 1 consumption,True,647099423.61241

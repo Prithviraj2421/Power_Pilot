@@ -357,33 +357,33 @@ uci_diabetes_hospitals,no_sensibility_gate,Total Number Outpatient,SUM('uci_diab
 uci_diabetes_hospitals,no_sensibility_gate,Total Number Emergency,SUM('uci_diabetes_hospitals'[number_emergency]),False,
 uci_diabetes_hospitals,no_sensibility_gate,Total Number Inpatient,SUM('uci_diabetes_hospitals'[number_inpatient]),False,
 uci_garment_employees,full,Total Smv,SUM('uci_garment_employees'[smv]),True,smv
-uci_garment_employees,full,Total Wip,SUM('uci_garment_employees'[wip]),False,
 uci_garment_employees,full,Total Incentive,SUM('uci_garment_employees'[incentive]),False,
 uci_garment_employees,full,Total Idle Time,SUM('uci_garment_employees'[idle_time]),False,
 uci_garment_employees,full,Average Idle Men,AVERAGE('uci_garment_employees'[idle_men]),False,
 uci_garment_employees,full,Average No Of Style Change,AVERAGE('uci_garment_employees'[no_of_style_change]),False,
+uci_garment_employees,full,Total Wip,SUM('uci_garment_employees'[wip]),False,
 uci_garment_employees,full,Average Team,AVERAGE('uci_garment_employees'[team]),False,
 uci_garment_employees,full,Average Targeted Productivity,AVERAGE('uci_garment_employees'[targeted_productivity]),False,
 uci_garment_employees,full,Total Over Time,SUM('uci_garment_employees'[over_time]),False,
 uci_garment_employees,full,Total No Of Workers,SUM('uci_garment_employees'[no_of_workers]),True,no_of_workers
 uci_garment_employees,full,Total Actual Productivity,SUM('uci_garment_employees'[actual_productivity]),True,actual_productivity
 uci_garment_employees,no_kpi_verifier,Total Smv,SUM('uci_garment_employees'[smv]),True,smv
-uci_garment_employees,no_kpi_verifier,Total Wip,SUM('uci_garment_employees'[wip]),False,
 uci_garment_employees,no_kpi_verifier,Total Incentive,SUM('uci_garment_employees'[incentive]),False,
 uci_garment_employees,no_kpi_verifier,Total Idle Time,SUM('uci_garment_employees'[idle_time]),False,
 uci_garment_employees,no_kpi_verifier,Average Idle Men,AVERAGE('uci_garment_employees'[idle_men]),False,
 uci_garment_employees,no_kpi_verifier,Average No Of Style Change,AVERAGE('uci_garment_employees'[no_of_style_change]),False,
+uci_garment_employees,no_kpi_verifier,Total Wip,SUM('uci_garment_employees'[wip]),False,
 uci_garment_employees,no_kpi_verifier,Average Team,AVERAGE('uci_garment_employees'[team]),False,
 uci_garment_employees,no_kpi_verifier,Average Targeted Productivity,AVERAGE('uci_garment_employees'[targeted_productivity]),False,
 uci_garment_employees,no_kpi_verifier,Total Over Time,SUM('uci_garment_employees'[over_time]),False,
 uci_garment_employees,no_kpi_verifier,Total No Of Workers,SUM('uci_garment_employees'[no_of_workers]),True,no_of_workers
 uci_garment_employees,no_kpi_verifier,Total Actual Productivity,SUM('uci_garment_employees'[actual_productivity]),True,actual_productivity
 uci_garment_employees,no_sensibility_gate,Total Team,SUM('uci_garment_employees'[team]),True,team
-uci_garment_employees,no_sensibility_gate,Total Wip,SUM('uci_garment_employees'[wip]),False,
 uci_garment_employees,no_sensibility_gate,Total Incentive,SUM('uci_garment_employees'[incentive]),False,
 uci_garment_employees,no_sensibility_gate,Total Idle Time,SUM('uci_garment_employees'[idle_time]),False,
 uci_garment_employees,no_sensibility_gate,Total Idle Men,SUM('uci_garment_employees'[idle_men]),False,
 uci_garment_employees,no_sensibility_gate,Total No Of Style Change,SUM('uci_garment_employees'[no_of_style_change]),False,
+uci_garment_employees,no_sensibility_gate,Total Wip,SUM('uci_garment_employees'[wip]),False,
 uci_garment_employees,no_sensibility_gate,Total Targeted Productivity,SUM('uci_garment_employees'[targeted_productivity]),True,targeted_productivity
 uci_garment_employees,no_sensibility_gate,Total Smv,SUM('uci_garment_employees'[smv]),True,smv
 uci_garment_employees,no_sensibility_gate,Total Over Time,SUM('uci_garment_employees'[over_time]),False,
@@ -454,9 +454,9 @@ uci_heart_disease,full,Average Restecg,AVERAGE('uci_heart_disease'[restecg]),Fal
 uci_heart_disease,full,Total Thalach,SUM('uci_heart_disease'[thalach]),True,thalach
 uci_heart_disease,full,Total Oldpeak,SUM('uci_heart_disease'[oldpeak]),True,oldpeak
 uci_heart_disease,full,Average Slope,AVERAGE('uci_heart_disease'[slope]),False,
-uci_heart_disease,full,Average Ca,AVERAGE('uci_heart_disease'[ca]),False,
-uci_heart_disease,full,Average Thal,AVERAGE('uci_heart_disease'[thal]),False,
 uci_heart_disease,full,Total Num,SUM('uci_heart_disease'[num]),True,num
+uci_heart_disease,full,Average Thal,AVERAGE('uci_heart_disease'[thal]),False,
+uci_heart_disease,full,Average Ca,AVERAGE('uci_heart_disease'[ca]),False,
 uci_heart_disease,no_kpi_verifier,Average Age,AVERAGE('uci_heart_disease'[age]),False,
 uci_heart_disease,no_kpi_verifier,Average Cp,AVERAGE('uci_heart_disease'[cp]),False,
 uci_heart_disease,no_kpi_verifier,Total Trestbps,SUM('uci_heart_disease'[trestbps]),True,trestbps
@@ -465,9 +465,9 @@ uci_heart_disease,no_kpi_verifier,Average Restecg,AVERAGE('uci_heart_disease'[re
 uci_heart_disease,no_kpi_verifier,Total Thalach,SUM('uci_heart_disease'[thalach]),True,thalach
 uci_heart_disease,no_kpi_verifier,Total Oldpeak,SUM('uci_heart_disease'[oldpeak]),True,oldpeak
 uci_heart_disease,no_kpi_verifier,Average Slope,AVERAGE('uci_heart_disease'[slope]),False,
-uci_heart_disease,no_kpi_verifier,Average Ca,AVERAGE('uci_heart_disease'[ca]),False,
-uci_heart_disease,no_kpi_verifier,Average Thal,AVERAGE('uci_heart_disease'[thal]),False,
 uci_heart_disease,no_kpi_verifier,Total Num,SUM('uci_heart_disease'[num]),True,num
+uci_heart_disease,no_kpi_verifier,Average Thal,AVERAGE('uci_heart_disease'[thal]),False,
+uci_heart_disease,no_kpi_verifier,Average Ca,AVERAGE('uci_heart_disease'[ca]),False,
 uci_heart_disease,no_sensibility_gate,Total Age,SUM('uci_heart_disease'[age]),True,age
 uci_heart_disease,no_sensibility_gate,Total Cp,SUM('uci_heart_disease'[cp]),True,cp
 uci_heart_disease,no_sensibility_gate,Total Trestbps,SUM('uci_heart_disease'[trestbps]),True,trestbps
@@ -476,9 +476,9 @@ uci_heart_disease,no_sensibility_gate,Total Restecg,SUM('uci_heart_disease'[rest
 uci_heart_disease,no_sensibility_gate,Total Thalach,SUM('uci_heart_disease'[thalach]),True,thalach
 uci_heart_disease,no_sensibility_gate,Total Oldpeak,SUM('uci_heart_disease'[oldpeak]),True,oldpeak
 uci_heart_disease,no_sensibility_gate,Total Slope,SUM('uci_heart_disease'[slope]),True,slope
-uci_heart_disease,no_sensibility_gate,Total Ca,SUM('uci_heart_disease'[ca]),True,ca
-uci_heart_disease,no_sensibility_gate,Total Thal,SUM('uci_heart_disease'[thal]),True,thal
 uci_heart_disease,no_sensibility_gate,Total Num,SUM('uci_heart_disease'[num]),True,num
+uci_heart_disease,no_sensibility_gate,Total Thal,SUM('uci_heart_disease'[thal]),True,thal
+uci_heart_disease,no_sensibility_gate,Total Ca,SUM('uci_heart_disease'[ca]),True,ca
 uci_heart_failure,full,Average Age,AVERAGE('uci_heart_failure'[age]),False,
 uci_heart_failure,full,Total Creatinine Phosphokinase,SUM('uci_heart_failure'[creatinine_phosphokinase]),True,creatinine_phosphokinase
 uci_heart_failure,full,Total Ejection Fraction,SUM('uci_heart_failure'[ejection_fraction]),True,ejection_fraction
@@ -501,15 +501,15 @@ uci_heart_failure,no_sensibility_gate,Total Serum Creatinine,SUM('uci_heart_fail
 uci_heart_failure,no_sensibility_gate,Total Serum Sodium,SUM('uci_heart_failure'[serum_sodium]),True,serum_sodium
 uci_heart_failure,no_sensibility_gate,Total Time,SUM('uci_heart_failure'[time]),False,
 uci_metro_traffic,full,Total Rain 1H,SUM('uci_metro_traffic'[rain_1h]),False,
-uci_metro_traffic,full,Average Temp,AVERAGE('uci_metro_traffic'[temp]),False,
 uci_metro_traffic,full,Average Snow 1H,AVERAGE('uci_metro_traffic'[snow_1h]),False,
 uci_metro_traffic,full,Total Clouds All,SUM('uci_metro_traffic'[clouds_all]),True,clouds_all
 uci_metro_traffic,full,Total Traffic Volume,SUM('uci_metro_traffic'[traffic_volume]),False,
+uci_metro_traffic,full,Average Temp,AVERAGE('uci_metro_traffic'[temp]),False,
 uci_metro_traffic,no_kpi_verifier,Total Rain 1H,SUM('uci_metro_traffic'[rain_1h]),False,
-uci_metro_traffic,no_kpi_verifier,Average Temp,AVERAGE('uci_metro_traffic'[temp]),False,
 uci_metro_traffic,no_kpi_verifier,Average Snow 1H,AVERAGE('uci_metro_traffic'[snow_1h]),False,
 uci_metro_traffic,no_kpi_verifier,Total Clouds All,SUM('uci_metro_traffic'[clouds_all]),True,clouds_all
 uci_metro_traffic,no_kpi_verifier,Total Traffic Volume,SUM('uci_metro_traffic'[traffic_volume]),False,
+uci_metro_traffic,no_kpi_verifier,Average Temp,AVERAGE('uci_metro_traffic'[temp]),False,
 uci_metro_traffic,no_sensibility_gate,Total Temp,SUM('uci_metro_traffic'[temp]),True,temp
 uci_metro_traffic,no_sensibility_gate,Total Rain 1H,SUM('uci_metro_traffic'[rain_1h]),False,
 uci_metro_traffic,no_sensibility_gate,Total Snow 1H,SUM('uci_metro_traffic'[snow_1h]),False,

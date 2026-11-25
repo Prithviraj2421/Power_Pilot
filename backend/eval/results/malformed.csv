@@ -1,8 +1,8 @@
 system,table,rejected,emitted,valid,invalid,validity_rate,value_accuracy
-full,text_revenue,0,2,1,1,0.5,0.5
-no_kpi_verifier,text_revenue,0,2,1,1,0.5,0.5
-full,blank_profit,0,3,3,0,1.0,0.6666666666666666
-no_kpi_verifier,blank_profit,0,3,3,0,1.0,0.6666666666666666
+full,text_revenue,0,2,2,0,1.0,1.0
+no_kpi_verifier,text_revenue,0,2,2,0,1.0,1.0
+full,blank_profit,2,2,2,0,1.0,1.0
+no_kpi_verifier,blank_profit,0,3,3,0,1.0,1.0
 full,near_duplicate,0,3,3,0,1.0,1.0
 no_kpi_verifier,near_duplicate,0,3,3,0,1.0,1.0
 full,vanishing,0,2,1,1,0.5,0.5

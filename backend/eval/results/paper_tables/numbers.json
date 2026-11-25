@@ -3,7 +3,7 @@
   "column_accuracy_mean_of_datasets": 0.8660927112957899,
   "f1_labelled_mean_of_datasets": 0.6319786500458769,
   "domain_accuracy_mean_of_datasets": 0.36,
-  "hand_kpi_recovery_mean_of_datasets": 0.3293333333333333,
+  "hand_kpi_recovery_mean_of_datasets": 0.4346666666666667,
   "classifier_25_datasets": {
     "non-additive": {
       "columns": 190,
@@ -55,30 +55,30 @@
       "table": "text_revenue",
       "rejected": 0,
       "emitted": 2,
-      "valid": 1,
-      "invalid": 1,
-      "validity_rate": 0.5,
-      "value_accuracy": 0.5
+      "valid": 2,
+      "invalid": 0,
+      "validity_rate": 1.0,
+      "value_accuracy": 1.0
     },
     {
       "system": "no_kpi_verifier",
       "table": "text_revenue",
       "rejected": 0,
       "emitted": 2,
-      "valid": 1,
-      "invalid": 1,
-      "validity_rate": 0.5,
-      "value_accuracy": 0.5
+      "valid": 2,
+      "invalid": 0,
+      "validity_rate": 1.0,
+      "value_accuracy": 1.0
     },
     {
       "system": "full",
       "table": "blank_profit",
-      "rejected": 0,
-      "emitted": 3,
-      "valid": 3,
+      "rejected": 2,
+      "emitted": 2,
+      "valid": 2,
       "invalid": 0,
       "validity_rate": 1.0,
-      "value_accuracy": 0.6666666666666666
+      "value_accuracy": 1.0
     },
     {
       "system": "no_kpi_verifier",
@@ -88,7 +88,7 @@
       "valid": 3,
       "invalid": 0,
       "validity_rate": 1.0,
-      "value_accuracy": 0.6666666666666666
+      "value_accuracy": 1.0
     },
     {
       "system": "full",
