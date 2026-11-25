@@ -46,6 +46,22 @@ def test_cors_origins_accept_a_comma_separated_string() -> None:
     assert settings.cors_allow_origins == ["https://a.example", "https://b.example"]
 
 
+@pytest.mark.parametrize(
+    ("value", "expected"),
+    [
+        ("https://app.vercel.app", ["https://app.vercel.app"]),
+        ("https://a.example, https://b.example", ["https://a.example", "https://b.example"]),
+        ('["https://a.example","https://b.example"]', ["https://a.example", "https://b.example"]),
+    ],
+)
+def test_cors_origins_from_the_environment_variable(monkeypatch: pytest.MonkeyPatch, value: str, expected: list[str]) -> None:
+    # The constructor tests above never touch the environment source, which tried to read the value as JSON and crashed startup on a plain
+    # origin or a comma list: exactly what .env.example, docker-compose.yml and every hosting dashboard set.
+    monkeypatch.setenv("POWERPILOT_CORS_ALLOW_ORIGINS", value)
+
+    assert Settings(_env_file=None).cors_allow_origins == expected
+
+
 def test_cors_origins_accept_a_json_array_string() -> None:
     settings = Settings(cors_allow_origins='["https://a.example","https://b.example"]')
 

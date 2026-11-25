@@ -13,9 +13,10 @@ from __future__ import annotations
 import json
 from functools import lru_cache
 from pathlib import Path
+from typing import Annotated
 
 from pydantic import Field, field_validator, model_validator
-from pydantic_settings import BaseSettings, SettingsConfigDict
+from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
 BACKEND_ROOT = Path(__file__).resolve().parents[2]
 
@@ -39,7 +40,8 @@ class Settings(BaseSettings):
     # --- CORS -----------------------------------------------------------------
     # An explicit origin list. A wildcard "*" combined with allow_credentials=True
     # is rejected by every browser, so credentialed requests need real origins.
-    cors_allow_origins: list[str] = Field(
+    # NoDecode: the environment source must hand the raw string to `_split_origins`, not try to read it as JSON first (that crashed on a plain origin or a comma list).
+    cors_allow_origins: Annotated[list[str], NoDecode] = Field(
         default_factory=lambda: [
             "http://localhost:3000",
             "http://127.0.0.1:3000",
