@@ -206,6 +206,30 @@ export const ExportCenterView: React.FC = () => {
             </Button>
           </Card>
 
+          {/* Analysed dataset: the table the app's numbers were computed on, for Power BI */}
+          <Card hoverable className="p-5 flex flex-col justify-between">
+            <div>
+              <div className="flex items-center justify-between mb-3">
+                <div className="flex items-center gap-2 text-primary">
+                  <FileSpreadsheet className="w-5 h-5" />
+                  <h4 className="font-bold text-fg">Analysed Dataset (.csv)</h4>
+                </div>
+                <Badge variant="success">FOR POWER BI</Badge>
+              </div>
+              <p className="text-xs text-fg-2 mb-4">
+                Your data as read, with nothing filled in and no row dropped: the table every KPI, chart and decision number was computed on. Load this file into Power
+                BI and the exported DAX gives the same numbers.
+              </p>
+            </div>
+            <Button
+              isLoading={loadingExport === 'analysed'}
+              onClick={() => handleExport('analysed', () => ExportService.exportAnalysedData(datasetId!, datasetName), 'Analysed CSV')}
+              leftIcon={<Download className="w-4 h-4" />}
+            >
+              Export CSV
+            </Button>
+          </Card>
+
           {/* Cleaned Dataset Excel */}
           <Card hoverable className="p-5 flex flex-col justify-between">
             <div>
@@ -217,7 +241,7 @@ export const ExportCenterView: React.FC = () => {
                 <Badge variant="success">EXCEL</Badge>
               </div>
               <p className="text-xs text-fg-2 mb-4">
-                Cleaned dataset produced by Stage 1 DQPE with an embedded Audit Metadata sheet.
+                The cleaned dataset (blanks filled, duplicate rows removed; used for statistics) with an embedded Audit Metadata sheet. Not the table the totals use.
               </p>
             </div>
             <Button

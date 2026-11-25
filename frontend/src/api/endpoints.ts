@@ -34,6 +34,7 @@ export const API_ENDPOINTS = {
     EMAIL_STATUS: '/api/v1/export-center/email/status',
     EMAIL: (datasetId: string) => `/api/v1/export-center/${datasetId}/email`,
     CLEANED_DATA: (datasetId: string) => `/api/v1/export-center/${datasetId}/cleaned-data`,
+    ANALYSED_DATA: (datasetId: string) => `/api/v1/export-center/${datasetId}/analysed-data`,
     PDF: (datasetId: string) => `/api/v1/export-center/${datasetId}/pdf`,
     DOCX: (datasetId: string) => `/api/v1/export-center/${datasetId}/docx`,
     HTML: (datasetId: string) => `/api/v1/export-center/${datasetId}/html`,

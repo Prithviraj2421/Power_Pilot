@@ -45,6 +45,20 @@ class EnterpriseExportCenter:
         return content
 
     @staticmethod
+    def export_analysed_data(
+        df: pd.DataFrame,
+        result: MasterIntelligenceResult,
+        dataset_id: Optional[str] = None,
+    ) -> bytes:
+        """Export the analysed table as CSV: the data as read, nothing filled in and no row dropped.
+
+        This is the table every KPI, chart and decision number was computed on, so loading it into Power BI gives the same numbers.
+        """
+        return EnterpriseExportCenter._build_and_record(
+            lambda: df.to_csv(index=False).encode("utf-8"), result, ExportFormat.ANALYSED_CSV, dataset_id
+        )
+
+    @staticmethod
     def export_cleaned_data(
         df: pd.DataFrame,
         result: MasterIntelligenceResult,

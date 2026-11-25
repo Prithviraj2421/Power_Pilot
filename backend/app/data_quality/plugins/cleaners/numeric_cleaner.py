@@ -3,6 +3,23 @@ import pandas as pd
 from app.models.data_quality_models import AuditTrailEntry
 
 
+def _unreadable(column: str, original: pd.Series, parsed: pd.Series) -> list[AuditTrailEntry]:
+    """Cells that held something but did not parse as a number. They are left blank, never replaced by a made-up value, so say how many."""
+    lost = original.notna() & parsed.isna()
+    count = int(lost.sum())
+    if count == 0:
+        return []
+    return [
+        AuditTrailEntry(
+            column_name=column,
+            action_type="LEFT_BLANK_UNREADABLE",
+            before_sample=f"'{original[lost].iloc[0]}'",
+            after_sample="left blank (not counted in totals)",
+            rows_affected=count,
+        )
+    ]
+
+
 class NumericCleaner:
     """
     Parses currency strings ($), percentage strings (%), and removes commas from numeric text.
@@ -27,6 +44,7 @@ class NumericCleaner:
                     if parsed_numeric.notna().sum() > 0:
                         rows_changed = parsed_numeric.notna().sum()
                         cleaned_df[col] = parsed_numeric
+                        audit_trail.extend(_unreadable(col, series, parsed_numeric))
                         audit_trail.append(
                             AuditTrailEntry(
                                 column_name=col,
@@ -45,6 +63,7 @@ class NumericCleaner:
                     if parsed_pct.notna().sum() > 0:
                         rows_changed = parsed_pct.notna().sum()
                         cleaned_df[col] = parsed_pct
+                        audit_trail.extend(_unreadable(col, series, parsed_pct))
                         audit_trail.append(
                             AuditTrailEntry(
                                 column_name=col,
@@ -63,6 +82,7 @@ class NumericCleaner:
                     if parsed_num.notna().sum() > 0:
                         rows_changed = parsed_num.notna().sum()
                         cleaned_df[col] = parsed_num
+                        audit_trail.extend(_unreadable(col, series, parsed_num))
                         audit_trail.append(
                             AuditTrailEntry(
                                 column_name=col,

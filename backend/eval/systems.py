@@ -104,6 +104,7 @@ class PipelineRun:
     cleaned: Optional[pd.DataFrame]
     seconds: float
     error: Optional[str] = None
+    analysed: Optional[pd.DataFrame] = None  # the data as read (nothing filled or dropped): what the KPIs were computed on
 
 
 def run_pipeline(df: pd.DataFrame, name: str, variant: str = "full", **options: Any) -> PipelineRun:
@@ -111,6 +112,6 @@ def run_pipeline(df: pd.DataFrame, name: str, variant: str = "full", **options: 
     try:
         with ablation(variant):
             execution = PowerPilotIntelligencePipeline().execute(df.copy(), dataset_name=name, **options)
-        return PipelineRun(execution.result, execution.cleaned_dataframe, time.perf_counter() - started)
+        return PipelineRun(execution.result, execution.cleaned_dataframe, time.perf_counter() - started, analysed=execution.analysed_dataframe)
     except Exception as exc:  # a crash is a result, not a reason to stop the benchmark
         return PipelineRun(None, None, time.perf_counter() - started, f"{type(exc).__name__}: {exc}")

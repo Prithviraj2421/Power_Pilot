@@ -186,7 +186,7 @@ class DatasetStore:
         source_file_format: str = "csv",
         source_sheet: Optional[str] = None,
         powerbi_table: Optional[str] = None,
-        verify_on: str = "cleaned",
+        verify_on: str = "analysed",
     ) -> DatasetRecord:
         """Register a dataset, writing its source bytes and metadata row."""
         dataset_id = dataset_id or uuid.uuid4().hex

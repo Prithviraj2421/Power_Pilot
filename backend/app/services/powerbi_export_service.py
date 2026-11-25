@@ -53,7 +53,7 @@ class PowerBIExportService:
             lines.append(f"// Priority: {kpi.priority.value if hasattr(kpi.priority, 'value') else str(kpi.priority)}")
             lines.append(f"// Confidence: {(kpi.confidence * 100):.0f}%")
             if kpi.computed_value is not None:
-                lines.append(f"// Verified value: {_number(kpi.computed_value)} (computed on the cleaned dataset)")
+                lines.append(f"// Verified value: {_number(kpi.computed_value)} (computed on the analysed dataset)")
             if kpi.target_threshold:
                 lines.append(f"// Baseline: {kpi.target_threshold}")
             if kpi.business_impact:
@@ -211,7 +211,7 @@ class PowerBIExportService:
         The default path is a visible placeholder to edit, never a real user's folder.
         """
         stem = _STEM.sub("", dataset_profile.dataset_name)
-        path = file_path or f"C:\\path\\to\\Cleaned_{stem}.csv"
+        path = file_path or f"C:\\path\\to\\Analysed_{stem}.csv"
 
         casts = []
         typed_columns = []
@@ -248,7 +248,7 @@ class PowerBIExportService:
 
         header = (
             "// PowerPilot Generated Power Query (M) Script\n"
-            "// 1. In PowerPilot's Export Center, download the Cleaned Dataset (CSV).\n"
+            "// 1. In PowerPilot's Export Center, download the Analysed Dataset (CSV): your data as read, the table every number was computed on.\n"
             "// 2. Set FilePath below to where you saved it.\n"
             f"// 3. Name this query {powerbi_table_name(dataset_profile.dataset_name)} so the exported DAX measures resolve.\n"
         )

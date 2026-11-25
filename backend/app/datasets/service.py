@@ -64,6 +64,13 @@ class DatasetAnalysis:
     record: DatasetRecord
     result: MasterIntelligenceResult
     cleaned_dataframe: pd.DataFrame
+    # The data as read (nothing filled in, no row dropped): the table KPIs, chart series and the Power BI export are computed on.
+    analysed_dataframe: Optional[pd.DataFrame] = None
+
+    @property
+    def numbers_frame(self) -> pd.DataFrame:
+        """The table a displayed number is computed on (the cleaned one for an analysis cached before the analysed table existed)."""
+        return self.analysed_dataframe if self.analysed_dataframe is not None else self.cleaned_dataframe
 
     @property
     def dataset_id(self) -> str:
@@ -205,6 +212,7 @@ class DatasetService:
             record=record,
             result=result,
             cleaned_dataframe=execution.cleaned_dataframe,
+            analysed_dataframe=execution.analysed_dataframe,
         )
 
     def register_dataframe(
@@ -266,6 +274,7 @@ class DatasetService:
             record=record,
             result=execution.result,
             cleaned_dataframe=execution.cleaned_dataframe,
+            analysed_dataframe=execution.analysed_dataframe,
         )
 
     # -- retrieval ----------------------------------------------------------
@@ -290,6 +299,7 @@ class DatasetService:
             record=record,
             result=execution.result,
             cleaned_dataframe=execution.cleaned_dataframe,
+            analysed_dataframe=execution.analysed_dataframe,
         )
 
     def _recompute(
@@ -297,7 +307,7 @@ class DatasetService:
         record: DatasetRecord,
         *,
         on_stage: Optional[Callback] = None,
-        reuse_cleaning: Optional[tuple[Any, Any, pd.DataFrame]] = None,
+        reuse_cleaning: Optional[tuple[Any, ...]] = None,
     ) -> PipelineExecution:
         """Re-run the pipeline from the stored CSV after a cache miss (or a confirmation)."""
         payload = self._store.read_source(record.dataset_id)
@@ -316,7 +326,8 @@ class DatasetService:
             df,
             dataset_name=record.filename,
             powerbi_table=record.powerbi_table,
-            verify_on=record.verify_on,
+            # uploads are verified on the analysed table; "cleaned" is what older records were stamped with by default
+            verify_on="source" if record.verify_on == "source" else "analysed",
             column_overrides=record.column_overrides,
             domain_override=record.domain_override,
             kpi_fixes=record.kpi_fixes,
@@ -358,12 +369,12 @@ class DatasetService:
         if on_stage is None and not keep_cleaning:
             return self.get_analysis(dataset_id)
 
-        reuse = (analysis.result.quality_report, analysis.result.preparation_report, analysis.cleaned_dataframe) if keep_cleaning else None
+        reuse = (analysis.result.quality_report, analysis.result.preparation_report, analysis.cleaned_dataframe, analysis.analysed_dataframe) if keep_cleaning else None
         updated = self.get_record(dataset_id)
         execution = self._recompute(updated, on_stage=on_stage, reuse_cleaning=reuse)
         self._cache.put(dataset_id, execution)
         self._store.touch(dataset_id)
-        return DatasetAnalysis(record=updated, result=execution.result, cleaned_dataframe=execution.cleaned_dataframe)
+        return DatasetAnalysis(record=updated, result=execution.result, cleaned_dataframe=execution.cleaned_dataframe, analysed_dataframe=execution.analysed_dataframe)
 
     def set_feedback(self, dataset_id: str, feedback: dict) -> DatasetAnalysis:
         """Store what a person said about KPIs and re-run the analysis with it (the cached one is dropped)."""
@@ -380,10 +391,10 @@ class DatasetService:
         self._store.set_feedback(dataset_id, feedback)
 
     def kpi_frame(self, analysis: DatasetAnalysis) -> pd.DataFrame:
-        """The frame the analysis verified its KPIs against: the data as read for a live model, else the cleaned data."""
+        """The frame the analysis verified its KPIs against: the data as read for a live model, else the analysed table (parsed, nothing filled or dropped)."""
         if analysis.record.verify_on == "source":
             return self.get_source_dataframe(analysis.dataset_id)
-        return analysis.cleaned_dataframe
+        return analysis.numbers_frame
 
     def get_source_dataframe(self, dataset_id: str) -> pd.DataFrame:
         """The original uploaded data, exactly as submitted, before any cleaning."""

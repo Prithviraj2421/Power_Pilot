@@ -84,6 +84,11 @@ export class ExportService {
     return datasetName.replace(/\.csv$/i, '');
   }
 
+  /** The table every number in the app was computed on (your data as read, nothing filled in or dropped): the one to load into Power BI. */
+  public static async exportAnalysedData(datasetId: string, datasetName: string): Promise<void> {
+    await this.downloadFrom(API_ENDPOINTS.EXPORT_CENTER.ANALYSED_DATA(datasetId), `Analysed_${this.stem(datasetName)}.csv`, {});
+  }
+
   public static async exportCleanedData(
     datasetId: string,
     datasetName: string,

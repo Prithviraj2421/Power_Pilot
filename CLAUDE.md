@@ -5,8 +5,8 @@ Backend: Python 3.12 / FastAPI / pandas. Frontend: React 19 / TypeScript / Vite.
 
 ## Pipeline
 `backend/app/pipeline/intelligence_pipeline.py` -> `PowerPilotIntelligencePipeline.execute()` runs 11 engines, then
-assembles the result (the docstring says "12 stages"; the 12th is the assembly). Later stages see only the cleaned frame.
-1. DQPE: assess quality, then clean (`app/data_quality/`)
+assembles the result (the docstring says "12 stages"; the 12th is the assembly). Stages 2-4 and 6-10 (types, meaning, domain, statistics, insights, relationships, dashboard) see the cleaned frame. Every shown number (KPIs, decision evidence, chart series, the Power BI export) is computed on the ANALYSED frame instead: the data as read (numbers, dates, categories parsed), with nothing filled in and no row dropped, so a total is a computation on the person's own values (rule 2). Cells that could not be read are left blank and reported (`LEFT_BLANK_UNREADABLE`).
+1. DQPE: assess quality, then prepare (`app/data_quality/`): `prepare_with_analysed` returns `(analysed, cleaned, report)`. `analysed` = parse only; `cleaned` also fills blanks (median/mode) and removes duplicate rows
 2. SchemaAnalyzer: physical type per column
 3. EntityDetector: semantic types (revenue, customer, date...) written onto each column profile
 4. DomainClassifier: retail/finance/hr/healthcare/marketing/logistics, else `unknown` below `min_domain_confidence`. Each plugin only declares

@@ -69,6 +69,19 @@ def get_export_history(
     }
 
 
+@router.post("/{dataset_id}/analysed-data")
+def export_analysed_data(dataset_id: str, service: DatasetService = Depends(get_dataset_service)):
+    """Export the table the app's numbers were computed on, as CSV: your data as read, with nothing filled in and no row dropped.
+
+    Load this one into Power BI (the generated Power Query script points at it): DAX on it equals every KPI shown. The cleaned data is a separate download.
+    """
+    analysis: DatasetAnalysis = service.get_analysis(dataset_id)
+    frame = service.kpi_frame(analysis)
+    content = EnterpriseExportCenter.export_analysed_data(frame, analysis.result, dataset_id=dataset_id)
+    logger.info(f"Exported analysed data (csv) for dataset {dataset_id}: {len(frame)} rows ({analysis.record.original_rows} uploaded)")
+    return _attachment(content, f"Analysed_{_stem(analysis.record.filename)}.csv", "text/csv")
+
+
 @router.post("/{dataset_id}/cleaned-data")
 def export_cleaned_data(
     dataset_id: str,

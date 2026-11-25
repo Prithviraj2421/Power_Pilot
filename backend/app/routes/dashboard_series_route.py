@@ -22,4 +22,4 @@ def widget_series(dataset_id: str, widget_id: str, service: DatasetService = Dep
     widget = next((w for w in widgets if w.widget_id == widget_id), None)
     if widget is None:
         raise HTTPException(status_code=404, detail=f"No widget '{widget_id}' in this dataset's dashboard.")
-    return {"status": "success", "series": build_series(widget, analysis.result.dataset_profile, analysis.cleaned_dataframe)}
+    return {"status": "success", "series": build_series(widget, analysis.result.dataset_profile, service.kpi_frame(analysis))}

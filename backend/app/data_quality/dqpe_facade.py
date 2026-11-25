@@ -32,3 +32,9 @@ class DataQualityPreparationEngine:
         Execute Phase 2 Data Preparation & Standardization.
         """
         return self.preparation_engine.prepare(df, config=config, dataset_name=dataset_name)
+
+    def prepare_data_with_analysed(
+        self, df: pd.DataFrame, config: PreparationConfig = PreparationConfig(), dataset_name: str = "Dataset.csv"
+    ) -> tuple[pd.DataFrame, pd.DataFrame, DataPreparationReport]:
+        """``(analysed, cleaned, report)``: the data as read (nothing filled or dropped) and the cleaned version."""
+        return self.preparation_engine.prepare_with_analysed(df, config=config, dataset_name=dataset_name)

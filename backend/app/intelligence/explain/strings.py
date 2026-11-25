@@ -26,9 +26,9 @@ _S: dict[str, dict[str, str]] = {
         "mr": "तुमच्या {total} ओळींपैकी {used} ओळी या आकड्यात गेल्या.",
     },
     "rows.note": {
-        "en": "Row numbers refer to your cleaned data.",
-        "hi": "पंक्ति संख्याएँ आपके साफ़ किए गए डेटा की हैं।",
-        "mr": "ओळ क्रमांक तुमच्या स्वच्छ केलेल्या डेटाचे आहेत.",
+        "en": "Row numbers refer to your data as analysed.",
+        "hi": "पंक्ति संख्याएँ आपके विश्लेषित डेटा की हैं।",
+        "mr": "ओळ क्रमांक तुमच्या विश्लेषित डेटाचे आहेत.",
     },
     "rows.none": {
         "en": "No rows went into this number.",

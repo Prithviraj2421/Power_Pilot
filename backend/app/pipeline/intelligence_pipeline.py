@@ -39,6 +39,8 @@ class PipelineExecution:
 
     result: MasterIntelligenceResult
     cleaned_dataframe: pd.DataFrame
+    # The data as read: parsed, with nothing filled in and no row dropped. KPIs, decision evidence, chart series and the Power BI export are computed on it.
+    analysed_dataframe: Optional[pd.DataFrame] = None
 
 
 class PowerPilotIntelligencePipeline:
@@ -66,7 +68,7 @@ class PowerPilotIntelligencePipeline:
         prep_config: PreparationConfig = PreparationConfig(),
         *,
         powerbi_table: Optional[str] = None,
-        verify_on: Literal["cleaned", "source"] = "cleaned",
+        verify_on: Literal["analysed", "cleaned", "source"] = "analysed",
         column_overrides: Optional[dict[str, str]] = None,
         domain_override: Optional[str] = None,
         kpi_fixes: Optional[dict] = None,
@@ -94,18 +96,18 @@ class PowerPilotIntelligencePipeline:
         prep_config: PreparationConfig = PreparationConfig(),
         *,
         powerbi_table: Optional[str] = None,
-        verify_on: Literal["cleaned", "source"] = "cleaned",
+        verify_on: Literal["analysed", "cleaned", "source"] = "analysed",
         column_overrides: Optional[dict[str, str]] = None,
         domain_override: Optional[str] = None,
         kpi_fixes: Optional[dict] = None,
         on_stage: Optional[ev.Callback] = None,
-        reuse_cleaning: Optional[tuple[Any, Any, pd.DataFrame]] = None,
+        reuse_cleaning: Optional[tuple[Any, ...]] = None,
     ) -> PipelineExecution:
         """Run all 12 stages, returning the analysis and the cleaned DataFrame.
 
         ``powerbi_table`` names the table of an open Power BI model this data was read from, so KPI
         formulas address it by its real name. ``verify_on`` picks the data KPIs are verified against:
-        the cleaned frame (an upload, from which the exported model is built) or the frame as given
+        the analysed frame (an upload: the data as read, nothing filled in or dropped; the exported model is built from it), the cleaned frame, or the frame as given
         (a live model, which holds the raw data and must be compared with itself).
 
         ``column_overrides`` ({column: semantic type}) and ``domain_override`` are a person's answers to what
@@ -121,12 +123,13 @@ class PowerPilotIntelligencePipeline:
 
         # Stage 1: Data Quality & Preparation Engine (DQPE)
         if reuse_cleaning is not None:
-            quality_report, prep_report, cleaned_df = reuse_cleaning
+            quality_report, prep_report, cleaned_df, *rest = reuse_cleaning
+            analysed_df = rest[0] if rest and rest[0] is not None else cleaned_df
             report.skipped(1, "Kept from the first run: your answers do not change how the file is cleaned.")
         else:
             report.start(1)
             quality_report = self.dqpe.assess_quality(df, dataset_name=dataset_name)
-            cleaned_df, prep_report = self.dqpe.prepare_data(df, config=prep_config, dataset_name=dataset_name)
+            analysed_df, cleaned_df, prep_report = self.dqpe.prepare_data_with_analysed(df, config=prep_config, dataset_name=dataset_name)
             report.done(1, *ev.quality_summary(quality_report, prep_report))
 
         # Stage 2: Schema Analyzer (Receives ONLY Cleaned DataFrame)
@@ -158,7 +161,7 @@ class PowerPilotIntelligencePipeline:
         # anywhere (insights, executive summary, dashboard cards, exports) is one that was
         # compiled to DAX and verified against this cleaned data. Unverified ones are rejected.
         report.start(5)
-        kpi_frame = df if verify_on == "source" else cleaned_df
+        kpi_frame = df if verify_on == "source" else cleaned_df if verify_on == "cleaned" else analysed_df
         kpi_report = self.kpi_engine.recommend(
             dataset_profile, entities=detected_entities, df=kpi_frame, kpi_fixes=kpi_fixes, basis=verify_on
         )
@@ -214,7 +217,7 @@ class PowerPilotIntelligencePipeline:
             relationship_report=relationship_report,
             kpi_report=kpi_report,
             dashboard_report=dashboard_report,
-            df=cleaned_df,
+            df=analysed_df if verify_on != "cleaned" else cleaned_df,
         )
 
         report.done(11, *ev.decision_summary(decision_report))
@@ -238,4 +241,4 @@ class PowerPilotIntelligencePipeline:
         )
 
         report.done(12, "The analysis is ready.")
-        return PipelineExecution(result=result, cleaned_dataframe=cleaned_df)
+        return PipelineExecution(result=result, cleaned_dataframe=cleaned_df, analysed_dataframe=analysed_df)

@@ -44,7 +44,8 @@ def execute(dax: str, table: str, frame: pd.DataFrame) -> tuple[bool, Optional[f
 
 def kpi_rows(ds: Dataset, run: Any) -> tuple[list[dict], dict]:
     """Per-KPI rows and the dataset-level scores."""
-    result, cleaned = run.result, run.cleaned
+    result = run.result
+    cleaned = run.analysed if run.analysed is not None else run.cleaned  # the table the KPIs were computed on
     table = table_for(result.dataset_profile)
     rows = []
     for kpi in result.kpi_report.all_kpis:

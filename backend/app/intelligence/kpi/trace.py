@@ -74,7 +74,7 @@ class KPITrace:
     engine_check: Optional[Gate] = None
     notes: tuple[Reason, ...] = ()  # rewrites, fixes, forced choices
     warnings: tuple[Reason, ...] = ()
-    basis: str = "cleaned"  # the frame the numbers refer to: "cleaned" or "source"
+    basis: str = "analysed"  # the frame the numbers refer to: "analysed" (the data as read), "cleaned" or "source"
     key: str = ""  # the key of the plugin candidate that produced it (what a person's fix is stored under)
 
     def with_(self, **changes: Any) -> "KPITrace":

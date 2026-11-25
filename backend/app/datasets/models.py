@@ -41,7 +41,7 @@ class DatasetRecord:
     # Set when the data was read from a table of an open Power BI model rather than uploaded.
     powerbi_table: Optional[str] = None
     # Which frame KPIs are verified against: the cleaned one (uploads) or the data as read (live).
-    verify_on: str = "cleaned"
+    verify_on: str = "analysed"
     # JSON {"columns": {name: type}, "domain": str|None}: what a person confirmed about the data
     overrides_json: Optional[str] = None
     # JSON {"kpi_fixes": {kpi key: {role: {column, force, why}}}, "spot_checks": {kpi key: {answer, ...}}}: what a person said about KPIs

@@ -211,7 +211,7 @@ def test_every_kpi_shown_or_rejected_carries_a_trace_and_the_value_in_it_is_the_
             assert k.trace.computed_value == k.computed_value
     shown = report.all_kpis[0].trace
     assert [g.name for g in shown.gates][:2] == ["correct", "sensible"]
-    assert shown.rows.total == len(df) and shown.basis == "cleaned"
+    assert shown.rows.total == len(df) and shown.basis == "analysed"
 
 
 # --- the reasons catalogue ---------------------------------------------------------------------------------------------

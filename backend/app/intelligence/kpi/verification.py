@@ -121,6 +121,14 @@ def _blank_cells(expr: Expr, df: pd.DataFrame) -> list[str]:
     return notes
 
 
+# What a KPI's note calls the table its number was computed on, by basis.
+BASIS_TEXT = {"analysed": "analysed dataset", "cleaned": "cleaned dataset", "source": "raw table"}
+
+
+def basis_text(basis: str) -> str:
+    return BASIS_TEXT.get(basis, "analysed dataset")
+
+
 def verify(
     expr: Expr,
     df: pd.DataFrame,

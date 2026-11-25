@@ -119,7 +119,7 @@ def run_dataset(ds: Dataset, variants: set[str], llm: CachedLLM, tables: Tables)
         tables.add("engine_check_items", **row)
 
     # every number on every explanation card must trace to the decision trace or the computed values
-    for row in faithfulness_metric.card_rows(ds.id, full.result, full.cleaned):
+    for row in faithfulness_metric.card_rows(ds.id, full.result, full.analysed if full.analysed is not None else full.cleaned):
         tables.add("faithfulness", system="full", **row)
 
     # insights on the data and on a column-shuffled copy
@@ -175,7 +175,7 @@ def run_adversarial(variants: set[str], tables: Tables) -> None:
             if variant == "full":
                 for row in sensibility_metric.classifier_rows(name, labels, run.result):
                     tables.add("classifier", system="full", **row)
-                for row in faithfulness_metric.card_rows(name, run.result, run.cleaned):
+                for row in faithfulness_metric.card_rows(name, run.result, run.analysed if run.analysed is not None else run.cleaned):
                     tables.add("faithfulness", system="full", **row)
 
 

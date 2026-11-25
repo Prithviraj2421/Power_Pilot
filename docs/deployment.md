@@ -62,8 +62,8 @@ a request-body limit for rewrites, so direct calls are the safer default.)
 3. **Privacy.** People will upload their own business data to a server you pay for. Say what is kept and for how long (it is kept until deleted or
    pruned), and where the "Forget this data" action is.
 4. **Cost and abuse.** Uploads are capped at 50 MB, but there is no rate limit; a large analysis occupies CPU for a while.
-5. **The known accuracy issue.** KPI totals are computed on cleaned data, which fills blanks with a median (see the notes in the handoff and the
-   benchmark). Decide whether to fix it before others rely on the numbers.
+5. **Numbers are on your own values.** KPI totals, charts and decision figures are computed on the *analysed* table (your data as read: nothing filled in, no
+   row dropped), and Export Center offers it as `Analysed_<file>.csv` to load into Power BI. Statistics (correlations, trends) still use a cleaned copy.
 
 ## Fixing bugs while it is live
 

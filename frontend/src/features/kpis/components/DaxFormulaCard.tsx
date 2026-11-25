@@ -54,7 +54,7 @@ export const DaxFormulaCard: React.FC<DaxFormulaCardProps> = ({ kpi }) => {
         {hasValue && (
           <div className="mb-3" data-testid="kpi-value">
             <KpiValue kpi={kpi} size="lg" />
-            <div className="text-[11px] text-fg-subtle">Computed on your cleaned dataset</div>
+            <div className="text-[11px] text-fg-subtle">Computed on your data as read (nothing filled in)</div>
           </div>
         )}
 

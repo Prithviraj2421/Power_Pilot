@@ -28,7 +28,7 @@ from app.intelligence.kpi.column_resolver import ColumnResolver, table_for
 from app.intelligence.kpi.keys import kpi_key
 from app.intelligence.kpi.usefulness import main_dimension
 from app.intelligence.kpi.transform import substitute_column
-from app.intelligence.kpi.verification import verify
+from app.intelligence.kpi.verification import basis_text, verify
 from app.models.kpi_recommendation import KPIRecommendation
 
 ANSWERS = ("yes", "no", "dont_know")
@@ -152,7 +152,7 @@ class KpiService:
         profile = analysis.result.dataset_profile
         additivity: dict[str, AdditivityInfo] = {c.name: c.additivity for c in profile.columns if c.additivity is not None}
         rebuilt = substitute_column(kpi.expression, decision.chosen, column)
-        basis = "raw table" if analysis.record.verify_on == "source" else "cleaned dataset"
+        basis = basis_text("source" if analysis.record.verify_on == "source" else "analysed")
         last_value_date = date_column if date_column in frame.columns and is_calendar_date(frame[date_column]) else None
         verdict = verify(rebuilt, frame, table_for(profile), basis, additivity=additivity, date_column=last_value_date)
         if not verdict.verified:

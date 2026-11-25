@@ -20,6 +20,18 @@ class DataPreparationEngine:
     def prepare(
         self, df: pd.DataFrame, config: PreparationConfig = PreparationConfig(), dataset_name: str = "Dataset.csv"
     ) -> tuple[pd.DataFrame, DataPreparationReport]:
+        _, cleaned_df, report = self.prepare_with_analysed(df, config, dataset_name)
+        return cleaned_df, report
+
+    def prepare_with_analysed(
+        self, df: pd.DataFrame, config: PreparationConfig = PreparationConfig(), dataset_name: str = "Dataset.csv"
+    ) -> tuple[pd.DataFrame, pd.DataFrame, DataPreparationReport]:
+        """``(analysed, cleaned, report)``.
+
+        ``analysed`` is the data as read: numbers, dates and categories parsed (steps 1-3), and nothing else. Nothing is filled in and no row is dropped, so a
+        total over it is a computation on the person's own values. ``cleaned`` also fills blanks and removes duplicate rows (steps 4-5), which suits
+        statistics but not a total.
+        """
         original_rows = len(df)
         cleaned_df = df.copy()
         all_audit: list[AuditTrailEntry] = []
@@ -40,6 +52,8 @@ class DataPreparationEngine:
             cleaned_df, audit = DateCleaner().clean(cleaned_df)
             all_audit.extend(audit)
 
+        analysed_df = cleaned_df.copy()  # everything above is a change of format, not of what a value is
+
         # 4. Handle Missing Values
         cleaned_df, audit = MissingValueCleaner().clean(cleaned_df, config.imputation_strategy)
         all_audit.extend(audit)
@@ -54,6 +68,11 @@ class DataPreparationEngine:
         summary_notes.append(f"Original dataset rows: {original_rows}")
         summary_notes.append(f"Cleaned dataset rows: {cleaned_rows} (removed {rows_removed} duplicate/invalid rows)")
         summary_notes.append(f"Total automated preparation actions executed: {len(all_audit)}")
+        filled = sum(e.rows_affected for e in all_audit if e.action_type.startswith("IMPUTE_MISSING"))
+        summary_notes.append(
+            f"Totals, charts and the Power BI export use your data as read: {filled} blank cell(s) were not filled in and {rows_removed} duplicate row(s) "
+            "were kept. The cleaned version (filled and de-duplicated) is used for statistics and is a separate download."
+        )
 
         report = DataPreparationReport(
             dataset_name=dataset_name,
@@ -65,4 +84,4 @@ class DataPreparationEngine:
             summary_notes=tuple(summary_notes),
         )
 
-        return cleaned_df, report
+        return analysed_df, cleaned_df, report

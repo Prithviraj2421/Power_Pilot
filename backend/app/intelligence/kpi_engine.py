@@ -22,7 +22,7 @@ from app.intelligence.kpi.trace import Gate, KPITrace, account_rows
 from app.intelligence.kpi.transform import measures_of, substitute_column
 from app.intelligence.kpi.usefulness import assess
 from app.intelligence.kpi.value_kind import value_kind
-from app.intelligence.kpi.verification import verify
+from app.intelligence.kpi.verification import basis_text as _basis_text, verify
 from app.models.business_profile import BusinessProfile
 from app.models.data_intelligence_models import DataIntelligenceReport
 from app.models.dataset_profile import DatasetProfile
@@ -75,14 +75,14 @@ class KPIEngine:
         df: Optional[pd.DataFrame] = None,
         *,
         kpi_fixes: Optional[KPIFixes] = None,
-        basis: str = "cleaned",
+        basis: str = "analysed",
     ) -> KPIReport:
         """
         Generate ranked, verified, sensible KPI recommendations for a dataset.
 
         ``df`` must be the frame the model will be built from. Without it nothing can be verified, so every KPI is
         rejected rather than trusted. ``kpi_fixes`` are a person's column choices per KPI role, applied to the plugin's
-        proposals before they are verified. ``basis`` ("cleaned" or "source") says which frame ``df`` is.
+        proposals before they are verified. ``basis`` ("analysed", "cleaned" or "source") says which frame ``df`` is.
         """
         domain = getattr(dataset_profile, "detected_domain", DatasetDomain.UNKNOWN)
         plugin = self._plugins.get(domain, self._fallback)
@@ -287,7 +287,7 @@ class _Run:
             note = "no dataset was supplied to verify this KPI against"
             return record([Gate("correct", False, (reason("correct.fail", note=note),))], verified=False, verification_note=note), None
 
-        basis_text = "raw table" if self.basis == "source" else "cleaned dataset"
+        basis_text = _basis_text(self.basis)
         result = verify(
             candidate.expression, self.df, self.table, basis_text,
             additivity=self.additivity, date_column=self.last_value_date,

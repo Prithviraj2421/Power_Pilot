@@ -46,7 +46,8 @@ DIVERGENCES: dict[str, Callable[[pd.DataFrame, pd.DataFrame], pd.DataFrame]] = {
 
 
 def engine_rows(dataset_id: str, run: Any, raw: pd.DataFrame) -> list[dict]:
-    result, cleaned = run.result, run.cleaned
+    result = run.result
+    cleaned = run.analysed if run.analysed is not None else run.cleaned  # the table the KPI values were computed on
     table = table_for(result.dataset_profile)
     rows = []
     for name, diverge in DIVERGENCES.items():

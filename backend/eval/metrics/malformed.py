@@ -8,7 +8,7 @@ them. Each table here carries ONE defect in the column a KPI plugin would reach 
 - near_duplicate: two sales columns whose names differ only in case and spacing, with different values
 - vanishing:      the revenue column is in the file the model analysed but not in the table the exported measures run against
 
-A KPI is *valid* when its DAX executes on the EXPORT table (the file as uploaded, minus the vanished column: what Power BI would hold) with the independent
+A KPI is *valid* when its DAX executes on the EXPORT table (the Analysed CSV, minus the vanished column: what Power BI holds when the exported file is loaded) with the independent
 evaluator (tests/kpi/dax_oracle.py), and *value-accurate* when that value equals the one PowerPilot reported. No code is shared with the pipeline's own
 verification. The tables are synthetic and were written by the same person who wrote the gate.
 """
@@ -72,7 +72,10 @@ def malformed_tables(rows: int = 300, seed: int = 11) -> dict[str, tuple[pd.Data
 
 
 def malformed_rows(variant: str, table_name: str, run: Any, uploaded: pd.DataFrame, vanished: Optional[str]) -> list[dict]:
-    export = uploaded.drop(columns=[vanished]) if vanished else uploaded
+    # the table the exported measures run against: the Analysed CSV a person loads into Power BI (the data as read, nothing filled or dropped), minus the
+    # column that disappeared between analysis and export. `uploaded` is the fallback for a run that has none.
+    analysed = run.analysed if run.analysed is not None else uploaded
+    export = analysed.drop(columns=[vanished]) if vanished else analysed
     table = table_for(run.result.dataset_profile)
     rows = []
     for kpi in run.result.kpi_report.all_kpis:

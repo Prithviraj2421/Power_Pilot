@@ -7,6 +7,7 @@ from app.common.metric_filter import SmartMetricFilter
 
 class ExportFormat(str, Enum):
     CLEANED_CSV = "CLEANED_CSV"
+    ANALYSED_CSV = "ANALYSED_CSV"
     CLEANED_EXCEL = "CLEANED_EXCEL"
     EXECUTIVE_PDF = "EXECUTIVE_PDF"
     EXECUTIVE_DOCX = "EXECUTIVE_DOCX"
