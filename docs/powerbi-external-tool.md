@@ -133,3 +133,21 @@ with a few tables and at least one numeric column, and note what each step shows
 - Not tested with DirectQuery or composite models, or with row-level security roles. Import-mode models are the intended case.
 - Add-only: PowerPilot has no "undo". Measures it adds carry the annotation `PowerPilot_KpiId` and live in the `PowerPilot` display folder, so they are easy to find and delete in Power BI.
 - A copy of the rows PowerPilot reads is stored in the local data directory until you use **Forget this model's data**.
+
+## Manual run 2026-11-25 (real Power BI Desktop 2.150.2102.0, Windows 11)
+
+First recorded run on a real Desktop since the redesign. Model: `2_superstore_retail.csv` loaded from the Cleaned Dataset export, one table named
+`CleanedDataset` (156 rows, 21 columns, Import mode). The person running it clicked in Power BI and reported what they saw; the log is
+`%LOCALAPPDATA%\PowerPilot\live\backend-57197.log`. "Not reported" means no evidence was sent, not that the step failed.
+
+| # | Checklist step | Result | Evidence |
+|---|---|---|---|
+| 2-3 | Ribbon button; launch | **Pass** | The page opened at `127.0.0.1:57197/live?server=localhost:59258&db=...`; the log shows the backend started at 23:02:09 and served `/live` and `/status`. No `#token=` in the address bar (screenshot). The click-to-page time was not measured. |
+| 4 | Tables | **Pass** | One table, `CleanedDataset`, 156 rows and 21 columns, matching the file. |
+| 5 | Analyze | **Pass** | Log: pipeline for 156 rows in 1.79 s (23:03:23 to 23:03:25). KPIs with values and a "Checked by PowerPilot" badge. The largest-table timing (step 5's open measurement) was not run: this table is small. |
+| 6 | Compare with Power BI | **Pass** (as reported) | Total Sales 275,829, Average Order Value 4,597, Total Units Sold 760 on screen, equal to `SUM(Sales)`, `Sales / distinct Order ID` and `SUM(Quantity)` computed independently from the CSV (275,829.00 / 4,597.15 / 760). |
+| 8 | Add | **Pass** | Log: `apply-measures dry_run=False: 4 written of 4 requested`; the panel listed Total Sales Revenue, Average Order Value (AOV), Profit Margin and Active Customer Count under `CleanedDataset`. Because apply only writes a measure when Power BI's own engine returns PowerPilot's value, 4 of 4 means the engine agreed on all four (0 refused). |
+| 7, 9-17 | Separate check, existing measures, repeat add, refusal after refresh, large table, save/reopen, second click, close report, forget data, uninstall | **Not reported** | Still to run. Step 15 (the backend stops about 20 seconds after the report closes) is the one with an earlier crash on record (GIL error at parent exit, 2026-10-04). |
+
+What this run adds: the External Tool works end to end on a real model for the main path (open, read, analyze, engine-checked write-back), and the cleaned-CSV
+export round-trips: DAX on the Cleaned Dataset equals the number shown in the app.
