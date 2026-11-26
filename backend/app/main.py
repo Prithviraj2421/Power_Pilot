@@ -7,6 +7,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from app.common.logger import get_logger
+from app.core.access import AccessCodeMiddleware
 from app.core.config import get_settings
 from app.core.frontend import mount_frontend
 from app.datasets.service import (
@@ -25,6 +26,7 @@ from app.routes.kpi_explain_route import router as kpi_explain_router
 from app.powerbi_live.connector import ModelConnectionError
 from app.powerbi_live.launch_support import shutdown_gracefully, start_model_watchdog
 from app.routes.powerbi_live_route import router as powerbi_live_router
+from app.routes.access_route import router as access_router
 from app.routes.powerbi_route import router as powerbi_router
 from app.routes.reverse_route import router as reverse_router
 
@@ -35,6 +37,7 @@ settings = get_settings()
 async def lifespan(_: FastAPI) -> AsyncIterator[None]:
     """Initialize the dataset registry on boot so the first request is not slower."""
     service = get_dataset_service()
+    service.purge_unused()  # datasets nobody opened for `retention_days` days (nothing when that is 0)
     logger.info(
         f"{settings.app_name} v{settings.app_version} starting | "
         f"data_dir={settings.data_dir} | max_upload={settings.max_upload_mb}MB | "
@@ -66,6 +69,9 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+# Added before CORS, so CORS is the outer layer and even a 401 or 429 carries the headers a browser needs to read it.
+app.add_middleware(AccessCodeMiddleware)
+
 # An explicit origin list rather than "*": browsers reject a wildcard origin on
 # credentialed requests, so allow_credentials=True requires real origins.
 app.add_middleware(
@@ -95,6 +101,7 @@ def handle_invalid_dataset(request: Request, exc: InvalidDatasetError) -> JSONRe
     return JSONResponse(status_code=status.HTTP_400_BAD_REQUEST, content={"detail": str(exc)})
 
 
+app.include_router(access_router)
 app.include_router(datasets_router)
 app.include_router(kpi_explain_router)
 app.include_router(dashboard_series_router)
@@ -117,6 +124,8 @@ if not settings.serve_frontend:
 @app.get("/health")
 def health(service: DatasetService = Depends(get_dataset_service)):
     """Liveness probe reporting effective configuration and registry state."""
+    if get_settings().require_owner:  # a server shared by several people does not tell strangers how much data it holds
+        return {"status": "healthy", "app": settings.app_name, "version": settings.app_version}
     return {
         "status": "healthy",
         "app": settings.app_name,

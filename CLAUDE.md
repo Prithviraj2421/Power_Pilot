@@ -39,6 +39,9 @@ assembles the result (the docstring says "12 stages"; the 12th is the assembly).
 ## Other layers
 - `datasets/`: SQLite + CSV store in `backend/data/` is the source of truth; the result cache is performance only.
   Upload with `POST /api/v1/datasets`, then address everything by dataset id.
+  For a deployment other people reach (`core/access.py`, all off by default): `POWERPILOT_ACCESS_CODE` puts a shared code in front of `/api`; `POWERPILOT_REQUIRE_OWNER` keeps each
+  browser's datasets apart (an owner id in `X-PowerPilot-Owner`, an `owner` column, 404 for anyone else's dataset). Every route that touches a dataset must depend on
+  `datasets/scoped.owner_scoped_service` (a test sweeps the route table); never use `get_dataset_service` in a route. Frontend: `services/session.ts` + `features/access/AccessGate.tsx`.
 - `powerbi_live/` + `routes/powerbi_live_route.py` + `tools/powerbi-external-tool/`: PowerPilot as a Power BI Desktop External
   Tool (see `docs/powerbi-external-tool.md`). `ModelConnector` is the seam: `TomAdomdConnector` (pythonnet, Desktop's own DLLs,
   Windows only, imported lazily) in production, `tests/powerbi_live/fake_connector.py` in CI. KPIs there are verified on the model's

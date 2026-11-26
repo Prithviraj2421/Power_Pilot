@@ -8,7 +8,9 @@ from fastapi import APIRouter, Depends, File, HTTPException, UploadFile, status
 from fastapi.responses import PlainTextResponse
 
 from app.common.logger import get_logger
-from app.datasets.service import DatasetService, get_dataset_service
+from app.core.config import get_settings
+from app.datasets.service import DatasetService
+from app.datasets.scoped import owner_scoped_service
 from app.reverse.errors import ReportReadError
 from app.reverse.service import ReportNotFoundError, ReverseService
 from app.services.powerbi_export_service import PowerBIExportService
@@ -25,7 +27,7 @@ def get_reverse_service() -> ReverseService:
 def reverse_engineer(
     dataset_id: str,
     file: UploadFile = File(..., description="The legacy report: .xlsx, .csv or a PDF with tables"),
-    datasets: DatasetService = Depends(get_dataset_service),
+    datasets: DatasetService = Depends(owner_scoped_service),
     service: ReverseService = Depends(get_reverse_service),
 ) -> dict[str, Any]:
     """Find the formula behind every number in a legacy report, prove it on the dataset, and flag what cannot be reproduced."""
@@ -40,15 +42,23 @@ def reverse_engineer(
 
 
 @router.get("/reverse/{report_id}")
-def get_report(report_id: str, service: ReverseService = Depends(get_reverse_service)) -> dict[str, Any]:
+def get_report(
+    report_id: str,
+    datasets: DatasetService = Depends(owner_scoped_service),
+    service: ReverseService = Depends(get_reverse_service),
+) -> dict[str, Any]:
     """A finished analysis, by id (kept in memory for a while)."""
-    return _found(service, report_id).to_dict()
+    return _found(service, report_id, datasets).to_dict()
 
 
 @router.get("/reverse/{report_id}/dax", response_class=PlainTextResponse)
-def export_dax(report_id: str, service: ReverseService = Depends(get_reverse_service)) -> PlainTextResponse:
+def export_dax(
+    report_id: str,
+    datasets: DatasetService = Depends(owner_scoped_service),
+    service: ReverseService = Depends(get_reverse_service),
+) -> PlainTextResponse:
     """A .dax script of only the measures proven from the report."""
-    report = _found(service, report_id)
+    report = _found(service, report_id, datasets)
     script = PowerBIExportService.generate_migrated_dax_script(
         report.plan, report.filename, "the raw rows of the data you provided (not the cleaned copy)"
     )
@@ -58,11 +68,11 @@ def export_dax(report_id: str, service: ReverseService = Depends(get_reverse_ser
 @router.get("/reverse/{report_id}/bim")
 def export_bim(
     report_id: str,
-    datasets: DatasetService = Depends(get_dataset_service),
+    datasets: DatasetService = Depends(owner_scoped_service),
     service: ReverseService = Depends(get_reverse_service),
 ) -> dict[str, Any]:
     """A Tabular Model .bim holding only the measures proven from the report."""
-    report = _found(service, report_id)
+    report = _found(service, report_id, datasets)
     if report.dataset_id is None or report.live:
         raise HTTPException(
             status.HTTP_409_CONFLICT,
@@ -87,8 +97,15 @@ def export_bim(
     )
 
 
-def _found(service: ReverseService, report_id: str):
+def _found(service: ReverseService, report_id: str, datasets: DatasetService):
+    """The report, if it is the caller's: a report belongs to the dataset it was run against, and a report from the open Power BI model belongs to nobody
+    on a server that keeps owners apart."""
     try:
-        return service.get(report_id)
+        report = service.get(report_id)
     except ReportNotFoundError as exc:
         raise HTTPException(status.HTTP_404_NOT_FOUND, str(exc)) from exc
+    if report.dataset_id is not None:
+        datasets.get_record(report.dataset_id)  # not found (404) when the dataset is somebody else's
+    elif get_settings().require_owner:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "That report analysis is no longer available. Run the reverse-engineering again.")
+    return report

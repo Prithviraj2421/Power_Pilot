@@ -8,18 +8,18 @@ with it, so it survives a cache drop and a restart; the Power BI apply flow then
 from __future__ import annotations
 
 from datetime import datetime, timezone
-from functools import lru_cache
 from typing import Any, Optional
 
 import pandas as pd
+from fastapi import Depends
 
 from app.datasets.service import (
     DatasetAnalysis,
     DatasetNotFoundError,
     DatasetService,
     InvalidDatasetError,
-    get_dataset_service,
 )
+from app.datasets.scoped import owner_scoped_service
 from app.intelligence.explain.card import build_card, rows_page, value_kind
 from app.intelligence.explain.format import detect_currency
 from app.intelligence.explain.rephrase import CardRephraser
@@ -183,6 +183,6 @@ class KpiService:
         }
 
 
-@lru_cache(maxsize=1)
-def get_kpi_service() -> KpiService:
-    return KpiService(get_dataset_service())
+def get_kpi_service(datasets: DatasetService = Depends(owner_scoped_service)) -> KpiService:
+    """The KPI explanation service for this request: it only sees the caller's own datasets."""
+    return KpiService(datasets)

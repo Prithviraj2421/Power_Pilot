@@ -46,6 +46,8 @@ class DatasetRecord:
     overrides_json: Optional[str] = None
     # JSON {"kpi_fixes": {kpi key: {role: {column, force, why}}}, "spot_checks": {kpi key: {answer, ...}}}: what a person said about KPIs
     feedback_json: Optional[str] = None
+    # Whose dataset this is (the id a browser sends in X-PowerPilot-Owner). Empty on a person's own machine and for anything uploaded before owners existed.
+    owner: str = ""
 
     @property
     def column_overrides(self) -> dict[str, str]:

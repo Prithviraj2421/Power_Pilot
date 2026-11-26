@@ -17,7 +17,7 @@ import time
 import uuid
 from contextlib import contextmanager
 from pathlib import Path
-from typing import Iterator, Optional
+from typing import Collection, Iterator, Optional
 
 from app.common.logger import get_logger
 from app.core.config import get_settings
@@ -152,13 +152,12 @@ class ExportHistoryService:
 
     @classmethod
     def get_history(
-        cls, limit: int = 50, dataset_id: Optional[str] = None
+        cls, limit: int = 50, dataset_id: Optional[str] = None, dataset_ids: Optional[Collection[str]] = None
     ) -> list[ExportHistoryEntry]:
+        """Newest first. ``dataset_ids`` limits the history to those datasets (an empty collection means none)."""
         query = f"SELECT {_COLUMNS} FROM export_history"
-        params: list[object] = []
-        if dataset_id is not None:
-            query += " WHERE dataset_id = ?"
-            params.append(dataset_id)
+        where, params = cls._where(dataset_id, dataset_ids)
+        query += where
         query += " ORDER BY created_at_ns DESC, rowid DESC LIMIT ?"
         params.append(limit)
 
@@ -183,13 +182,23 @@ class ExportHistoryService:
             for row in rows
         ]
 
-    @classmethod
-    def count(cls, dataset_id: Optional[str] = None) -> int:
-        query = "SELECT COUNT(*) FROM export_history"
+    @staticmethod
+    def _where(dataset_id: Optional[str], dataset_ids: Optional[Collection[str]]) -> tuple[str, list[object]]:
+        clauses: list[str] = []
         params: list[object] = []
         if dataset_id is not None:
-            query += " WHERE dataset_id = ?"
+            clauses.append("dataset_id = ?")
             params.append(dataset_id)
+        if dataset_ids is not None:
+            clauses.append(f"dataset_id IN ({', '.join('?' * len(dataset_ids)) or 'NULL'})")
+            params.extend(dataset_ids)
+        return (" WHERE " + " AND ".join(clauses)) if clauses else "", params
+
+    @classmethod
+    def count(cls, dataset_id: Optional[str] = None, dataset_ids: Optional[Collection[str]] = None) -> int:
+        query = "SELECT COUNT(*) FROM export_history"
+        where, params = cls._where(dataset_id, dataset_ids)
+        query += where
 
         try:
             with cls._connect() as connection:

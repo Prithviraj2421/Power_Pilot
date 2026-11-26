@@ -12,7 +12,8 @@ from fastapi.responses import Response
 
 from app.common.logger import get_logger
 from app.core.config import Settings, get_settings
-from app.datasets.service import DatasetAnalysis, DatasetService, get_dataset_service
+from app.datasets.service import DatasetAnalysis, DatasetService
+from app.datasets.scoped import owner_scoped_service
 from app.export_center.export_center_facade import EnterpriseExportCenter
 from app.export_center.models.export_models import BrandingConfig
 from app.export_center.services.email_service import (
@@ -56,21 +57,26 @@ def _branding(company_name: str, prepared_for: str, prepared_by: str) -> Brandin
 def get_export_history(
     limit: int = Query(50, ge=1, le=200),
     dataset_id: str | None = Query(None, description="Restrict history to one dataset"),
+    service: DatasetService = Depends(owner_scoped_service),
 ):
     """Recent export activity, newest first.
 
     Persisted to SQLite, so this survives a server restart -- it was an in-process
     list that reset on every boot while being presented as an audit history.
     """
+    if dataset_id is not None:
+        service.get_record(dataset_id)  # not found (404) for somebody else's dataset
+    # only the caller's own datasets: the history names every dataset that was ever exported
+    mine = [record.dataset_id for record in service.list_datasets(limit=100_000)]
     return {
         "status": "success",
-        "total": ExportHistoryService.count(dataset_id=dataset_id),
-        "history": ExportHistoryService.get_history(limit=limit, dataset_id=dataset_id),
+        "total": ExportHistoryService.count(dataset_id=dataset_id, dataset_ids=mine),
+        "history": ExportHistoryService.get_history(limit=limit, dataset_id=dataset_id, dataset_ids=mine),
     }
 
 
 @router.post("/{dataset_id}/analysed-data")
-def export_analysed_data(dataset_id: str, service: DatasetService = Depends(get_dataset_service)):
+def export_analysed_data(dataset_id: str, service: DatasetService = Depends(owner_scoped_service)):
     """Export the table the app's numbers were computed on, as CSV: your data as read, with nothing filled in and no row dropped.
 
     Load this one into Power BI (the generated Power Query script points at it): DAX on it equals every KPI shown. The cleaned data is a separate download.
@@ -86,7 +92,7 @@ def export_analysed_data(dataset_id: str, service: DatasetService = Depends(get_
 def export_cleaned_data(
     dataset_id: str,
     format: str = Query("csv", pattern="^(csv|xlsx|excel)$"),
-    service: DatasetService = Depends(get_dataset_service),
+    service: DatasetService = Depends(owner_scoped_service),
 ):
     """Export the post-Stage-1 cleaned dataset as CSV, or as the 8-sheet Excel audit package.
 
@@ -118,7 +124,7 @@ def export_pdf_report(
     company_name: str = Query("Enterprise Organization"),
     prepared_for: str = Query("Executive Leadership Team"),
     prepared_by: str = Query("PowerPilot AI Platform"),
-    service: DatasetService = Depends(get_dataset_service),
+    service: DatasetService = Depends(owner_scoped_service),
 ):
     """Executive magazine-style PDF report."""
     analysis = service.get_analysis(dataset_id)
@@ -138,7 +144,7 @@ def export_docx_report(
     company_name: str = Query("Enterprise Organization"),
     prepared_for: str = Query("Executive Leadership Team"),
     prepared_by: str = Query("PowerPilot AI Platform"),
-    service: DatasetService = Depends(get_dataset_service),
+    service: DatasetService = Depends(owner_scoped_service),
 ):
     """Executive Word document report."""
     analysis = service.get_analysis(dataset_id)
@@ -158,7 +164,7 @@ def export_html_report(
     company_name: str = Query("Enterprise Organization"),
     prepared_for: str = Query("Executive Leadership Team"),
     prepared_by: str = Query("PowerPilot AI Platform"),
-    service: DatasetService = Depends(get_dataset_service),
+    service: DatasetService = Depends(owner_scoped_service),
 ):
     """Standalone interactive HTML report."""
     analysis = service.get_analysis(dataset_id)
@@ -175,7 +181,7 @@ def export_html_report(
 @router.post("/{dataset_id}/json")
 def export_master_json(
     dataset_id: str,
-    service: DatasetService = Depends(get_dataset_service),
+    service: DatasetService = Depends(owner_scoped_service),
 ):
     """Full machine-readable analysis as JSON."""
     analysis = service.get_analysis(dataset_id)
@@ -220,7 +226,7 @@ def email_report_distribution(
     company_name: str = Query("Enterprise Organization"),
     prepared_for: str = Query("Executive Leadership Team"),
     prepared_by: str = Query("PowerPilot AI Platform"),
-    service: DatasetService = Depends(get_dataset_service),
+    service: DatasetService = Depends(owner_scoped_service),
     settings: Settings = Depends(get_settings),
 ):
     """Build the report and deliver it by email over SMTP.
@@ -287,7 +293,7 @@ def email_report_distribution(
 @router.post("/{dataset_id}/data-dictionary")
 def export_data_dictionary(
     dataset_id: str,
-    service: DatasetService = Depends(get_dataset_service),
+    service: DatasetService = Depends(owner_scoped_service),
 ):
     """Technical data dictionary workbook."""
     analysis = service.get_analysis(dataset_id)

@@ -1,5 +1,6 @@
 import { BASE_URL } from '../api/apiClient';
 import { API_ENDPOINTS } from '../api/endpoints';
+import { notifyAccessRefused, sessionHeaders } from './session';
 import type { ConfirmAnswers, StreamFrame } from '../types';
 
 /**
@@ -40,7 +41,11 @@ async function failureMessage(response: Response): Promise<string> {
 
 /** Reads a stream response to the end, yielding each frame as it arrives. Throws if the server refuses the request before the stream starts. */
 async function* readFrames(response: Response): AsyncGenerator<StreamFrame> {
-  if (!response.ok) throw new Error(await failureMessage(response));
+  if (!response.ok) {
+    const message = await failureMessage(response);
+    if (response.status === 401 && /access code/i.test(message)) notifyAccessRefused();
+    throw new Error(message);
+  }
   if (!response.body) throw new Error('This browser cannot read a streamed response.');
   const reader = response.body.getReader();
   const decoder = new TextDecoder();
@@ -65,7 +70,7 @@ export class AnalysisStream {
   public static async *upload(file: File, signal?: AbortSignal): AsyncGenerator<StreamFrame> {
     const form = new FormData();
     form.append('file', file);
-    const response = await fetch(`${BASE_URL}${API_ENDPOINTS.DATASETS.REGISTER_STREAM}`, { method: 'POST', body: form, signal });
+    const response = await fetch(`${BASE_URL}${API_ENDPOINTS.DATASETS.REGISTER_STREAM}`, { method: 'POST', body: form, headers: sessionHeaders(), signal });
     yield* readFrames(response);
   }
 
@@ -73,7 +78,7 @@ export class AnalysisStream {
   public static async *confirm(datasetId: string, answers: ConfirmAnswers, signal?: AbortSignal): AsyncGenerator<StreamFrame> {
     const response = await fetch(`${BASE_URL}${API_ENDPOINTS.DATASETS.CONFIRM_STREAM(datasetId)}`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', ...sessionHeaders() },
       body: JSON.stringify(answers),
       signal,
     });

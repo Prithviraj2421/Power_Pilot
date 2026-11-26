@@ -50,7 +50,8 @@ CREATE TABLE IF NOT EXISTS datasets (
     powerbi_table        TEXT,
     verify_on            TEXT    NOT NULL DEFAULT 'cleaned',
     overrides_json       TEXT,
-    feedback_json        TEXT
+    feedback_json        TEXT,
+    owner                TEXT    NOT NULL DEFAULT ''
 );
 CREATE INDEX IF NOT EXISTS idx_datasets_sha      ON datasets (content_sha256);
 CREATE INDEX IF NOT EXISTS idx_datasets_accessed ON datasets (last_accessed_at DESC);
@@ -62,7 +63,7 @@ _COLUMNS = (
     "original_rows, total_rows, total_columns, detected_domain, domain_confidence, "
     "quality_grade, quality_score, quality_issues_count, created_at, last_accessed_at, "
     "source_encoding, source_delimiter, source_file_format, source_sheet, "
-    "powerbi_table, verify_on, overrides_json, feedback_json"
+    "powerbi_table, verify_on, overrides_json, feedback_json, owner"
 )
 
 # Columns added after the first release. CREATE TABLE IF NOT EXISTS does not alter
@@ -76,6 +77,7 @@ _ADDED_COLUMNS: tuple[tuple[str, str], ...] = (
     ("verify_on", "TEXT NOT NULL DEFAULT 'cleaned'"),
     ("overrides_json", "TEXT"),
     ("feedback_json", "TEXT"),
+    ("owner", "TEXT NOT NULL DEFAULT ''"),
 )
 
 
@@ -154,6 +156,8 @@ class DatasetStore:
             if column not in existing:
                 connection.execute(f"ALTER TABLE datasets ADD COLUMN {column} {definition}")
                 logger.info(f"Migrated dataset registry: added column '{column}'")
+        # after the migration: an old registry has no `owner` column until the loop above has run
+        connection.execute("CREATE INDEX IF NOT EXISTS idx_datasets_owner ON datasets (owner, last_accessed_at DESC)")
 
     @staticmethod
     def _to_record(row: sqlite3.Row) -> DatasetRecord:
@@ -187,6 +191,7 @@ class DatasetStore:
         source_sheet: Optional[str] = None,
         powerbi_table: Optional[str] = None,
         verify_on: str = "analysed",
+        owner: str = "",
     ) -> DatasetRecord:
         """Register a dataset, writing its source bytes and metadata row."""
         dataset_id = dataset_id or uuid.uuid4().hex
@@ -215,9 +220,10 @@ class DatasetStore:
             source_sheet=source_sheet,
             powerbi_table=powerbi_table,
             verify_on=verify_on,
+            owner=owner,
         )
 
-        placeholders = ", ".join(["?"] * 23)
+        placeholders = ", ".join(["?"] * 24)
         with self._connect() as connection:
             connection.execute(
                 f"INSERT INTO datasets ({_COLUMNS}) VALUES ({placeholders})",
@@ -245,6 +251,7 @@ class DatasetStore:
                     record.verify_on,
                     record.overrides_json,
                     record.feedback_json,
+                    record.owner,
                 ),
             )
 
@@ -302,7 +309,7 @@ class DatasetStore:
         return self._to_record(row) if row else None
 
     def find_by_content_hash(
-        self, content_sha256: str, powerbi_table: Optional[str] = None
+        self, content_sha256: str, powerbi_table: Optional[str] = None, owner: Optional[str] = None
     ) -> Optional[DatasetRecord]:
         """Look up an existing registration of identical bytes.
 
@@ -310,26 +317,31 @@ class DatasetStore:
         for a duplicate pipeline run and a duplicate copy on disk. The Power BI table
         must match too: the same bytes read from a live model's table are a different
         dataset from an upload of them, because their formulas name different tables.
+
+        With ``owner`` only that owner's registrations are considered: two people uploading the same file get two datasets, and neither learns the file exists.
         """
+        owner_clause, owner_args = ("AND owner = ? ", (owner,)) if owner is not None else ("", ())
         with self._connect() as connection:
             row = connection.execute(
-                f"SELECT {_COLUMNS} FROM datasets WHERE content_sha256 = ? AND powerbi_table IS ? "
+                f"SELECT {_COLUMNS} FROM datasets WHERE content_sha256 = ? AND powerbi_table IS ? {owner_clause}"
                 "ORDER BY created_at DESC LIMIT 1",
-                (content_sha256, powerbi_table),
+                (content_sha256, powerbi_table, *owner_args),
             ).fetchone()
         return self._to_record(row) if row else None
 
-    def list_recent(self, limit: int = 50, offset: int = 0) -> list[DatasetRecord]:
+    def list_recent(self, limit: int = 50, offset: int = 0, owner: Optional[str] = None) -> list[DatasetRecord]:
+        where, args = ("WHERE owner = ? ", (owner,)) if owner is not None else ("", ())
         with self._connect() as connection:
             rows = connection.execute(
-                f"SELECT {_COLUMNS} FROM datasets ORDER BY created_at DESC LIMIT ? OFFSET ?",
-                (limit, offset),
+                f"SELECT {_COLUMNS} FROM datasets {where}ORDER BY created_at DESC LIMIT ? OFFSET ?",
+                (*args, limit, offset),
             ).fetchall()
         return [self._to_record(row) for row in rows]
 
-    def count(self) -> int:
+    def count(self, owner: Optional[str] = None) -> int:
+        where, args = ("WHERE owner = ?", (owner,)) if owner is not None else ("", ())
         with self._connect() as connection:
-            return int(connection.execute("SELECT COUNT(*) FROM datasets").fetchone()[0])
+            return int(connection.execute(f"SELECT COUNT(*) FROM datasets {where}", args).fetchone()[0])
 
     def read_source(self, dataset_id: str) -> Optional[bytes]:
         """Return the stored CSV bytes, or None if the record or file is gone."""
@@ -365,4 +377,31 @@ class DatasetStore:
             self.delete(dataset_id)
         if stale_ids:
             logger.info(f"Pruned {len(stale_ids)} dataset(s) beyond retention limit {max_datasets}")
+        return stale_ids
+
+    def prune_owner(self, owner: str, max_datasets: int) -> list[str]:
+        """Drop one owner's least-recently-accessed datasets beyond ``max_datasets``, leaving everybody else's alone. 0 or less disables it."""
+        if max_datasets <= 0:
+            return []
+        with self._connect() as connection:
+            rows = connection.execute(
+                "SELECT dataset_id FROM datasets WHERE owner = ? ORDER BY last_accessed_at DESC LIMIT -1 OFFSET ?",
+                (owner, max_datasets),
+            ).fetchall()
+        stale_ids = [row["dataset_id"] for row in rows]
+        for dataset_id in stale_ids:
+            self.delete(dataset_id)
+        if stale_ids:
+            logger.info(f"Pruned {len(stale_ids)} dataset(s) of one owner beyond the cap of {max_datasets}")
+        return stale_ids
+
+    def delete_unused_since(self, cutoff_iso: str) -> list[str]:
+        """Remove every dataset last opened before ``cutoff_iso`` (ISO timestamps compare as text). Returns the ids removed."""
+        with self._connect() as connection:
+            rows = connection.execute("SELECT dataset_id FROM datasets WHERE last_accessed_at < ?", (cutoff_iso,)).fetchall()
+        stale_ids = [row["dataset_id"] for row in rows]
+        for dataset_id in stale_ids:
+            self.delete(dataset_id)
+        if stale_ids:
+            logger.info(f"Removed {len(stale_ids)} dataset(s) not opened since {cutoff_iso}")
         return stale_ids

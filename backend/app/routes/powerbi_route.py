@@ -5,7 +5,8 @@ from fastapi.responses import PlainTextResponse
 
 from app.common.logger import get_logger
 from app.core.config import get_settings
-from app.datasets.service import DatasetService, get_dataset_service
+from app.datasets.service import DatasetService
+from app.datasets.scoped import owner_scoped_service
 from app.services.powerbi_export_service import PowerBIExportService
 
 router = APIRouter(prefix="/api/v1/export/powerbi", tags=["Power BI Export"])
@@ -31,7 +32,7 @@ def powerbi_connector_status():
 @router.post("/{dataset_id}/dax", response_class=PlainTextResponse)
 def export_dax_script(
     dataset_id: str,
-    service: DatasetService = Depends(get_dataset_service),
+    service: DatasetService = Depends(owner_scoped_service),
 ):
     """Generate a formatted .dax measure script for Power BI from a registered dataset."""
     analysis = service.get_analysis(dataset_id)
@@ -45,7 +46,7 @@ def export_dax_script(
 @router.post("/{dataset_id}/bim")
 def export_tabular_bim(
     dataset_id: str,
-    service: DatasetService = Depends(get_dataset_service),
+    service: DatasetService = Depends(owner_scoped_service),
 ):
     """Generate a Microsoft Analysis Services Tabular Model .bim JSON schema."""
     analysis = service.get_analysis(dataset_id)
@@ -64,7 +65,7 @@ def export_power_query_m(
     file_path: Optional[str] = Query(
         None, description="Where the cleaned CSV is saved on your machine; a placeholder is used if omitted."
     ),
-    service: DatasetService = Depends(get_dataset_service),
+    service: DatasetService = Depends(owner_scoped_service),
 ):
     """Generate Power Query M code that loads the cleaned CSV and types every column."""
     analysis = service.get_analysis(dataset_id)

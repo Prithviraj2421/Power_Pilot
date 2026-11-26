@@ -71,6 +71,19 @@ class Settings(BaseSettings):
     # pruned past this. Set to 0 to disable pruning.
     max_stored_datasets: int = 200
 
+    # --- Access (for a deployment other people can reach) ---------------------
+    # A shared code every /api request must send in `X-PowerPilot-Access`. Empty (the default) means open, as on a person's own machine.
+    access_code: str = ""
+    # More wrong codes than this from one address within a minute and that address waits (HTTP 429).
+    access_failures_per_minute: int = 10
+    # When true every dataset request must carry `X-PowerPilot-Owner` (a random id the browser makes once), and a dataset is only visible to the owner
+    # that uploaded it. Off by default: on one machine every dataset belongs to the same (empty) owner.
+    require_owner: bool = False
+    # How many datasets one owner may keep; the least recently used beyond it are removed. 0 disables the cap.
+    max_datasets_per_owner: int = 20
+    # Datasets not opened for this many days are removed at start-up and on upload. 0 keeps them until deleted or pruned.
+    retention_days: int = 0
+
     # --- Domain classification ------------------------------------------------
     # Minimum confidence before a dataset is labelled with a business domain.
     # Below this it is reported as UNKNOWN, and every downstream engine uses its

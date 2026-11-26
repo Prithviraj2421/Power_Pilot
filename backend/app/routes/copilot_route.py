@@ -3,7 +3,8 @@ from pydantic import BaseModel, Field
 
 from app.common.logger import get_logger
 from app.core.config import Settings, get_settings
-from app.datasets.service import DatasetService, get_dataset_service
+from app.datasets.service import DatasetService
+from app.datasets.scoped import owner_scoped_service
 from app.intelligence.llm.llm_copilot import GroundedAnswer, LlmCopilotService
 
 router = APIRouter(prefix="/api/v1/copilot", tags=["AI Copilot"])
@@ -48,7 +49,7 @@ def copilot_status(settings: Settings = Depends(get_settings)):
 @router.post("/ask")
 def ask_copilot(
     payload: CopilotQuery,
-    service: DatasetService = Depends(get_dataset_service),
+    service: DatasetService = Depends(owner_scoped_service),
     copilot: LlmCopilotService = Depends(get_copilot_service),
 ):
     """Answer a natural language BI question grounded in a registered dataset.

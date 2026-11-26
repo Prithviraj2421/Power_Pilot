@@ -4,14 +4,15 @@ from __future__ import annotations
 
 from fastapi import APIRouter, Depends, HTTPException
 
-from app.datasets.service import DatasetService, get_dataset_service
+from app.datasets.service import DatasetService
+from app.datasets.scoped import owner_scoped_service
 from app.intelligence.dashboard.series import build_series
 
 router = APIRouter(prefix="/api/v1/datasets", tags=["Dashboard"])
 
 
 @router.get("/{dataset_id}/widgets/{widget_id}/series")
-def widget_series(dataset_id: str, widget_id: str, service: DatasetService = Depends(get_dataset_service)):
+def widget_series(dataset_id: str, widget_id: str, service: DatasetService = Depends(owner_scoped_service)):
     """The chart's points, aggregated the way the measure allows (sum, average or latest value), with the rows used.
 
     ``status`` is ``ok``, or ``refused`` / ``unavailable`` / ``unsupported`` with a plain-words ``reason``: no value is ever made up.

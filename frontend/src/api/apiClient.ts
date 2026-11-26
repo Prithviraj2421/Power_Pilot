@@ -1,4 +1,5 @@
 import axios, { AxiosInstance, AxiosError, InternalAxiosRequestConfig } from 'axios';
+import { notifyAccessRefused, sessionHeaders } from '../services/session';
 
 // Development talks to the backend on :8000. A production build is served by the backend itself (as when
 // PowerPilot runs from Power BI Desktop's External Tools ribbon, on a port chosen at launch), so it must use
@@ -15,7 +16,8 @@ export const apiClient: AxiosInstance = axios.create({
 
 apiClient.interceptors.request.use(
   (config: InternalAxiosRequestConfig) => {
-    // Inject auth token or custom request headers here when auth is active
+    // The access code and owner id, when the server asks for them (a person's own machine sends neither).
+    for (const [name, value] of Object.entries(sessionHeaders())) config.headers.set(name, value);
     return config;
   },
   (error: AxiosError) => {
@@ -27,6 +29,8 @@ apiClient.interceptors.response.use(
   (response) => response,
   (error: AxiosError<{ detail?: string }>) => {
     const message = error.response?.data?.detail || error.message || 'An unexpected API error occurred.';
+    // A wrong or missing access code (not, say, an expired Power BI session): send the person back to the code screen.
+    if (error.response?.status === 401 && /access code/i.test(message)) notifyAccessRefused();
     // Keep the HTTP status and axios's error code: callers sometimes need to tell a missing session (401)
     // from a server error, or a server that is not there (ERR_NETWORK) from a request that merely timed out.
     return Promise.reject(

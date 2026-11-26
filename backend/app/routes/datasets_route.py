@@ -14,7 +14,8 @@ from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, ConfigDict, Field
 
 from app.common.logger import get_logger
-from app.datasets.service import DatasetService, get_dataset_service
+from app.datasets.service import DatasetService
+from app.datasets.scoped import owner_scoped_service
 from app.datasets.streaming import stream_job
 
 router = APIRouter(prefix="/api/v1/datasets", tags=["Dataset Registry"])
@@ -26,7 +27,7 @@ logger = get_logger("DatasetsRoute")
 # NOTE: static paths must be declared before the parameterized "/{dataset_id}"
 # route below, otherwise FastAPI matches "stats" as a dataset id.
 @router.get("/stats/cache")
-def cache_statistics(service: DatasetService = Depends(get_dataset_service)):
+def cache_statistics(service: DatasetService = Depends(owner_scoped_service)):
     """Analysis cache diagnostics: size, hit rate, evictions, expirations."""
     return {
         "status": "success",
@@ -38,7 +39,7 @@ def cache_statistics(service: DatasetService = Depends(get_dataset_service)):
 @router.post("", status_code=201)
 def register_dataset(
     file: UploadFile = File(...),
-    service: DatasetService = Depends(get_dataset_service),
+    service: DatasetService = Depends(owner_scoped_service),
 ):
     """Upload a CSV, run the 12-stage pipeline once, and register the result.
 
@@ -58,7 +59,7 @@ def register_dataset(
 @router.post("/stream")
 def register_dataset_stream(
     file: UploadFile = File(...),
-    service: DatasetService = Depends(get_dataset_service),
+    service: DatasetService = Depends(owner_scoped_service),
 ):
     """The same as ``POST /datasets``, but the response is a server-sent event stream: one ``stage`` event as each pipeline stage starts and finishes,
     then ``done`` with exactly what the plain endpoint returns (or ``error``). Identical content that is already registered gives a single ``done``
@@ -79,7 +80,7 @@ def register_dataset_stream(
 def list_datasets(
     limit: int = Query(50, ge=1, le=200),
     offset: int = Query(0, ge=0),
-    service: DatasetService = Depends(get_dataset_service),
+    service: DatasetService = Depends(owner_scoped_service),
 ):
     """Analysis history, newest first."""
     records = service.list_datasets(limit=limit, offset=offset)
@@ -95,7 +96,7 @@ def list_datasets(
 @router.get("/{dataset_id}")
 def get_dataset(
     dataset_id: str,
-    service: DatasetService = Depends(get_dataset_service),
+    service: DatasetService = Depends(owner_scoped_service),
 ):
     """Dataset metadata only -- cheap, and never triggers a pipeline run."""
     record = service.get_record(dataset_id)
@@ -109,7 +110,7 @@ def get_dataset(
 @router.get("/{dataset_id}/result")
 def get_dataset_result(
     dataset_id: str,
-    service: DatasetService = Depends(get_dataset_service),
+    service: DatasetService = Depends(owner_scoped_service),
 ):
     """The full analysis for a dataset.
 
@@ -137,7 +138,7 @@ class ConfirmRequest(BaseModel):
 def confirm_dataset(
     dataset_id: str,
     request: ConfirmRequest,
-    service: DatasetService = Depends(get_dataset_service),
+    service: DatasetService = Depends(owner_scoped_service),
 ):
     """Tell PowerPilot what it was unsure about. The analysis is re-run from entity detection with your answers.
 
@@ -159,7 +160,7 @@ def confirm_dataset(
 def confirm_dataset_stream(
     dataset_id: str,
     request: ConfirmRequest,
-    service: DatasetService = Depends(get_dataset_service),
+    service: DatasetService = Depends(owner_scoped_service),
 ):
     """``POST /confirm`` as a server-sent event stream. Stage 1 (cleaning) is kept from the first run and reported as ``skipped``; stages 2-12 re-run."""
     service.get_record(dataset_id)  # a missing dataset is a 404 now, not an error frame
@@ -174,7 +175,7 @@ def confirm_dataset_stream(
 @router.delete("/{dataset_id}")
 def delete_dataset(
     dataset_id: str,
-    service: DatasetService = Depends(get_dataset_service),
+    service: DatasetService = Depends(owner_scoped_service),
 ):
     """Permanently remove a dataset's stored CSV, metadata row and cached analysis."""
     service.delete(dataset_id)

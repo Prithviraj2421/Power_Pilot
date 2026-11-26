@@ -18,8 +18,10 @@ cheap, and it avoids pickling the deeply nested result graph.
 
 from __future__ import annotations
 
+import copy
 import io
 from dataclasses import dataclass
+from datetime import datetime, timedelta, timezone
 from functools import lru_cache
 from typing import Any, Optional
 
@@ -93,6 +95,8 @@ class DatasetService:
         self._settings = get_settings() if settings is None else settings
         self._store = store
         self._pipeline = PowerPilotIntelligencePipeline() if pipeline is None else pipeline
+        # None: not tied to anyone (the process-wide service, tests, the Power BI path). A string: a view that only sees that owner's datasets.
+        self._owner: Optional[str] = None
         self._cache = (
             ResultCache[PipelineExecution](
                 max_entries=self._settings.result_cache_size,
@@ -101,6 +105,15 @@ class DatasetService:
             if cache is None
             else cache
         )
+
+    def for_owner(self, owner: str) -> "DatasetService":
+        """A view of this service, sharing its store, cache and pipeline, that only sees (and only creates) ``owner``'s datasets.
+
+        Another owner's dataset is reported exactly as if it did not exist, so an id never reveals that it is real.
+        """
+        view = copy.copy(self)
+        view._owner = owner
+        return view
 
     # -- validation ---------------------------------------------------------
 
@@ -175,7 +188,7 @@ class DatasetService:
         df = parsed.dataframe
 
         if reuse_identical:
-            existing = self._store.find_by_content_hash(sha256_of(payload))
+            existing = self._store.find_by_content_hash(sha256_of(payload), owner=self._owner)
             if existing is not None:
                 logger.info(
                     f"Upload '{filename}' matches existing dataset {existing.dataset_id} "
@@ -203,10 +216,11 @@ class DatasetService:
             source_delimiter=parsed.delimiter,
             source_file_format=parsed.file_format,
             source_sheet=parsed.sheet_name,
+            owner=self._owner or "",
         )
 
         self._cache.put(record.dataset_id, execution)
-        self._store.prune(self._settings.max_stored_datasets)
+        self._tidy(record.owner)
 
         return DatasetAnalysis(
             record=record,
@@ -241,7 +255,7 @@ class DatasetService:
         payload = df.to_csv(index=False).encode("utf-8")
 
         if reuse_identical:
-            existing = self._store.find_by_content_hash(sha256_of(payload), powerbi_table)
+            existing = self._store.find_by_content_hash(sha256_of(payload), powerbi_table, owner=self._owner)
             if existing is not None:
                 logger.info(f"Table '{powerbi_table}' matches dataset {existing.dataset_id}; reusing it")
                 return self.get_analysis(existing.dataset_id)
@@ -265,10 +279,11 @@ class DatasetService:
             quality_issues_count=int(quality.total_issues_count) if quality else 0,
             powerbi_table=powerbi_table,
             verify_on=verify_on,
+            owner=self._owner or "",
         )
 
         self._cache.put(record.dataset_id, execution)
-        self._store.prune(self._settings.max_stored_datasets)
+        self._tidy(record.owner)
 
         return DatasetAnalysis(
             record=record,
@@ -281,7 +296,7 @@ class DatasetService:
 
     def get_record(self, dataset_id: str) -> DatasetRecord:
         record = self._store.get(dataset_id)
-        if record is None:
+        if record is None or (self._owner is not None and record.owner != self._owner):
             raise DatasetNotFoundError(f"No dataset registered with id '{dataset_id}'.")
         return record
 
@@ -409,15 +424,35 @@ class DatasetService:
     # -- management ---------------------------------------------------------
 
     def list_datasets(self, limit: int = 50, offset: int = 0) -> list[DatasetRecord]:
-        return self._store.list_recent(limit=limit, offset=offset)
+        return self._store.list_recent(limit=limit, offset=offset, owner=self._owner)
 
     def count_datasets(self) -> int:
-        return self._store.count()
+        return self._store.count(owner=self._owner)
 
     def delete(self, dataset_id: str) -> None:
+        self.get_record(dataset_id)  # not found for anyone else's dataset, before anything is touched
         self._cache.invalidate(dataset_id)
         if not self._store.delete(dataset_id):
             raise DatasetNotFoundError(f"No dataset registered with id '{dataset_id}'.")
+
+    def _tidy(self, owner: str) -> None:
+        """After an upload: keep the registry within its limits (the owner's cap, the global cap, and datasets nobody opened for a long time)."""
+        removed = self._store.prune_owner(owner, self._settings.max_datasets_per_owner)
+        removed += self._store.prune(self._settings.max_stored_datasets)
+        removed += self.purge_unused()
+        for dataset_id in removed:
+            self._cache.invalidate(dataset_id)
+
+    def purge_unused(self) -> list[str]:
+        """Remove datasets not opened for ``retention_days`` days. Does nothing when that is 0 (the default)."""
+        days = self._settings.retention_days
+        if days <= 0:
+            return []
+        cutoff = (datetime.now(timezone.utc) - timedelta(days=days)).isoformat(timespec="seconds")
+        removed = self._store.delete_unused_since(cutoff)
+        for dataset_id in removed:
+            self._cache.invalidate(dataset_id)
+        return removed
 
     def cache_stats(self) -> dict[str, object]:
         return self._cache.describe()

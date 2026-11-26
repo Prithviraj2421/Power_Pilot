@@ -1,7 +1,8 @@
 from fastapi import APIRouter, Depends, File, UploadFile
 
 from app.common.logger import get_logger
-from app.datasets.service import DatasetService, get_dataset_service
+from app.datasets.service import DatasetService
+from app.datasets.scoped import owner_scoped_service
 
 router = APIRouter(prefix="/api/v1/intelligence", tags=["Data Intelligence"])
 logger = get_logger("IntelligenceRoute")
@@ -10,7 +11,7 @@ logger = get_logger("IntelligenceRoute")
 @router.post("/analyze-csv")
 def analyze_csv_dataset(
     file: UploadFile = File(...),
-    service: DatasetService = Depends(get_dataset_service),
+    service: DatasetService = Depends(owner_scoped_service),
 ):
     """Upload and analyze a CSV dataset using the 12-stage Master Intelligence Pipeline.
 
