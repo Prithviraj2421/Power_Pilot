@@ -20,6 +20,7 @@ import { CopilotView } from '../features/copilot/components/CopilotView';
 import { QualityStudioView } from '../features/quality/components/QualityStudioView';
 import { ExportCenterView } from '../features/export/components/ExportCenterView';
 import { ReverseStudioView } from '../features/reverse/components/ReverseStudioView';
+import { DashboardStudio } from '../features/studio/DashboardStudio';
 import { ConfirmGate } from '../features/confirm/components/ConfirmGate';
 import { OverviewView } from '../features/overview/OverviewView';
 import { ExplainSlideOver } from '../features/kpis/components/ExplainSlideOver';
@@ -126,7 +127,7 @@ export const WorkspacePage: React.FC = () => {
         <Tabs tabs={tabs} activeTab={activeTab} onChange={setActiveTab} className="md:hidden" />
 
         {/* Global Filter Bar */}
-        {dashboard_report && activeTab !== 'overview' && activeTab !== 'copilot' && activeTab !== 'powerbi' && activeTab !== 'quality' && activeTab !== 'export' && activeTab !== 'proveit' && (
+        {dashboard_report && activeTab !== 'overview' && activeTab !== 'studio' && activeTab !== 'copilot' && activeTab !== 'powerbi' && activeTab !== 'quality' && activeTab !== 'export' && activeTab !== 'proveit' && (
           <FilterControlPanel
             globalFilters={dashboard_report.global_filters || []}
             timeDimensions={dashboard_report.time_intelligence_dimensions || []}
@@ -136,6 +137,8 @@ export const WorkspacePage: React.FC = () => {
         {/* Dynamic Tab Content Renderer */}
         <div className="pt-2">
           {activeTab === 'overview' && <OverviewView result={intelligenceResult} onOpenTab={setActiveTab} />}
+
+          {activeTab === 'studio' && <DashboardStudio />}
 
           {activeTab === 'quality' && (
             <QualityStudioView qualityReport={quality_report} preparationReport={preparation_report} />

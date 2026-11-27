@@ -30,6 +30,22 @@ MAX_MONTHS = 24
 _CHARTS = ("bar", "line", "pie", "horizontal_bar", "waterfall")
 
 
+def grouped_values(usable: pd.DataFrame, distinct: bool, klass: Optional[Additivity]) -> tuple[str, str, pd.Series]:
+    """``(aggregate, verb, value per key)`` for a frame with ``key`` and ``value`` columns, the one way a measure is aggregated (rule 13).
+
+    ``distinct`` (an identifier, or a column that is not a number) counts different values; otherwise the additivity class decides: sum, average, or the latest
+    value per key (which needs a ``when`` column).
+    """
+    if distinct:
+        return "distinct", "Number of different", usable.groupby("key")["value"].nunique()
+    if klass is Additivity.ADDITIVE:
+        return "sum", "Sum", usable.groupby("key")["value"].sum()
+    if klass is Additivity.NON_ADDITIVE:
+        return "mean", "Average", usable.groupby("key")["value"].mean()
+    ordered = usable.sort_values("when", kind="stable")
+    return "last", "Latest", ordered.groupby("key")["value"].last()
+
+
 def _kind(widget: WidgetConfig) -> str:
     return (widget.chart_type or widget.widget_type or "").lower().replace("_chart", "")
 
@@ -81,19 +97,7 @@ def build_series(widget: WidgetConfig, profile: DatasetProfile, df: pd.DataFrame
     if usable.empty:
         return _status(widget, "unavailable", "No row has both a value for the measure and a value for the dimension.", rows_used=0, rows_total=int(len(df)))
 
-    if distinct:
-        aggregate, verb = "distinct", "Number of different"
-        grouped = usable.groupby("key")["value"].nunique()
-    elif info.klass is Additivity.ADDITIVE:
-        aggregate, verb = "sum", "Sum"
-        grouped = usable.groupby("key")["value"].sum()
-    elif info.klass is Additivity.NON_ADDITIVE:
-        aggregate, verb = "mean", "Average"
-        grouped = usable.groupby("key")["value"].mean()
-    else:
-        aggregate, verb = "last", "Latest"
-        ordered = usable.sort_values("when", kind="stable")
-        grouped = ordered.groupby("key")["value"].last()
+    aggregate, verb, grouped = grouped_values(usable, distinct, None if info is None else info.klass)
     counts = usable.groupby("key")["value"].size()
 
     if grain == "month":

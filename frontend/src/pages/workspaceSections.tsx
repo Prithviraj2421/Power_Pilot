@@ -1,6 +1,6 @@
 import React from 'react';
 import type { MasterIntelligenceResult } from '../types/master';
-import { LayoutGrid, LayoutDashboard, Lightbulb, Code, Network, Target, Monitor, Sparkles, ShieldCheck, Download, FileSearch } from 'lucide-react';
+import { LayoutGrid, LayoutDashboard, LayoutTemplate, Lightbulb, Code, Network, Target, Monitor, Sparkles, ShieldCheck, Download, FileSearch } from 'lucide-react';
 
 export interface WorkspaceSection {
   id: string;
@@ -11,8 +11,9 @@ export interface WorkspaceSection {
 /** The workspace's tabs, in order. One list, used by the tab bar and by the command palette so they cannot drift apart. */
 export const WORKSPACE_SECTIONS: readonly WorkspaceSection[] = [
   { id: 'overview', label: 'Overview', icon: <LayoutGrid /> },
+  { id: 'studio', label: 'Dashboard', icon: <LayoutDashboard /> },
   { id: 'quality', label: 'Data Quality', icon: <ShieldCheck /> },
-  { id: 'dashboard', label: 'Executive Dashboard', icon: <LayoutDashboard /> },
+  { id: 'dashboard', label: 'Layout Ideas', icon: <LayoutTemplate /> },
   { id: 'insights', label: 'Executive Insights', icon: <Lightbulb /> },
   { id: 'kpis', label: 'KPI & DAX Studio', icon: <Code /> },
   { id: 'relationships', label: 'Entity & Relationships', icon: <Network /> },

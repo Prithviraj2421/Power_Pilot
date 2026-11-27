@@ -68,6 +68,9 @@ and one analysis on a real Desktop are in the local logs, and nothing else is cl
   top 20%, insights that survived the correction). No return, probability, confidence or forecast is ever stated.
 - **Domain scoring** that weighs how specific a word or entity type is to a domain; a plugin that stands behind too few KPIs is topped up with generic
   per-column KPIs.
+- **A real dashboard.** The second page of the workspace: key numbers with their change and monthly shape, what stands out, and charts chosen from the data, all of it
+  recomputed on the rows that pass working filters (a date range, up to five columns, click a bar to filter). A chart that cannot be drawn honestly is left out with the
+  reason. See [docs/dashboard.md](docs/dashboard.md). The Overview page also offers the table behind the numbers (your data as read) and the cleaned one as CSV downloads.
 - **Live progress** of the 11 stages streamed to the browser, and a frontend redesign (dark and light themes, a 3D pipeline view, a proof wall, a data
   galaxy, a compact Power BI window).
 

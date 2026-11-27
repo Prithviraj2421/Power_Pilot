@@ -27,6 +27,7 @@ from app.powerbi_live.connector import ModelConnectionError
 from app.powerbi_live.launch_support import shutdown_gracefully, start_model_watchdog
 from app.routes.powerbi_live_route import router as powerbi_live_router
 from app.routes.access_route import router as access_router
+from app.routes.dashboard_view_route import router as dashboard_view_router
 from app.routes.powerbi_route import router as powerbi_router
 from app.routes.reverse_route import router as reverse_router
 
@@ -105,6 +106,7 @@ app.include_router(access_router)
 app.include_router(datasets_router)
 app.include_router(kpi_explain_router)
 app.include_router(dashboard_series_router)
+app.include_router(dashboard_view_router)
 app.include_router(data_quality_router)
 app.include_router(intelligence_router)
 app.include_router(powerbi_router)

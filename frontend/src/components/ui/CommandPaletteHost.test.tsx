@@ -52,7 +52,8 @@ describe('command palette', () => {
   it('moves with the arrow keys', async () => {
     setup('/');
     await userEvent.keyboard('{Control>}k{/Control}');
-    await userEvent.keyboard('{ArrowDown}{ArrowDown}{ArrowDown}{Enter}');
+    // Overview, Dashboard, Data Quality, Layout Ideas, then Executive Insights: four steps down
+    await userEvent.keyboard('{ArrowDown}{ArrowDown}{ArrowDown}{ArrowDown}{Enter}');
     expect(useAppStore.getState().activeTab).toBe('insights');
   });
 

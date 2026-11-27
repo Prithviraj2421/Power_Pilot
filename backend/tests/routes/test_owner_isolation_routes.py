@@ -46,6 +46,7 @@ def test_another_owner_sees_nothing_and_every_way_in_is_a_404(cloud: TestClient,
     assert cloud.get(f"/api/v1/datasets/{uploaded}", headers=B).status_code == 404
     assert cloud.get(f"/api/v1/datasets/{uploaded}/result", headers=B).status_code == 404
     assert cloud.get(f"/api/v1/datasets/{uploaded}/widgets/w_trend_rev/series", headers=B).status_code == 404
+    assert cloud.post(f"/api/v1/datasets/{uploaded}/dashboard", json={}, headers=B).status_code == 404
     assert cloud.get(f"/api/v1/datasets/{uploaded}/kpis/total-sales-revenue/explain", headers=B).status_code == 404
     assert cloud.post(f"/api/v1/export-center/{uploaded}/analysed-data", headers=B).status_code == 404
     assert cloud.post(f"/api/v1/export-center/{uploaded}/cleaned-data", headers=B).status_code == 404
@@ -54,6 +55,7 @@ def test_another_owner_sees_nothing_and_every_way_in_is_a_404(cloud: TestClient,
     # the owner is unaffected by B's attempts
     assert cloud.get(f"/api/v1/datasets/{uploaded}", headers=A).status_code == 200
     assert cloud.post(f"/api/v1/export-center/{uploaded}/analysed-data", headers=A).status_code == 200
+    assert cloud.post(f"/api/v1/datasets/{uploaded}/dashboard", json={}, headers=A).status_code == 200
 
 
 def test_export_history_is_each_owners_own(cloud: TestClient, uploaded: str) -> None:

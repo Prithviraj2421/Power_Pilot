@@ -75,6 +75,9 @@ assembles the result (the docstring says "12 stages"; the 12th is the assembly).
   (`three/DataGalaxy`, built by `features/relationships/galaxyData.ts` from relationships and FDR-surviving correlations only). `/live` is compact, opens Prove-It on the
   table and loads the explanation lazily. `e2e/screenshots.mjs` and `e2e/lighthouse.mjs` (Playwright and Lighthouse on the installed Chrome) produce `docs/screenshots/`;
   the pre-delivery checklist and what it did not measure is `design-system/powerpilot/CHECKLIST.md`.
+- `intelligence/dashboard/studio.py` + `routes/dashboard_view_route.py` + `frontend/src/features/studio/` (see `docs/dashboard.md`): the interactive Dashboard page (second item of the workspace). `POST /datasets/{id}/dashboard` takes filters
+  (a date range, values of slicer columns), a measure and a breakdown and returns KPI tiles, charts and callouts, all computed on the filtered ANALYSED table; a measure is aggregated only the way its additivity class allows
+  (`series.grouped_values`); a chart that cannot be drawn honestly is left out with its reason. The frontend keeps the choices in `useStudioStore` and never draws a number the server did not compute.
 - `export_center/` (xlsx/pdf/docx/html), `services/powerbi_export_service.py` with `common/powerbi_names.py`
   (one table-name and DAX-escaping rule for measures, model and M script), `intelligence/llm/` (fact sheet with a
   stable id and meaning per number + citation verifier: every number the model writes must carry its fact id and match that fact's
