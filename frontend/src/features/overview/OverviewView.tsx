@@ -1,5 +1,5 @@
 import React from 'react';
-import { FlaskConical, Lightbulb, MessageCircleQuestion, Network, Target } from 'lucide-react';
+import { Database, FlaskConical, Lightbulb, MessageCircleQuestion, Network, Target } from 'lucide-react';
 import { Card } from '../../components/ui/Card';
 import { Badge } from '../../components/ui/Badge';
 import { EmptyState } from '../../components/ui/EmptyState';
@@ -7,6 +7,8 @@ import { VerifiedNumber } from '../../components/ui/VerifiedNumber';
 import { KpiValue } from '../kpis/components/KpiValue';
 import { DynamicChartRenderer } from '../dashboard/components/DynamicChartRenderer';
 import { useExplainStore } from '../../store/useExplainStore';
+import { useAnalysisStore } from '../../store/useAnalysisStore';
+import { YourDataCard } from './YourDataCard';
 import type { MasterIntelligenceResult } from '../../types';
 import { overviewCharts, rankKpis, relationshipGraph, topInsights } from './overviewData';
 
@@ -100,6 +102,8 @@ const Tile: React.FC<{ title: string; icon: React.ReactNode; className?: string;
  */
 export const OverviewView: React.FC<{ result: MasterIntelligenceResult; onOpenTab: (id: string) => void }> = ({ result, onOpenTab }) => {
   const openExplain = useExplainStore((s) => s.open);
+  const datasetId = useAnalysisStore((s) => s.datasetId);
+  const datasetName = useAnalysisStore((s) => s.currentDatasetName);
   const kpis = rankKpis(result.kpi_report).slice(0, 4);
   const insights = topInsights(result.insight_report?.insights, 5);
   const decisions = result.decision_report?.primary_decisions ?? [];
@@ -198,6 +202,12 @@ export const OverviewView: React.FC<{ result: MasterIntelligenceResult; onOpenTa
           </button>
         </Tile>
       </div>
+
+      {datasetId && (
+        <Tile title="Your data" icon={<Database className="h-4 w-4" />} testId="overview-your-data">
+          <YourDataCard datasetId={datasetId} datasetName={datasetName} report={result.preparation_report} />
+        </Tile>
+      )}
 
       {charts.length > 0 && (
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-2" data-testid="overview-charts">
