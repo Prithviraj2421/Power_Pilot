@@ -66,8 +66,7 @@ a request-body limit for rewrites, so direct calls are the safer default.)
    This is **separation for a small trusted group, not accounts**: the owner id lives in the browser (clearing site data, or a second device, means a
    different owner, so earlier datasets are no longer shown), and the code is one secret for everybody (change the variable to rotate it). Tell testers
    **not to upload sensitive data**. For the public you need real accounts, which is a separate piece of work. Leave both variables unset on your own machine.
-2. **Public exposure vs your patent plan.** The running app shows the unpushed features. You have held the commits back for IP timing, so talk to your
-   patent advisor before publishing a URL anyone can open. Limiting access to named people is not the same as keeping it private.
+2. **Public exposure.** Anyone with the URL can reach the app unless an access code is set. Limiting access to named people is not the same as keeping the work private.
 3. **Privacy.** People will upload their own business data to a server you pay for. Say what is kept and for how long (it is kept until deleted or
    pruned), and where the "Forget this data" action is.
 4. **Cost and abuse.** Uploads are capped at 50 MB and each owner at 20 datasets; wrong access codes are rate-limited, but uploads are not, so a tester with the

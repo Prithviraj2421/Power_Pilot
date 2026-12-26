@@ -5,8 +5,7 @@ from the analysis. **No KPI is shown or exported unless PowerPilot has recompute
 
 Backend: Python 3.12 / FastAPI / pandas. Frontend: React 19 / TypeScript / Vite. The rules the code is held to are in [CLAUDE.md](CLAUDE.md).
 
-> **Review before any push.** Everything between the two `UNPUSHED` markers below describes work that is only in local commits and is not on
-> GitHub yet. Delete that section (or the whole feature text) if it should stay private.
+**New here, or explaining the project to someone (or to an AI assistant)?** Start with [docs/HANDOFF.md](docs/HANDOFF.md).
 
 ## What it does
 
@@ -54,9 +53,7 @@ Setup, settings, the manual test checklist and troubleshooting: [docs/powerbi-ex
 **Status:** the live mode is tested in CI against a fake connector; the manual checklist on a real Power BI Desktop has not been completed (an earlier launch
 and one analysis on a real Desktop are in the local logs, and nothing else is claimed).
 
-<!-- UNPUSHED: start of the section that describes work only in local commits. Review before any push. -->
-
-## Newer work (local commits, not on GitHub yet)
+## Trust, dashboard and interface
 
 - **Is it the right thing to calculate?** A second gate after correctness classifies every numeric column (additive, non-additive, semi-additive,
   identifier) and refuses to SUM a price, rate, score or id (proposing the average), and takes the last value of a level over time (a stock, a balance).
@@ -73,8 +70,6 @@ and one analysis on a real Desktop are in the local logs, and nothing else is cl
   reason. See [docs/dashboard.md](docs/dashboard.md). The Overview page also offers the table behind the numbers (your data as read) and the cleaned one as CSV downloads.
 - **Live progress** of the 11 stages streamed to the browser, and a frontend redesign (dark and light themes, a 3D pipeline view, a proof wall, a data
   galaxy, a compact Power BI window).
-
-<!-- UNPUSHED: end -->
 
 ## Quick start
 
@@ -102,7 +97,7 @@ cd frontend && npm run test                                            # also: n
 cd frontend && npx tsc -b --noEmit                                     # not plain `tsc --noEmit`: the root tsconfig has files: []
 ```
 
-Last full run (2026-11-22): backend **1797 passed, 1 skipped** (a POSIX-only test); frontend **421 passed** plus 4 expected failures that document a known
+Last full run (2026-12-26): backend **1879 passed, 1 skipped** (a POSIX-only test); frontend **493 passed** plus 4 expected failures that document a known
 contrast gap; `tsc`, `oxlint --deny-warnings` and `npm audit` clean. CI (`.github/workflows/ci.yml`) runs the backend on Python 3.12 and 3.13, the frontend,
 and `npm audit` at high severity.
 
